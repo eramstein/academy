@@ -12778,5 +12778,105 @@
     "characterArc": "ousmane",
     "emotion": "disappointed",
     "place": "library"
+  },
+  {
+    "key": "ousmane_mithril_expedition",
+    "title": "A Perfectly Safe Expedition",
+    "invitationText": "Ousmane proposes an expedition into the Gray Mountains in search of rare crafting materials.",
+    "text": "\"I know a place,\" Ousmane announces with a broad grin. \"An old mountain trail. Hardly anyone uses it anymore. Excellent prospects for rare minerals, and the scenery is magnificent.\"\n\nYou ask whether he knows the way.\n\n\"Antonio, I spent years leading soldiers through hostile territory. I think I can manage a pleasant walk in the mountains.\"\n\nThree hours later, you are standing at the bottom of a ravine, examining a suspiciously familiar rock formation.\n\n\"Remarkable,\" Ousmane observes. \"That is the third rock we've seen today that looks exactly like this one.\"\n\nYou suggest that it might, in fact, be the same rock.\n\n\"Nonsense. We're conducting a thorough reconnaissance. Now, help me up this slope.\"\n\nAs you scramble over the loose stones, something catches your eye: a silvery glint beneath a patch of moss. You brush away the dirt and uncover several small fragments of mithril.\n\nOusmane kneels beside you, his expression suddenly serious.\n\n\"Well, well. That's quite a find. And look at these fragments — they haven't traveled far. There could be a vein somewhere above us.\"\n\nHe glances toward the steep, rocky hillside, then back at the path home.\n\n\"We could take what we've found and call it a successful expedition. Or we could follow the trail and see where this came from. Your call, young brother.\"",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 8
+        }
+      },
+      {
+        "triggerType": "relation_parameter",
+        "parameters": {
+          "characterKey": "ousmane",
+          "relationParameter": "friendship",
+          "value": 1
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "periods": ["afternoon", "evening"]
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "A bird in the hand",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You suggest that twenty pieces of mithril are quite enough reward for an afternoon's walking.\n\n\"Prudent! Sensible! A man after my own heart,\" Ousmane declares, already stuffing the fragments into his bag.\n\nYou point out that prudence was not exactly his guiding principle when he led you into this ravine.\n\n\"That was reconnaissance, Antonio. Entirely different matter.\"\n\nThe return journey takes considerably less time, once you discover the proper trail. Ousmane maintains that he knew where it was all along."
+            }
+          },
+          {
+            "type": "add_resource",
+            "parameters": {
+              "resourceType": "mithril",
+              "amount": 20
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "ousmane",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          }
+        ]
+      },
+      {
+        "text": "Follow the silver trail",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You suggest investigating the hillside. Ousmane's face lights up.\n\n\"Ha! That's the spirit! Fortune favors the bold. And occasionally the foolish, which is why I enjoy its company.\"\n\nThe two of you climb along the ravine, following scattered fragments of mithril through the scree. After a strenuous ascent, you discover a narrow opening concealed behind a tumble of rocks.\n\nInside, a natural cavern stretches into the mountain. Thin veins of mithril shimmer along the walls.\n\nOusmane whistles appreciatively.\n\n\"Now _that_ is worth getting lost for.\"\n\nYou remind him that the expedition was supposed to be perfectly safe.\n\n\"And it has been! We haven't fallen off anything important.\"\n\nYou mark the location carefully. Extracting the ore will require proper equipment and repeated visits, but you've discovered something considerably more valuable than a handful of loose fragments.\n\nOn the way back, Ousmane insists upon calling the discovery the _Tempeli-Fibonacci Expedition_. You suspect he'll be telling this story for years, with increasingly improbable details."
+            }
+          },
+          {
+            "type": "unlock_place",
+            "parameters": {
+              "placeKey": "mithril_mine"
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "ousmane",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "ousmane",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "ousmane_memory_mithril_discovery",
+              "type": "memory",
+              "text": "Ousmane greets you with a conspiratorial grin. \"Antonio! My trusted expedition companion! Remember our little mountain adventure? I've been telling people how we discovered that mithril mine.\" You ask whether his version still includes getting lost. \"Lost? My dear boy, a great explorer never gets lost. He merely discovers places he wasn't looking for.\"",
+              "knownByNpcKeys": ["ousmane"]
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "ousmane",
+    "place": "gray_mountains"
   }
 ]

@@ -156,6 +156,35 @@ const PLACES: Record<string, Place> = {
     regionKey: 'gray_mountains',
     locked: true,
   },
+  ['mithril_mine']: {
+    key: 'mithril_mine',
+    name: 'Mithril Mine',
+    description:
+      'An abandonned mithril mine, wher you can find mithril ore and other valuable resources.',
+    regionKey: 'gray_mountains',
+    locked: true,
+  },
+  ['lake_above_town']: {
+    key: 'lake_above_town',
+    name: 'Lake Above Town',
+    description: 'A beautiful lake above the town, with a lot of fish and other aquatic life.',
+    regionKey: 'gray_mountains',
+    locked: true,
+  },
+  ['lost_hut']: {
+    key: 'lost_hut',
+    name: 'Lost Hut',
+    description: 'A lost hut in the forest, with a lot of interesting things inside.',
+    regionKey: 'gray_mountains',
+    locked: true,
+  },
+  ['thermal_cave']: {
+    key: 'thermal_cave',
+    name: 'Thermal Cave',
+    description: 'A thermal cave in the forest, with a lot of interesting things inside.',
+    regionKey: 'gray_mountains',
+    locked: true,
+  },
   ['falkenheim_school']: {
     key: 'falkenheim_school',
     name: 'Falkenheim School',

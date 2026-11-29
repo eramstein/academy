@@ -8,7 +8,7 @@
   import CharacterPortrait from './characters/CharacterPortrait.svelte';
   import Place from './Place.svelte';
 
-  type MapLevel = 'world' | 'academy' | 'town';
+  type MapLevel = 'world' | 'academy' | 'town' | 'gray_mountains';
 
   type MapArea = {
     key: string;
@@ -26,6 +26,8 @@
     locations?: MapArea[];
   };
 
+  type LevelLayout = { areas: MapArea[]; aspectRatio: number };
+
   let {
     pickMode = false,
     allowedKeys = null,
@@ -42,18 +44,32 @@
     'forest-of-schlupak': 'forest_of_schlupak',
     'grey-mountains': 'gray_mountains',
     'materials-shop': 'metarials-shop',
+    'mithril-mine': 'mithril_mine',
+    'lake-above-town': 'lake_above_town',
+    'lost-hut': 'lost_hut',
+    'thermal-cave': 'thermal_cave',
+  };
+
+  const EMPTY_LAYOUTS: Record<MapLevel, LevelLayout> = {
+    world: { areas: [], aspectRatio: 1 },
+    academy: { areas: [], aspectRatio: 1 },
+    town: { areas: [], aspectRatio: 1 },
+    gray_mountains: { areas: [], aspectRatio: 1 },
   };
 
   const LEVELS: Record<MapLevel, { image: string; title: string; file: string }> = {
     world: { image: 'world.jpg', title: 'World', file: 'world-map.json' },
     academy: { image: 'academy.jpg', title: 'The Academy', file: 'academy-map.json' },
     town: { image: 'town.jpg', title: 'Town', file: 'town-map.json' },
+    gray_mountains: {
+      image: 'gray-mountains.jpg',
+      title: 'Gray Mountains',
+      file: 'gray-mountains-map.json',
+    },
   };
 
   const MAX_AREA_PORTRAITS = 6;
   const parchmentPath = getAssetPath('images/ui/backgrounds/parchment.png');
-
-  type LevelLayout = { areas: MapArea[]; aspectRatio: number };
 
   const layoutCache = new Map<string, Promise<LevelLayout>>();
 
@@ -80,11 +96,7 @@
   }
 
   let level = $state<MapLevel>('world');
-  let layoutsByLevel = $state<Record<MapLevel, LevelLayout>>({
-    world: { areas: [], aspectRatio: 1 },
-    academy: { areas: [], aspectRatio: 1 },
-    town: { areas: [], aspectRatio: 1 },
-  });
+  let layoutsByLevel = $state<Record<MapLevel, LevelLayout>>({ ...EMPTY_LAYOUTS });
 
   const view = $derived(LEVELS[level]);
   const layout = $derived(layoutsByLevel[level]);
@@ -119,11 +131,7 @@
       )
     ).then((entries) => {
       if (cancelled) return;
-      const loaded: Record<MapLevel, LevelLayout> = {
-        world: { areas: [], aspectRatio: 1 },
-        academy: { areas: [], aspectRatio: 1 },
-        town: { areas: [], aspectRatio: 1 },
-      };
+      const loaded: Record<MapLevel, LevelLayout> = { ...EMPTY_LAYOUTS };
       for (const [key, data] of entries) loaded[key] = data;
       layoutsByLevel = loaded;
     });
@@ -162,6 +170,7 @@
   function drillLevel(areaKey: string): MapLevel | null {
     if (level !== 'world') return null;
     if (areaKey === 'academy' || areaKey === 'town') return areaKey;
+    if (areaKey === 'grey-mountains') return 'gray_mountains';
     return null;
   }
 
@@ -210,8 +219,11 @@
 
   function backFromPlace() {
     const regionKey = selectedPlace?.regionKey;
-    if (regionKey === 'academy' || regionKey === 'town') level = regionKey;
-    else level = 'world';
+    if (regionKey === 'academy' || regionKey === 'town' || regionKey === 'gray_mountains') {
+      level = regionKey;
+    } else {
+      level = 'world';
+    }
     clearSelectedSimPlace();
   }
 </script>

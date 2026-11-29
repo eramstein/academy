@@ -69,6 +69,7 @@ export enum ActionType {
   StudyAbilities = 'study_abilities',
   Invite = 'invite',
   TradeCards = 'trade_cards',
+  GatherResources = 'gather_resources',
 }
 
 export enum NarrationType {

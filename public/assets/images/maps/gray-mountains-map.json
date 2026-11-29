@@ -1,0 +1,41 @@
+{
+  "image": "gray-mountains.jpg",
+  "imageWidth": 1254,
+  "imageHeight": 1254,
+  "coordinateSystem": "percentage",
+  "notes": "Rectangles are approximate clickable areas measured from the top-left of the full illustration. Coordinates are percentages of the image dimensions and include each place's ribbon label.",
+  "locations": [
+    {
+      "key": "mithril-mine",
+      "name": "Mithril Mine",
+      "x": 3,
+      "y": 15,
+      "width": 43,
+      "height": 38
+    },
+    {
+      "key": "lake-above-town",
+      "name": "Lake Above Town",
+      "x": 54,
+      "y": 14,
+      "width": 43,
+      "height": 37
+    },
+    {
+      "key": "lost-hut",
+      "name": "The Lost Hut",
+      "x": 3,
+      "y": 55,
+      "width": 43,
+      "height": 40
+    },
+    {
+      "key": "thermal-cave",
+      "name": "Thermal Cave",
+      "x": 54,
+      "y": 54,
+      "width": 43,
+      "height": 41
+    }
+  ]
+}

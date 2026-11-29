@@ -42,6 +42,11 @@ import { getLeagueMatchActions, startMatch, type StartMatchParameters } from './
 import { move, type MoveParameters } from './move';
 import { negotiate, type NegotiateParameters } from './negotiation';
 import {
+  gatherResources,
+  getGatherActions,
+  type GatherResourcesParameters,
+} from './gather';
+import {
   getRelationalActions,
   getSocializeActions,
   socialize,
@@ -67,6 +72,7 @@ export function getPossibleActions(): Action[] {
   actions.push(...getRelationalActions());
   actions.push(...getLeagueMatchActions());
   actions.push(...getTradeCardActions());
+  actions.push(...getGatherActions());
 
   // check if the number of actions is limited by period
   let filteredActions = actions.filter((action) => isActionUnderPeriodLimit(action));
@@ -167,4 +173,6 @@ const actionFunctions: Record<
   [ActionType.CraftArtifact]: (parameters) =>
     craftArtifact(parameters as CraftArtifactParameters),
   [ActionType.TradeCards]: (parameters) => tradeCards(parameters as TradeCardsParameters),
+  [ActionType.GatherResources]: (parameters) =>
+    gatherResources(parameters as GatherResourcesParameters),
 };

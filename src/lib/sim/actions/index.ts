@@ -11,3 +11,4 @@ export * from './enchanting';
 export * from './artificery';
 export * from './craft-artifact';
 export * from './trade';
+export * from './gather';
