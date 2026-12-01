@@ -12878,5 +12878,453 @@
     ],
     "characterArc": "ousmane",
     "place": "gray_mountains"
+  },
+  {
+    "key": "ousmane_thousand_compliments",
+    "title": "The Night of a Thousand Compliments",
+    "invitationText": "Ousmane is watching the students around him with a mischievous smile. He seems to have a challenge in mind.",
+    "text": "Ousmane leans back in his chair, surveying the cafeteria with the satisfied expression of a general inspecting a particularly promising battlefield.\n\n\"Antonio, my young friend. I have noticed a serious deficiency in your education.\"\n\nYou glance suspiciously at your plate. You were rather hoping to finish dinner without being educated.\n\n\"The art of making a woman smile! A gentleman should be able to brighten a lady's evening with a few well-chosen words. And you, my friend, have been neglecting your training.\"\n\nHe gestures toward three familiar faces across the cafeteria: Molly, Emma, and Elsa.\n\n\"Choose one. Make her smile, and I'll give you one of my cards. Fail, and I'll show you how it's done.\"\n\nHe produces three cards from his pocket, fanning them out enticingly. This is suddenly a rather serious educational opportunity.",
+    "triggers": [
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "evening"
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Approach Molly",
+        "attributeCheck": {
+          "attribute": "charisma",
+          "difficulty": "easy",
+          "successEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "You approach Molly, who greets you with her usual warmth. You offer her a cheerful compliment, and she breaks into a delighted smile.\n\n\"That's very sweet of you, Antonio!\"\n\nFrom across the room, Ousmane raises his hands in theatrical surrender.\n\n\"Well done! Although I must say, choosing Molly is rather like challenging a puppy to a friendliness contest.\""
+              }
+            },
+            {
+              "type": "offer_card_gifts",
+              "parameters": {
+                "count": 3,
+                "poolKeys": ["ousmane", "base"]
+              }
+            }
+          ],
+          "failureEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "You approach Molly and attempt something charming. Unfortunately, halfway through your carefully prepared compliment, you become rather tangled in your own words.\n\nMolly looks at you with concern. \"Are you all right, Antonio?\"\n\nBefore you can recover, Ousmane appears at your side.\n\n\"Molly, my dear! Has anyone told you that your smile could convince a miser to give away his last coin?\"\n\nMolly laughs. \"Oh, Ousmane! You're terrible!\"\n\nHe turns to you with a triumphant grin. \"Observe, my young apprentice. Simplicity. Confidence. And above all, impeccable timing.\""
+              }
+            },
+            {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "ousmane",
+                "relationParameter": "friendship",
+                "amount": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "text": "Approach Emma",
+        "attributeCheck": {
+          "attribute": "intelligence",
+          "difficulty": "hard",
+          "successEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "Emma is absorbed in a book when you approach. She looks up, one eyebrow already raised.\n\n\"Antonio. Should I be worried?\"\n\nRather than attempting a conventional compliment, you make a clever observation about her reading, delivering it with just enough playful irreverence to provoke her competitive spirit.\n\nEmma regards you for a moment, then a reluctant smile curls at the corner of her lips.\n\n\"That was almost intelligent, Fibonacci. I suppose miracles do happen.\"\n\nFrom his table, Ousmane applauds silently, looking thoroughly impressed.\n\n\"Ah! You used your brain! An unconventional weapon in the art of seduction, but a formidable one!\""
+              }
+            },
+            {
+              "type": "offer_card_gifts",
+              "parameters": {
+                "count": 3,
+                "poolKeys": ["ousmane", "base"]
+              }
+            },
+            {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "emma",
+                "relationParameter": "respect",
+                "amount": 1
+              }
+            }
+          ],
+          "failureEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "Emma looks up as you begin an elaborate attempt at wit. Unfortunately, you have underestimated both the complexity of your joke and the speed of her mind.\n\nShe listens politely, then tilts her head.\n\n\"Antonio, was that supposed to be clever, or are you asking for help?\"\n\nOusmane, who has been observing from a safe distance, decides to intervene.\n\n\"Emma! Forgive my young friend's awkwardness. I believe he was merely trying to say that your intelligence is matched only by your beauty.\"\n\nEmma glances between you.\n\n\"Ousmane, are you giving him lessons again?\"\n\n\"Naturally!\"\n\n\"Then I suggest he ask for a refund.\"\n\nShe smiles broadly. Ousmane bows, accepting the defeat with considerable dignity for a man who is laughing so hard."
+              }
+            },
+            {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "ousmane",
+                "relationParameter": "friendship",
+                "amount": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "text": "Approach Elsa",
+        "attributeCheck": {
+          "attribute": "charisma",
+          "difficulty": "hard",
+          "successEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "Elsa regards your approach with the cool composure of a queen receiving a minor provincial official.\n\n\"Yes, Antonio?\"\n\nYou resist the temptation to flatter her extravagantly. Instead, you offer a compliment that acknowledges her formidable presence, with just enough confidence and playful boldness to avoid sounding intimidated.\n\nElsa studies you for a moment.\n\n\"How unexpectedly perceptive of you.\"\n\nThe smallest smile appears on her lips. Brief, restrained, but unmistakable.\n\nYou glance toward Ousmane. He is staring in disbelief.\n\n\"My friend,\" he whispers when you return, \"I have witnessed men survive battles with less impressive odds.\"\n\nHe hands you your reward with genuine admiration."
+              }
+            },
+            {
+              "type": "offer_card_gifts",
+              "parameters": {
+                "count": 3,
+                "poolKeys": ["ousmane", "base"]
+              }
+            },
+            {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "elsa",
+                "relationParameter": "respect",
+                "amount": 1
+              }
+            }
+          ],
+          "failureEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "You approach Elsa and attempt your most charming introduction.\n\nShe listens with the expression of someone being asked to approve a particularly unnecessary expense.\n\n\"Was there something you wanted, Antonio?\"\n\nBefore you can explain, Ousmane strides forward with his customary confidence.\n\n\"Lady Elsa! I simply wished to compliment your extraordinary elegance. You put the entire Academy to shame.\"\n\nElsa's expression remains perfectly composed.\n\n\"How kind of you, Ousmane. I shall endeavor to recover from the shock.\"\n\nOusmane places a hand over his heart.\n\n\"Cruelty! And from such a beautiful lady!\"\n\nFor the briefest instant, Elsa's lips twitch.\n\n\"There. You have your smile. Now do allow me to finish my dinner.\"\n\nOusmane retreats triumphantly.\n\n\"You see, Antonio? Even the iciest fortress has a weakness.\""
+              }
+            },
+            {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "ousmane",
+                "relationParameter": "friendship",
+                "amount": 1
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "characterArc": "ousmane",
+    "emotion": "laughing",
+    "place": "cafeteria"
+  },
+  {
+    "key": "ousmane_two_hammers_one_genius",
+    "text": "You find Ousmane and Frank standing over a workbench, examining an elaborate contraption of brass tubes, gears, and enchanted crystals. The device is rather beautiful, though its purpose is entirely mysterious. Ousmane is gesturing enthusiastically at a complex diagram, while Frank regards it with the expression of a man who has just been asked to hammer a nail with a violin.\n\n\"Antonio! Excellent timing!\" Ousmane beams. \"We require an impartial judge. Frank here believes that everything in the world can be improved by making it thicker.\"\n\n\"And Ousmane,\" Frank replies, \"believes that a machine isn't finished until it has enough delicate parts to break in twelve different ways.\"\n\nThey explain that they're developing a device to assist artificers during crafting. Ousmane favors a sophisticated mechanism that stimulates creativity and helps the artificer discover new combinations of essences. Frank prefers something simpler, reliable enough to survive the daily abuse of an Academy workshop.\n\n\"Observe,\" Ousmane says, pointing to his design. \"Elegance! Ingenuity! The very spirit of invention!\"\n\nFrank picks up a heavy iron component. \"And this,\" he announces, dropping it onto the workbench with a satisfying thud, \"works.\"\n\nBoth men turn to you expectantly. You suspect that impartiality, in this particular case, means agreeing with whoever is currently speaking.",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 10
+        }
+      },
+      {
+        "triggerType": "relation_parameter",
+        "parameters": {
+          "characterKey": "ousmane",
+          "relationParameter": "friendship",
+          "value": 1
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "evening"
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Support Ousmane's elegant design",
+        "nextNode": "ending",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You suggest that an artificery device ought to do more than merely function. It should inspire its user, encourage experimentation, and perhaps occasionally achieve something nobody intended.\n\n\"Precisely!\" Ousmane exclaims, throwing an arm around your shoulders. \"You see, Frank? The young man understands the soul of artificery!\"\n\n\"The young man,\" Frank mutters, \"has never had to repair one of your inventions.\"\n\nThe two of you spend the next hour refining the delicate mechanism. Frank watches with growing skepticism, occasionally contributing a practical suggestion that Ousmane incorporates while pretending it had been his intention all along.\n\nEventually, the contraption springs to life. A gentle cascade of colored lights dances through its crystals, and an open book on the workbench begins filling with intricate diagrams.\n\nOusmane grins. \"Magnificent! A machine that helps an artificer find inspiration!\"\n\nFrank examines the result. \"It's a book.\"\n\n\"An _extraordinary_ book.\"\n\n\"Does it at least have a sturdy binding?\"\n\nOusmane sighs, then turns to you with a smile. \"Here, Antonio. Take the pattern. I think you'll make better use of it than either of us.\""
+            }
+          },
+          {
+            "type": "acquire_artifact_pattern",
+            "parameters": {
+              "patternKey": "the_muse_of_artificery"
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "ousmane",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "ousmane",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "ousmane_memory_muse",
+              "type": "memory",
+              "text": "Ousmane greets you with a broad grin. \"Ah, my fellow champion of artistic genius! Have you made good use of our magnificent invention?\" You mention that Frank's contribution was rather important too. \"Naturally. Every masterpiece needs someone to ensure it doesn't fall apart when you pick it up.\"",
+              "knownByNpcKeys": ["ousmane"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Support Frank's practical approach",
+        "nextNode": "ending",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You point out that a workshop tool is only useful if it can withstand the wear and tear of everyday work. A brilliant device that breaks after its first use is not, strictly speaking, a particularly brilliant device.\n\nFrank's enormous beard parts in a satisfied smile. \"There! The boy has sense!\"\n\nOusmane looks wounded. \"Antonio. My dear young friend. I have nurtured your talents, encouraged your ambitions, defended your honor—\"\n\n\"You've known him for a few weeks,\" Frank interrupts.\n\n\"—and this is how you repay me.\"\n\nNevertheless, Ousmane is soon enthusiastically helping you simplify the mechanism. With Frank's guidance, the three of you produce a remarkably sturdy device that handles its work with admirable efficiency.\n\nFrank gives it an experimental blow with his hammer. Nothing breaks.\n\n\"Perfect.\"\n\nOusmane shakes his head. \"Effective, certainly. Reliable, undoubtedly. But where is the poetry?\"\n\n\"In the fact that I won't have to fix it tomorrow,\" Frank replies.\n\nOusmane laughs and opens a small case containing several of his handmade Hordes cards.\n\n\"Well, Antonio, you've earned something for your efforts. Choose one. And don't worry, unlike Frank's inventions, these actually possess a little personality.\""
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["ousmane", "base"]
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "ousmane",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "ousmane_memory_hammers",
+              "type": "memory",
+              "text": "Ousmane folds his arms in mock indignation. \"Tell me, Antonio, have you come to admire my latest creation or to inspect whether Frank considers it sufficiently hammer-proof?\" You suggest that perhaps both qualities have merit. \"Diplomacy! Very good. A pity you didn't discover it before betraying me in the workshop.\"",
+              "knownByNpcKeys": ["ousmane"]
+            }
+          }
+        ]
+      }
+    ],
+    "title": "Two Hammers, One Genius",
+    "invitationText": "Ousmane and Frank are arguing over a half-finished contraption in the workshop.",
+    "characterArc": "ousmane",
+    "place": "academy-workshop",
+    "image": "ousmane_two_hammers_one_genius.jpg",
+    "imageSize": "large",
+    "nodes": {
+      "ending": {
+        "text": "The workshop is considerably messier than when you arrived, but both craftsmen seem delighted with the afternoon's work.\n\n\"Not a bad collaboration,\" Frank admits, examining the finished device.\n\n\"Indeed!\" Ousmane says. \"Three brilliant minds working in harmony.\"\n\n\"Two brilliant minds,\" Frank corrects. \"And one very loud one.\"\n\nOusmane considers this for a moment, then bursts into laughter.\n\n\"Ah, Frank. One day you will appreciate my genius.\"\n\n\"One day,\" Frank replies, reaching for his hammer, \"you'll learn to tighten a bolt properly.\"",
+        "optionTemplates": []
+      }
+    }
+  },
+  {
+    "key": "ousmane_sound_of_thunder",
+    "title": "The Sound of Thunder",
+    "invitationText": "A loud explosion interrupts Ousmane's work in the Academy workshop.",
+    "text": "The workshop is in its usual state of organized chaos. Frank is hammering something into submission, a pair of students are arguing over the proper temperature for melting mithril, and Ousmane is bent over an intricate device, humming cheerfully to himself.\n\n\"Antonio! Come and see this. A little improvement to the stabilizer. If my calculations are correct, it should make the whole mechanism nearly impossible to overload.\"\n\nHe adjusts a small copper dial. There is a faint whistling sound.\n\n\"If my calculations are _incorrect_, however—\"\n\n**BANG!**\n\nA flash of light, a deafening crack, and a cloud of blue smoke engulf the workbench. You instinctively duck.\n\nOusmane moves even faster. In an instant he is crouched behind a heavy cabinet, one arm raised protectively over his head. His other hand reaches for something at his hip that isn't there.\n\nFor a moment, he seems not to recognize his surroundings.\n\nThen Frank's voice booms across the workshop.\n\n\"WHO BLEW UP MY WORKBENCH?\"\n\nThe smoke begins to clear. Nothing seems seriously damaged, except perhaps Ousmane's calculations. The other students are already laughing.\n\nOusmane slowly straightens. His face is pale, and his usual broad smile is nowhere to be seen.\n\n\"Well,\" he says at last, brushing imaginary dust from his coat. \"I suppose we can consider the overload protection thoroughly tested.\"\n\nHe attempts a laugh. It doesn't quite work.\n\nYou notice that his hands are trembling.",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 12
+        }
+      },
+      {
+        "triggerType": "relation_parameter",
+        "parameters": {
+          "characterKey": "ousmane",
+          "relationParameter": "friendship",
+          "value": 2
+        }
+      },
+      {
+        "triggerType": "character_present",
+        "parameters": {
+          "characterKey": "ousmane"
+        }
+      },
+      {
+        "triggerType": "place",
+        "parameters": {
+          "placeKey": "academy-workshop"
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "evening"
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Are you all right?",
+        "nextNode": "a_soldiers_gift",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You approach him quietly.\n\n\"Ousmane? Are you all right?\"\n\n\"Of course! A little explosion never hurt anyone.\" He glances at the scorched remains of his device. \"Except my professional reputation, perhaps.\"\n\nYou don't look convinced.\n\nOusmane studies your face for a moment, then sighs.\n\n\"Ah, Antonio. You have the unfortunate habit of noticing things.\"\n\nHe pulls up a stool, sits down, and takes a slow breath.\n\n\"There was a time when a sound like that meant something rather different. You learn to react quickly. Sometimes your body remembers what your mind would prefer to forget.\"\n\nHe looks toward the workshop windows.\n\n\"Funny thing, isn't it? You spend years learning to survive a war. Then you spend years teaching yourself that it is over.\"\n\nYou sit beside him for a while. Eventually, his breathing settles.\n\n\"Don't look so worried, little brother. I've faced worse things than a faulty stabilizer.\" He pauses. \"Though I confess I've seldom faced one so poorly constructed.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "ousmane",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "ousmane_military_trauma",
+              "amount": 2
+            }
+          },
+          {
+            "type": "add_known_trait",
+            "parameters": {
+              "characterKey": "ousmane",
+              "title": "Battlefield reflexes",
+              "description": "Ousmane sometimes experiences involuntary reactions to sounds that remind him of his military service, although he rarely speaks about it."
+            }
+          }
+        ]
+      },
+      {
+        "text": "Give him some space.",
+        "nextNode": "a_soldiers_gift",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You recognize that something is wrong, but decide not to question him in front of the others.\n\nInstead, you help Frank clear the debris, offering Ousmane a chance to recover without attracting further attention.\n\nA few minutes later, Ousmane joins you at the workbench.\n\n\"Thank you, Antonio.\"\n\n\"For cleaning up?\"\n\n\"For not asking questions.\"\n\nHe examines a twisted piece of copper.\n\n\"Some memories are stubborn creatures. You can lock them away for years, and they still find a way to make themselves heard.\"\n\nYou nod, leaving him the freedom to continue.\n\nHe doesn't, but he gives your shoulder a grateful squeeze.\n\n\"Come, little brother. Let's see whether we can salvage anything. I refuse to let a piece of copper defeat two perfectly respectable artificers.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "ousmane",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "ousmane_military_trauma",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_known_trait",
+            "parameters": {
+              "characterKey": "ousmane",
+              "title": "Stubborn memories",
+              "description": "Certain loud noises seem to bring back unpleasant memories of Ousmane's military service."
+            }
+          }
+        ]
+      },
+      {
+        "text": "Help him regain his composure.",
+        "nextNode": "a_soldiers_gift",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You pull up a stool beside him and examine the wreckage.\n\n\"Well, I believe I've identified the problem.\"\n\nOusmane looks at you.\n\n\"Have you?\"\n\n\"Yes. The mechanism appears to have exploded.\"\n\nHe stares at you for a moment, then lets out an unexpected laugh.\n\n\"Remarkable! Such keen powers of observation. The Academy is fortunate to have you.\"\n\nYou grin, but keep your voice low.\n\n\"Seriously, though. You gave me quite a fright.\"\n\nHis smile fades a little.\n\n\"Forgive me. Old habits. There were times when a loud noise meant you had perhaps a second to react. You don't easily forget that lesson.\"\n\nHe rubs his forehead.\n\n\"I suppose I must look rather foolish.\"\n\n\"Actually, you were behind cover before I even realized something had happened.\"\n\n\"Ha! You see? Still faster than you, little brother.\"\n\nHis smile is genuine this time, if a little weary."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "ousmane",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "ousmane_military_trauma",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_known_trait",
+            "parameters": {
+              "characterKey": "ousmane",
+              "title": "Old habits",
+              "description": "Ousmane's military experience left him with reflexes and memories that sometimes intrude upon his peaceful life."
+            }
+          }
+        ]
+      }
+    ],
+    "nodes": {
+      "a_soldiers_gift": {
+        "text": "Once the workshop has returned to its customary level of controlled destruction, Ousmane rummages through his belongings and produces a card.\n\n\"Here. I want you to have this.\"\n\nYou examine it. The illustration depicts a small company of soldiers holding a narrow mountain pass against a much larger force.\n\n**The Rearguard.**\n\n\"One of my earlier creations,\" he explains. \"I made it when I first began studying artificery. It's a defensive card. Not especially glamorous, but dependable.\"\n\nHe smiles faintly.\n\n\"That's something they teach you in the army. Everyone admires the glorious charge, but sometimes the most important soldier is the one who stays behind and makes sure everyone else gets home.\"\n\nHe places the card in your hand.\n\n\"Take good care of it, Antonio. And remember: there's no shame in knowing when to take cover.\"\n\nFrom the other side of the workshop, Frank bellows:\n\n\"OUSMANE! ARE YOU GOING TO HELP ME FIX THIS TABLE OR NOT?\"\n\nOusmane closes his eyes.\n\n\"On the other hand, there are battles from which retreat is impossible.\"\n\nHe gets to his feet, claps you on the shoulder, and marches bravely toward his fate.",
+        "effects": [
+          {
+            "effect": {
+              "type": "offer_card_gifts",
+              "parameters": {
+                "count": 1,
+                "specificCardKeys": ["the_rearguard"]
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_sound_of_thunder",
+                "type": "memory",
+                "text": "\"You know, Antonio,\" Ousmane remarks, \"I've been thinking about that unfortunate stabilizer experiment.\" You ask whether he's finally discovered what went wrong. \"Oh, certainly. I made the elementary mistake of trusting my own calculations.\" He smiles. \"And thank you, by the way. For how you handled things afterward. I appreciated it.\"",
+                "knownByNpcKeys": ["ousmane"]
+              }
+            }
+          }
+        ],
+        "optionTemplates": [],
+        "title": "A Soldier's Gift"
+      }
+    },
+    "characterArc": "ousmane",
+    "image": "ousmane_sound_of_thunder.jpg",
+    "place": "academy-workshop",
+    "imageSize": "large"
   }
 ]

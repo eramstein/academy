@@ -210,7 +210,7 @@
     "id": "repair_team",
     "name": "Repair Team",
     "imageFileName": "repair_team",
-    "cost": 6,
+    "cost": 7,
     "colors": [
       {
         "color": "black",
@@ -219,7 +219,7 @@
     ],
     "poolKeys": ["ousmane", "base"],
     "type": "unit",
-    "power": 2,
+    "power": 3,
     "maxHealth": 6,
     "retaliate": 1,
     "keywords": {
@@ -245,6 +245,82 @@
                 "range": {
                   "unitType": "building"
                 }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "h_risson_cochon",
+    "name": "Hérisson Cochon",
+    "imageFileName": "h_risson_cochon",
+    "cost": 6,
+    "colors": [
+      {
+        "color": "black",
+        "count": 2
+      }
+    ],
+    "poolKeys": ["ousamne", "base"],
+    "type": "unit",
+    "power": 2,
+    "maxHealth": 6,
+    "retaliate": 6,
+    "abilities": [
+      {
+        "trigger": {
+          "type": "On Turn Start",
+          "range": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "damagePlayer",
+              "args": {
+                "damage": 1,
+                "opposingPlayer": false
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the_rearguard",
+    "name": "the_rearguard",
+    "imageFileName": "the_rearguard",
+    "cost": 2,
+    "colors": [
+      {
+        "color": "black",
+        "count": 2
+      }
+    ],
+    "poolKeys": ["ousmane", "base"],
+    "type": "unit",
+    "power": 1,
+    "maxHealth": 6,
+    "retaliate": 0,
+    "abilities": [
+      {
+        "trigger": {
+          "type": "On Death",
+          "range": {
+            "allies": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "staticStats",
+              "args": {
+                "power": 1,
+                "retaliate": 1
               }
             }
           }
