@@ -2,8 +2,6 @@
   import { UiView } from '@/lib/_model';
   import { uiState } from '@/lib/_state';
   import {
-    setInteractionLanguage,
-    setLlmFeaturesEnabled,
     setModEnabled,
     setTextSpeed,
     settings,
@@ -12,10 +10,6 @@
   } from '@/lib/_state/settings.svelte';
   import { getLoadedMods, type ModManifestEntry } from '@/lib/mods';
   import { loadEventTemplates } from '@/lib/sim/events';
-  import {
-    INTERACTION_LANGUAGE_OPTIONS,
-    type InteractionLanguage,
-  } from '@/lib/sim/interactions/language';
   import { getDataBackgroundPath, getTableImagePath } from '@/lib/_utils/asset-paths';
 
   const mods = $derived(getLoadedMods());
@@ -24,21 +18,11 @@
     setTextSpeed(value);
   }
 
-  function onLlmFeaturesChange(enabled: boolean) {
-    setLlmFeaturesEnabled(enabled);
-  }
-
-  function onLanguageChange(language: InteractionLanguage) {
-    setInteractionLanguage(language);
-  }
-
   function modSummary(mod: ModManifestEntry): string {
     const parts: string[] = [];
     const events = Array.isArray(mod.events) ? mod.events.length : 0;
-    const interactions = Array.isArray(mod.interactions) ? mod.interactions.length : 0;
     const images = mod.activityImages.length + mod.eventImages.length;
     if (events) parts.push(`${events} event${events === 1 ? '' : 's'}`);
-    if (interactions) parts.push(`${interactions} interaction${interactions === 1 ? '' : 's'}`);
     if (images) parts.push(`${images} image${images === 1 ? '' : 's'}`);
     return parts.length ? parts.join(' · ') : 'Empty mod';
   }
@@ -88,66 +72,9 @@
 
     <section class="setting">
       <div class="setting-label">
-        <h2>LLM features</h2>
-        <p>
-          Structured social interactions and other content that calls the language model. Turn off
-          to hide those options.
-        </p>
-      </div>
-      <div class="speed-options" role="radiogroup" aria-label="LLM features">
-        <button
-          type="button"
-          class="speed-option"
-          class:selected={settings.llmFeaturesEnabled}
-          role="radio"
-          aria-checked={settings.llmFeaturesEnabled}
-          onclick={() => onLlmFeaturesChange(true)}
-        >
-          <span class="option-label">On</span>
-          <span class="option-hint">Interactions and LLM-gated events</span>
-        </button>
-        <button
-          type="button"
-          class="speed-option"
-          class:selected={!settings.llmFeaturesEnabled}
-          role="radio"
-          aria-checked={!settings.llmFeaturesEnabled}
-          onclick={() => onLlmFeaturesChange(false)}
-        >
-          <span class="option-label">Off</span>
-          <span class="option-hint">Hide LLM-powered options</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="setting">
-      <div class="setting-label">
-        <h2>Language</h2>
-        <p>Language of generated social interactions: the scene and the choices you can pick.</p>
-      </div>
-      <div class="speed-options" role="radiogroup" aria-label="Language">
-        {#each INTERACTION_LANGUAGE_OPTIONS as option (option.value)}
-          <button
-            type="button"
-            class="speed-option"
-            class:selected={settings.language === option.value}
-            role="radio"
-            aria-checked={settings.language === option.value}
-            onclick={() => onLanguageChange(option.value)}
-          >
-            <span class="option-label">{option.label}</span>
-            <span class="option-hint">{option.hint}</span>
-          </button>
-        {/each}
-      </div>
-    </section>
-
-    <section class="setting">
-      <div class="setting-label">
         <h2>Mods</h2>
         <p>
-          Local content under <code>mods/</code>. Turn a mod off to hide its events, interactions,
-          and images.
+          Local content under <code>mods/</code>. Turn a mod off to hide its events and images.
         </p>
       </div>
       {#if mods.length === 0}

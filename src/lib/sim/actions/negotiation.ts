@@ -9,7 +9,7 @@ export interface NegotiateParameters {
   subscriptionType?: SubscriptionType;
   duration?: number;
   partner: string; // NPC key
-  /** Authored outcome prose; when set, skips LLM check narration. */
+  /** Authored outcome prose; when set, skips stock check narration. */
   successText?: string;
   failureText?: string;
 }
@@ -34,7 +34,7 @@ export async function negotiate(parameters: NegotiateParameters): Promise<string
       },
       isLongAction: false,
     },
-    hasAuthoredOutcome ? { skipLlmNarration: true } : undefined
+    hasAuthoredOutcome ? { skipCheckText: true } : undefined
   );
   const outcomeText = success ? parameters.successText : parameters.failureText;
   if (outcomeText) {

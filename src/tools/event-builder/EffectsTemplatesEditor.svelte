@@ -197,8 +197,6 @@
         };
       case EventEffectType.UnlockPlace:
         return { placeKey: placeKeys[0] ?? '' };
-      case EventEffectType.StartInteraction:
-        return { characterKey: '', interactionKey: '', situation: '' };
       default:
         return {};
     }
@@ -1273,31 +1271,6 @@
                   <option value={placeKey}>{PLACES[placeKey].name}</option>
                 {/each}
               </select>
-            {:else if effect.type === EventEffectType.StartInteraction}
-              <input
-                class="input arg"
-                value={effect.parameters.characterKey ?? ''}
-                placeholder="character key"
-                aria-label="Character key"
-                oninput={(e) =>
-                  setParameter(i, 'characterKey', (e.currentTarget as HTMLInputElement).value)}
-              />
-              <input
-                class="input arg"
-                value={effect.parameters.interactionKey ?? ''}
-                placeholder="interaction key"
-                aria-label="Interaction key"
-                oninput={(e) =>
-                  setParameter(i, 'interactionKey', (e.currentTarget as HTMLInputElement).value)}
-              />
-              <input
-                class="input arg"
-                value={effect.parameters.situation ?? ''}
-                placeholder="situation (overrides template)"
-                aria-label="Situation"
-                oninput={(e) =>
-                  setParameter(i, 'situation', (e.currentTarget as HTMLInputElement).value)}
-              />
             {:else if effect.type === EventEffectType.Move}
               <select
                 class="input arg"

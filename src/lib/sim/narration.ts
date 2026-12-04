@@ -5,14 +5,9 @@ import {
   resolveEventImageFileName,
 } from '@/lib/_utils/asset-paths';
 import { generateImage, isImageGenAvailable } from '@/lib/image_gen';
-import {
-  generateAttemptedActionNarration,
-  generateAttributeCheckNarration,
-} from '@/lib/llm/prompts';
 import { ActivityType, type CardTemplate, type DayPeriod, type ScheduledActivity } from '../_model';
-import { ActionType, Emotion, NarrationType } from '../_model/enums-sim';
+import { Emotion, NarrationType } from '../_model/enums-sim';
 import type {
-  Action,
   AttributeCheck,
   CraftingKnowledgeGain,
   EventImageSize,
@@ -117,25 +112,20 @@ async function fillNarrationImage(id: string, imagePrompt: string) {
 }
 
 function portraitKeyForNarration(entry: Narration): string {
-  const fromAction = focusCharacterKey(
-    entry.attributeCheck?.attemptedAction ?? entry.attemptedAction
-  );
-  if (fromAction && (gs.characters[fromAction] || fromAction === gs.player.key)) {
-    return fromAction;
+  const fromAction = entry.attributeCheck?.attemptedAction ?? entry.attemptedAction;
+  const params = fromAction?.actionParameters ?? {};
+  const fromParams =
+    (typeof params.characterKey === 'string' && params.characterKey) ||
+    (typeof params.partner === 'string' && params.partner) ||
+    (typeof params.opponentKey === 'string' && params.opponentKey) ||
+    (params.job && typeof params.job.employerKey === 'string' && params.job.employerKey) ||
+    undefined;
+  if (fromParams && (gs.characters[fromParams] || fromParams === gs.player.key)) {
+    return fromParams;
   }
   const mentioned = entry.mentions?.characters.find(([, id]) => Boolean(gs.characters[id]));
   if (mentioned) return mentioned[1];
   return gs.player.key;
-}
-
-function focusCharacterKey(action?: Action): string | undefined {
-  if (!action) return undefined;
-  const params = action.actionParameters ?? {};
-  if (typeof params.characterKey === 'string') return params.characterKey;
-  if (typeof params.partner === 'string') return params.partner;
-  if (typeof params.opponentKey === 'string') return params.opponentKey;
-  if (params.job && typeof params.job.employerKey === 'string') return params.job.employerKey;
-  return undefined;
 }
 
 async function loadCharacterPortrait(characterKey: string): Promise<Blob> {
@@ -183,7 +173,7 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-/** Push a check into the narration stream. LLM text waits until resolveAttributeCheckNarration. */
+/** Push a check into the narration stream. */
 export function narrateAttributeCheck(attributeCheck: AttributeCheck): string {
   const id = crypto.randomUUID();
   narrate({
@@ -195,36 +185,17 @@ export function narrateAttributeCheck(attributeCheck: AttributeCheck): string {
   return id;
 }
 
-/** After the roll resolves, fill LLM narration for a previously pending check. */
+/** After the roll resolves, fill short stock narration for a previously pending check. */
 export function resolveAttributeCheckNarration(id: string, attributeCheck: AttributeCheck) {
   const entry = gs.scene.narration.find((narration) => narration.id === id);
-  if (entry) {
-    entry.attributeCheck = attributeCheck;
-  }
-  void fillAttributeCheckNarration(id, attributeCheck);
-}
-
-async function fillAttributeCheckNarration(id: string, attributeCheck: AttributeCheck) {
-  let text: string;
-  let imagePrompt: string | undefined;
-  try {
-    const result = await generateAttributeCheckNarration(attributeCheck);
-    text = result.text;
-    imagePrompt = result.imagePrompt;
-  } catch (error) {
-    console.error('Failed to generate attribute check narration', error);
-    text = fallbackAttributeCheckText(attributeCheck);
-  }
-  const entry = gs.scene.narration.find((narration) => narration.id === id);
   if (!entry) return;
+  entry.attributeCheck = attributeCheck;
+  const text = attributeCheckText(attributeCheck);
   entry.text = text;
   entry.mentions = findMentions(text);
-  if (imagePrompt) {
-    void fillNarrationImage(id, imagePrompt);
-  }
 }
 
-function fallbackAttributeCheckText(attributeCheck: AttributeCheck): string {
+function attributeCheckText(attributeCheck: AttributeCheck): string {
   const verb = attributeCheck.critical
     ? attributeCheck.success
       ? 'brilliantly succeed through'
@@ -233,81 +204,6 @@ function fallbackAttributeCheckText(attributeCheck: AttributeCheck): string {
       ? 'succeed through'
       : 'fall short despite';
   return `You ${verb} your ${attributeCheck.attribute}.`;
-}
-
-/** Outcome of a check that should shape the prose without appearing as its own narration. */
-export type SilentCheckOutcome = {
-  success: boolean;
-  critical: boolean;
-  attribute: string;
-  difficulty: string;
-};
-
-export type AttemptedNarrationHints = {
-  /** Called after generated prose is saved. Skipped when the model call fails. */
-  onGenerated?: () => void;
-};
-
-export function narrateAttemptedAction(
-  action: Action,
-  outcome?: SilentCheckOutcome,
-  hints?: AttemptedNarrationHints
-) {
-  const id = crypto.randomUUID();
-  narrate({
-    id,
-    text: '',
-    type: NarrationType.Text,
-    attemptedAction: action,
-  });
-  void fillAttemptedActionNarration(id, action, outcome, hints);
-}
-
-async function fillAttemptedActionNarration(
-  id: string,
-  action: Action,
-  outcome?: SilentCheckOutcome,
-  hints?: AttemptedNarrationHints
-) {
-  let text: string;
-  let imagePrompt: string | undefined;
-  let generated = false;
-  try {
-    const result = outcome
-      ? await generateAttributeCheckNarration({
-          success: outcome.success,
-          critical: outcome.critical,
-          roll: 0,
-          attribute: outcome.attribute,
-          difficulty: outcome.difficulty,
-          target: 0,
-          attemptedAction: action,
-        })
-      : await generateAttemptedActionNarration(action);
-    text = result.text;
-    imagePrompt = result.imagePrompt;
-    generated = true;
-  } catch (error) {
-    console.error('Failed to generate action narration', error);
-    text = fallbackAttemptedActionText(action);
-  }
-  const entry = gs.scene.narration.find((narration) => narration.id === id);
-  if (!entry) return;
-  entry.text = text;
-  entry.mentions = findMentions(text);
-  if (imagePrompt) {
-    void fillNarrationImage(id, imagePrompt);
-  }
-  if (generated) hints?.onGenerated?.();
-}
-
-function fallbackAttemptedActionText(action: Action): string {
-  const params = action.actionParameters ?? {};
-  if (action.actionType === ActionType.Socialize && typeof params.characterKey === 'string') {
-    const name = gs.characters[params.characterKey]?.name ?? 'someone';
-    return `You try to ${params.socializeType ?? 'talk with'} ${name}.`;
-  }
-  return `You ${String(action.actionType).replace(/_/g, ' ')}.`;
 }
 
 export function narrateText(

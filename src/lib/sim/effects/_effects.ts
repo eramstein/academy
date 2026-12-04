@@ -56,7 +56,6 @@ import {
   type GiftArtifactParameters,
 } from './artifacts';
 import { unlockPlace, type UnlockPlaceParameters } from './places';
-import { startInteraction, type StartInteractionParameters } from './interactions';
 
 export function applyEffect(effect: EventEffect) {
   const result = effectFunctions[effect.type](effect.parameters);
@@ -142,6 +141,4 @@ const effectFunctions: Record<EventEffectType, (parameters: Record<string, any>)
   [EventEffectType.GiftArtifact]: (parameters) =>
     giftArtifact(parameters as GiftArtifactParameters),
   [EventEffectType.UnlockPlace]: (parameters) => unlockPlace(parameters as UnlockPlaceParameters),
-  [EventEffectType.StartInteraction]: (parameters) =>
-    startInteraction(parameters as StartInteractionParameters),
 };

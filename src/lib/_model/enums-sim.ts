@@ -47,8 +47,6 @@ export enum EventEffectType {
   GiveArtifact = 'give_artifact',
   GiftArtifact = 'gift_artifact',
   UnlockPlace = 'unlock_place',
-  /** Open a structured social interaction; `situation` replaces the template default. */
-  StartInteraction = 'start_interaction',
 }
 
 export enum ActionType {
@@ -175,11 +173,6 @@ export enum EventTriggerType {
    * (same sign convention as `resource_owned`).
    */
   GoldOwned = 'gold_owned',
-  /**
-   * User setting `llmFeaturesEnabled` matches `enabled`.
-   * Use to gate LLM-backed events (structured interactions, generated prose, etc.).
-   */
-  LlmFeatures = 'llm_features',
 }
 
 export enum ResourceType {

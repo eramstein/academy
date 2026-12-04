@@ -425,8 +425,8 @@ export async function selectOption(option: EventOption) {
       undefined,
       undefined,
       {
-        // Authored narrate effects already describe the outcome — don't LLM on top.
-        skipLlmNarration: (rolled) =>
+        // Authored narrate effects already describe the outcome — don't add stock check prose.
+        skipCheckText: (rolled) =>
           effectsIncludeNarrate(rolled.success ? check.successEffects : check.failureEffects),
       }
     );
@@ -438,16 +438,14 @@ export async function selectOption(option: EventOption) {
     applyOptionEffects(appliedEffects);
   }
   const nextNode = continuationNode(option, success);
-  // Run actionTemplates (e.g. enrollment pay/negotiate, interaction follow-ups)
-  // before nextNode / scene refresh. Interaction beats keep gs.scene.interaction
-  // set between choices — that must not skip this action.
+  // Run actionTemplates (e.g. enrollment pay/negotiate) before nextNode / scene refresh.
   if (option.outcome.action) {
     await performAction(option.outcome.action);
-    if (sceneWaitingOnEventChoice() || gs.scene.interaction) {
+    if (sceneWaitingOnEventChoice()) {
       return;
     }
     deferredFollowUps.forEach((effect) => applyOptionEffect(effect, characterArc));
-    if (sceneWaitingOnEventChoice() || gs.scene.interaction) {
+    if (sceneWaitingOnEventChoice()) {
       gs.scene.actions = [];
       return;
     }
@@ -455,12 +453,6 @@ export async function selectOption(option: EventOption) {
     if (deferredFollowUps.length > 0) {
       setSceneEvents();
     }
-    return;
-  }
-  // start_interaction (effect) claims the scene before its LLM turn; do not open a
-  // next node or refresh actions while the interaction owns the stage.
-  if (gs.scene.interaction) {
-    gs.scene.actions = [];
     return;
   }
   // Only defer when THIS option started a match. A leftover ongoingBattle must not

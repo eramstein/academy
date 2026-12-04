@@ -714,9 +714,6 @@ function triggerToChange(trigger: EventTrigger): SceneChange | null {
         label: `gold ${cmp} ${Math.abs(value)}`,
       };
     }
-    case EventTriggerType.LlmFeatures:
-      // User setting — enable or disable under Settings; not applied by debug setup.
-      return null;
     default:
       return null;
   }
@@ -987,8 +984,6 @@ function triggerSignature(trigger: EventTrigger): string {
       return `resource:${trigger.parameters.resourceType}:${trigger.parameters.value}`;
     case EventTriggerType.GoldOwned:
       return `gold:${trigger.parameters.value}`;
-    case EventTriggerType.LlmFeatures:
-      return `llm:${trigger.parameters.enabled ? 'on' : 'off'}`;
     default:
       return 'unknown';
   }

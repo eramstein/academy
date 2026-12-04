@@ -115,31 +115,6 @@ const actionTemplateKeys = [
 ].map((m) => m[1]);
 const abilityKeys = [...keywordKeys, ...actionTemplateKeys];
 
-function readInteractionKeys() {
-  const modsRoot = path.join(root, 'mods');
-  if (!fs.existsSync(modsRoot)) return [];
-  const keys = [];
-  for (const entry of fs
-    .readdirSync(modsRoot, { withFileTypes: true })
-    .sort((a, b) => a.name.localeCompare(b.name))) {
-    if (!entry.isDirectory() || !/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(entry.name)) continue;
-    const full = path.join(modsRoot, entry.name, 'interactions.json');
-    if (!fs.existsSync(full)) continue;
-    try {
-      const parsed = JSON.parse(fs.readFileSync(full, 'utf-8'));
-      if (!Array.isArray(parsed)) continue;
-      for (const row of parsed) {
-        if (typeof row?.key === 'string' && row.key) keys.push(row.key);
-      }
-    } catch {
-      // Malformed mod interactions are ignored here; runtime load will skip them.
-    }
-  }
-  return [...new Set(keys)];
-}
-
-const interactionKeys = readInteractionKeys();
-
 let mainEvents;
 try {
   mainEvents = JSON.parse(read('src/data/sim/events.json'));
@@ -379,11 +354,6 @@ function checkTrigger(where, trigger) {
         errors.push(
           `${where}: value must be a non-zero integer (positive = at least, negative = at most)`
         );
-      }
-      break;
-    case 'llm_features':
-      if (typeof params.enabled !== 'boolean') {
-        errors.push(`${where}: enabled must be a boolean`);
       }
       break;
     case 'scheduled_activity':
@@ -843,20 +813,6 @@ function checkEffect(where, effect) {
             }
           }
         }
-      }
-      break;
-    case 'start_interaction':
-      checkOneOf(where, 'characterKey', parameters.characterKey, npcKeys);
-      if (interactionKeys.length) {
-        checkOneOf(where, 'interactionKey', parameters.interactionKey, interactionKeys);
-      } else if (
-        typeof parameters.interactionKey !== 'string' ||
-        !parameters.interactionKey.trim()
-      ) {
-        errors.push(`${where}: interactionKey must be a non-empty string`);
-      }
-      if (typeof parameters.situation !== 'string' || !parameters.situation.trim()) {
-        errors.push(`${where}: situation must be a non-empty string`);
       }
       break;
     case 'new_league_season':

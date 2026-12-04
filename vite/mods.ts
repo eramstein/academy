@@ -15,14 +15,11 @@ export type EventRow = { key?: string; [field: string]: unknown };
 
 export type ModImageKind = 'activities' | 'events';
 
-export type InteractionRow = { key?: string; [field: string]: unknown };
-
 export type ModManifestEntry = {
   id: string;
   activityImages: string[];
   eventImages: string[];
   events: EventRow[];
-  interactions: InteractionRow[];
 };
 
 export type ModsManifest = { mods: ModManifestEntry[] };
@@ -67,10 +64,6 @@ function readEventsArray(filePath: string): EventRow[] {
   return readJsonArray(filePath) as EventRow[];
 }
 
-function readInteractionsArray(filePath: string): InteractionRow[] {
-  return readJsonArray(filePath) as InteractionRow[];
-}
-
 function writeEventsArray(filePath: string, events: EventRow[]) {
   fs.writeFileSync(filePath, JSON.stringify(events, null, 2) + '\n', 'utf-8');
 }
@@ -99,7 +92,6 @@ function listMods(): ModOnDisk[] {
         activityImages: listImageFiles(path.join(dir, 'images', 'activities')),
         eventImages: listImageFiles(path.join(dir, 'images', 'events')),
         events: readEventsArray(path.join(dir, 'events.json')),
-        interactions: readInteractionsArray(path.join(dir, 'interactions.json')),
         eventsPath: path.join(dir, 'events.json'),
       };
     })
@@ -108,12 +100,11 @@ function listMods(): ModOnDisk[] {
 
 export function buildModsManifest(): ModsManifest {
   return {
-    mods: listMods().map(({ id, activityImages, eventImages, events, interactions }) => ({
+    mods: listMods().map(({ id, activityImages, eventImages, events }) => ({
       id,
       activityImages,
       eventImages,
       events,
-      interactions,
     })),
   };
 }

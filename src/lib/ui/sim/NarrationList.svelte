@@ -203,7 +203,7 @@
     }
   });
 
-  // Empty text means an LLM fill is in flight — keep the page scrolled to the caret.
+  // Empty text can appear briefly while a check is pending focus — keep the page scrolled.
   $effect(() => {
     if (activeEntry && !activeEntry.text && !activeEntry.skipCheckText) {
       onProgress?.({ kind: 'layout' });

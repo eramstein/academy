@@ -149,21 +149,21 @@ export function commitAttributeCheck(narrationId: string, usedFocus: number) {
 
 export type AttributeCheckOptions = {
   /**
-   * Skip LLM flavor for this check. Pass a predicate to decide after the roll
+   * Skip stock check prose. Pass a predicate to decide after the roll
    * (e.g. when a narrate effect already covers the outcome).
    */
-  skipLlmNarration?: boolean | ((result: AttributeCheckResult) => boolean);
+  skipCheckText?: boolean | ((result: AttributeCheckResult) => boolean);
   /**
    * Roll and return the result only. No narration entry, and no focus prompt.
    */
   silent?: boolean;
 };
 
-function shouldSkipLlmNarration(
+function shouldSkipCheckText(
   result: AttributeCheckResult,
   options?: AttributeCheckOptions
 ): boolean {
-  const skip = options?.skipLlmNarration;
+  const skip = options?.skipCheckText;
   if (typeof skip === 'function') return skip(result);
   return !!skip;
 }
@@ -174,7 +174,7 @@ function finishAttributeCheckNarration(
   result: AttributeCheckResult,
   options?: AttributeCheckOptions
 ) {
-  if (shouldSkipLlmNarration(result, options)) {
+  if (shouldSkipCheckText(result, options)) {
     const entry = gs.scene.narration.find((narration) => narration.id === narrationId);
     if (entry) {
       entry.attributeCheck = check;
@@ -182,7 +182,7 @@ function finishAttributeCheckNarration(
     }
     return;
   }
-  void resolveAttributeCheckNarration(narrationId, check);
+  resolveAttributeCheckNarration(narrationId, check);
 }
 
 // This is DnD style, very random. A attribute of 10/20 can succeed an extreme difficulty check with some luck.

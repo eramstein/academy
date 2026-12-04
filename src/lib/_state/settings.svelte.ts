@@ -1,18 +1,9 @@
-import {
-  isInteractionLanguage,
-  type InteractionLanguage,
-} from '@/lib/sim/interactions/language';
-
 const LOCAL_STORAGE_KEY_SETTINGS = 'academySettings';
 
 export type TextSpeed = 'instant' | 'fast' | 'normal' | 'slow';
 
 export type GameSettings = {
   textSpeed: TextSpeed;
-  /** LLM-backed content: interactions, and any event gated on `llm_features`. */
-  llmFeaturesEnabled: boolean;
-  /** Language of generated interaction scenes and choice buttons. */
-  language: InteractionLanguage;
   /** Mod ids the player has turned off. Missing ids stay enabled. */
   disabledMods: string[];
 };
@@ -34,8 +25,6 @@ export const TEXT_SPEED_MS: Record<TextSpeed, number> = {
 
 const defaultSettings: GameSettings = {
   textSpeed: 'normal',
-  llmFeaturesEnabled: true,
-  language: 'en',
   disabledMods: [],
 };
 
@@ -56,15 +45,8 @@ function loadSettings(): GameSettings {
     const textSpeed = TEXT_SPEED_OPTIONS.some((o) => o.value === parsed.textSpeed)
       ? (parsed.textSpeed as TextSpeed)
       : defaultSettings.textSpeed;
-    const llmFeaturesEnabled =
-      typeof parsed.llmFeaturesEnabled === 'boolean'
-        ? parsed.llmFeaturesEnabled
-        : defaultSettings.llmFeaturesEnabled;
-    const language = isInteractionLanguage(parsed.language)
-      ? parsed.language
-      : defaultSettings.language;
     const disabledMods = normalizeDisabledMods(parsed.disabledMods);
-    return { textSpeed, llmFeaturesEnabled, language, disabledMods };
+    return { textSpeed, disabledMods };
   } catch (error) {
     console.error('Failed to load settings from localStorage:', error);
     return { ...defaultSettings, disabledMods: [...defaultSettings.disabledMods] };
@@ -83,16 +65,6 @@ export function saveSettings(): void {
 
 export function setTextSpeed(textSpeed: TextSpeed): void {
   settings.textSpeed = textSpeed;
-  saveSettings();
-}
-
-export function setLlmFeaturesEnabled(enabled: boolean): void {
-  settings.llmFeaturesEnabled = enabled;
-  saveSettings();
-}
-
-export function setInteractionLanguage(language: InteractionLanguage): void {
-  settings.language = language;
   saveSettings();
 }
 

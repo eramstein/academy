@@ -23,7 +23,6 @@ import {
   replaceEventTemplates,
   type StoredEventTemplate,
 } from '../_state/event-templates';
-import { settings } from '../_state/settings.svelte';
 import { getAllModEventKeys, getDisabledModEventKeys, getLoadedModEvents, loadMods } from '../mods';
 import { SceneActionTemplates } from './actions';
 import { getActivityIllustrationRefs, probeFirstExistingImage } from './activity-image';
@@ -97,8 +96,6 @@ export interface EventTriggerParameters {
    * Positive `value` = at least; negative = at most.
    */
   [EventTriggerType.GoldOwned]: { value: number };
-  /** Matches when Settings → LLM features equals `enabled`. */
-  [EventTriggerType.LlmFeatures]: { enabled: boolean };
 }
 
 export type EventTrigger = {
@@ -504,8 +501,6 @@ function doesTriggerMatch(trigger: EventTrigger, eventKey: string): boolean {
       return checkResourceOwned(trigger);
     case EventTriggerType.GoldOwned:
       return checkGoldOwned(trigger);
-    case EventTriggerType.LlmFeatures:
-      return settings.llmFeaturesEnabled === trigger.parameters.enabled;
     default:
       return false;
   }

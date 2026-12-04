@@ -29,7 +29,7 @@ Flavor template:
 
 We'll use AI to generate a new Flavor template from a given Gameplay template.
 
-The first step is to create the card name, a prompt for the image generation, and a unit type if it wasn't already in teh gameplay temlplate. This will be done by the same remote LLM API we use in lib/llm (e.g. Mistral).
+Card name, depiction, and optional unit type come from the authored flavor catalog (match or fallback). Runtime LLM text generation was removed.
 
 The second step is to pass the image generation prompt to a local Comfy API that will generate a quick and cheap image locally, and tagged as such in the flavor template.
 

@@ -32,8 +32,6 @@ import {
 } from '../cards/crafting-skills';
 import { buildSpellCard, buildUnitCard, randomUnitTypes } from '../cards/creation';
 import {
-  generateGameplayFromFlavor,
-  mergeGameplayIntoParameters,
   resolveFlavorTemplate,
   toGameplayTemplate,
   type UsedFlavorsBatch,
@@ -236,7 +234,6 @@ export async function getConjurationOtions(
   parameters: CardCreationParameters,
   characterKey = 'player',
   onProgress?: CardSummonProgressHandler,
-  flavorText?: string,
   augury?: ConjurationAugury
 ): Promise<CardCreationResult[]> {
   const character = getActingCharacter(characterKey);
@@ -253,20 +250,6 @@ export async function getConjurationOtions(
     return [];
   }
 
-  const trimmedFlavor = flavorText?.trim() || undefined;
-  // Each option gets its own gameplay params (LLM ok for all slots).
-  const optionParameters = await Promise.all(
-    Array.from({ length: optionsCount }, async () => {
-      const base = trimmedFlavor
-        ? mergeGameplayIntoParameters(
-            conjureParameters,
-            await generateGameplayFromFlavor(trimmedFlavor)
-          )
-        : conjureParameters;
-      return base;
-    })
-  );
-
   const usedFlavors: UsedFlavors = {
     names: new Set(character.collection.map((card) => card.name)),
     images: new Set(character.collection.map((card) => card.imageFileName)),
@@ -274,7 +257,7 @@ export async function getConjurationOtions(
   const options: CardCreationResult[] = [];
   for (let i = 0; i < optionsCount; i++) {
     const result = await getNewCardTemplate(
-      { ...optionParameters[i], discoverUnknown: i === discoveryIndex },
+      { ...conjureParameters, discoverUnknown: i === discoveryIndex },
       false,
       characterKey,
       false,
@@ -617,18 +600,15 @@ async function getUnitTemplate(
 
   const flavor = await resolveFlavorTemplate(toGameplayTemplate(templateParameters), {
     batch: usedFlavors,
-    allowAiGenerate: false,
     onProgress: (event) => {
-      if (event.stage === 'reuse' || event.stage === 'fallback') {
-        draft.name = event.flavor.name;
-        draft.imageFileName = '';
-        if (!constrainedUnitTypes.length && event.flavor.unitTypes?.length) {
-          draft.unitTypes = event.flavor.unitTypes;
-        }
-        onSummonProgress?.('name', draft);
-        draft.imageFileName = event.flavor.imageName;
-        onSummonProgress?.('image', draft);
+      draft.name = event.flavor.name;
+      draft.imageFileName = '';
+      if (!constrainedUnitTypes.length && event.flavor.unitTypes?.length) {
+        draft.unitTypes = event.flavor.unitTypes;
       }
+      onSummonProgress?.('name', draft);
+      draft.imageFileName = event.flavor.imageName;
+      onSummonProgress?.('image', draft);
     },
   });
 
@@ -690,15 +670,12 @@ async function getSpellTemplate(
 
   const flavor = await resolveFlavorTemplate(toGameplayTemplate(templateParameters), {
     batch: usedFlavors,
-    allowAiGenerate: false,
     onProgress: (event) => {
-      if (event.stage === 'reuse' || event.stage === 'fallback') {
-        draft.name = event.flavor.name;
-        draft.imageFileName = '';
-        onSummonProgress?.('name', draft);
-        draft.imageFileName = event.flavor.imageName;
-        onSummonProgress?.('image', draft);
-      }
+      draft.name = event.flavor.name;
+      draft.imageFileName = '';
+      onSummonProgress?.('name', draft);
+      draft.imageFileName = event.flavor.imageName;
+      onSummonProgress?.('image', draft);
     },
   });
 

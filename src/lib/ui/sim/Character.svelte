@@ -4,7 +4,6 @@
   import { gs } from '@/lib/_state';
   import { getUiIconPath, isPaintedUiIcon } from '@/lib/_utils/asset-paths';
   import { performAction, SocializeType } from '@/lib/sim/actions';
-  import { listInteractions } from '@/lib/sim/interactions';
   import OrnateButton from '@/lib/ui/OrnateButton.svelte';
   import Attributes from './Attributes.svelte';
   import CardCrafting from './characters/CardCrafting.svelte';
@@ -30,7 +29,6 @@
   const SOCIALIZE_ICONS: Record<SocializeType, string> = {
     [SocializeType.Chat]: 'handshake',
     [SocializeType.Hangout]: 'mug',
-    [SocializeType.Interaction]: 'taunt',
   };
 
   const traits = $derived(
@@ -66,9 +64,7 @@
     }))
   );
 
-  const socializeBlocked = $derived(
-    !!gs.scene.interaction || (gs.scene.event?.options.length ?? 0) > 0
-  );
+  const socializeBlocked = $derived((gs.scene.event?.options.length ?? 0) > 0);
 
   const socializeAction = $derived(
     socializeBlocked
@@ -89,12 +85,8 @@
     if (!socializeHere) return [];
     const types = socializeAction?.missingParameters?.socializeType;
     if (!Array.isArray(types)) return [];
-    return types
-      .map((type) => (Array.isArray(type) ? type[0] : type) as SocializeType)
-      .filter((type) => type !== SocializeType.Interaction);
+    return types.map((type) => (Array.isArray(type) ? type[0] : type) as SocializeType);
   });
-
-  const interactionOffers = $derived(socializeHere ? listInteractions(character.key) : []);
 
   const matchAction = $derived(
     gs.scene.event?.options.length
@@ -123,7 +115,7 @@
   let pickingMatchDeck = $state(false);
 
   const showCharacterActions = $derived(
-    socializeTypes.length > 0 || interactionOffers.length > 0 || canStartMatch || pickingMatchDeck
+    socializeTypes.length > 0 || canStartMatch || pickingMatchDeck
   );
 
   $effect(() => {
@@ -155,21 +147,6 @@
       missingParameters: {},
     };
     performAction(action);
-  }
-
-  function onInteraction(key: string) {
-    if (!socializeAction) return;
-    pickingMatchDeck = false;
-    performAction({
-      label: 'Socialize',
-      actionType: ActionType.Socialize,
-      isLongAction: false,
-      actionParameters: {
-        characterKey: character.key,
-        socializeType: SocializeType.Interaction,
-        interactionKey: key,
-      },
-    });
   }
 
   function startMatchWithDeck(deckKey: string) {
@@ -259,11 +236,6 @@
           {#each socializeTypes as type (type)}
             <OrnateButton icon={SOCIALIZE_ICONS[type]} onclick={() => onSocialize(type)}>
               {socializeLabel(type)}
-            </OrnateButton>
-          {/each}
-          {#each interactionOffers as offer (offer.key)}
-            <OrnateButton icon={offer.icon} onclick={() => onInteraction(offer.key)}>
-              {offer.label}
             </OrnateButton>
           {/each}
           {#if canStartMatch}

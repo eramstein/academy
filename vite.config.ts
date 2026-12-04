@@ -47,11 +47,6 @@ export default defineConfig(({ command }) => ({
       ],
     },
     proxy: {
-      '/mistral-api': {
-        target: 'https://api.mistral.ai',
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/mistral-api/, ''),
-      },
       '/comfy-api': {
         target: process.env.VITE_COMFY_URL || 'http://127.0.0.1:8188',
         changeOrigin: true,

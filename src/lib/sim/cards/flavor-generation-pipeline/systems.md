@@ -72,30 +72,16 @@ Dexie table `usedFlavorTemplates` (key: `imageName`).
 - Marked when a flavor is successfully applied to a created card.
 - Conjuration option batches also pass an in-memory `UsedFlavors` set so options in the same batch do not reuse names/images.
 
-## Generation (DEV only)
+## Resolution
 
-| Step | Module | Notes |
-| --- | --- | --- |
-| Text | [`generate-text.ts`](generate-text.ts) | Mistral via `completeChat`; JSON `{ name, depiction, unitType? }`. Catalog stores depiction only in `imagePrompt`; full style template is assembled at image time. |
-| Image | [`@/lib/image_gen`](../../../image_gen) | Comfy Desktop Flux.2 Klein (`flux2-klein-text-to-image`, 512×512); `cheapImage: true` |
-| Persist | [`persist.ts`](persist.ts) | `POST /api/save-flavor`, `POST /api/save-card-image` |
-
-Comfy notes:
-
-- Shared service: [`src/lib/image_gen`](../../../image_gen) (configurable backend/workflow; default Comfy + Klein).
-- Workflow API JSON: [`image_gen/workflows/image_flux2_klein_text_to_image_api.json`](../../../image_gen/workflows/image_flux2_klein_text_to_image_api.json).
-- Models: `flux-2-klein-base-4b.safetensors`, `flux-klein-u.safetensors`, `flux2-vae.safetensors`.
-- DEV browser calls use Vite proxy `/comfy-api` → `http://127.0.0.1:8188` (override with `VITE_COMFY_URL`).
-- Comfy writes to its configured output dir (Desktop shared: `ComfyUI-Shared/output`); we fetch via `/view`, then copy into `public/assets/images/cards`.
-
-Orchestrator: [`resolve.ts`](resolve.ts).
+[`resolve.ts`](resolve.ts) matches an unused catalog flavor (or falls back to the best available). Runtime LLM text generation was removed. Image tools under [`@/lib/image_gen`](../../../image_gen) and [`persist.ts`](persist.ts) remain for authoring workflows.
 
 ## Persistence boundaries
 
 | Environment | Catalog | New flavors / images |
 | --- | --- | --- |
-| DEV (Vite) | Bundled JSON + live append via middleware | Writes `card_flavor_templates.json` and `public/assets/images/cards/{imageName}.jpg` |
-| Production | Bundled JSON only | No generation; match + fallback only |
+| DEV (Vite) | Bundled JSON (+ optional authoring tools) | Catalog match / fallback only at runtime |
+| Production | Bundled JSON only | Match + fallback only |
 
 Vite watch ignores `card_flavor_templates.json` to avoid full reloads on append (same pattern as `events.json`).
 
@@ -120,7 +106,6 @@ Vite watch ignores `card_flavor_templates.json` to avoid full reloads on append 
 | `types.ts` | Shared types + `costToPowerLevel` / `toGameplayTemplate` |
 | `match.ts` | Threshold scoring |
 | `used-flavors.ts` | IndexedDB helpers |
-| `generate-text.ts` | LLM step |
 | `persist.ts` | Dev save APIs |
 | `upgrade.ts` | Mock upgrade provider |
-| `resolve.ts` | Match → generate → persist → mark used |
+| `resolve.ts` | Match / fallback → mark used |

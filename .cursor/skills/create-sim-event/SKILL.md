@@ -27,7 +27,6 @@ A mod folder looks like:
 ```
 mods/<mod-id>/
   events.json
-  interactions.json
   images/activities/
   images/events/
 ```
@@ -279,7 +278,6 @@ event selected by the scene scheduler (forced/priority, then period room).
 | `artifact_owned`     | `{ patternKey }`                                                   | Player owns that finished artifact in `artifacts.tools` or `artifacts.trinkets`.        |
 | `resource_owned`     | `{ resourceType, value }`                                          | Player `resources[resourceType]` vs `value`. Positive = at least; negative = at most.   |
 | `gold_owned`         | `{ value }`                                                        | Player `gold` vs `value`. Positive = at least; negative = at most.                      |
-| `llm_features`       | `{ enabled: true }` or `{ enabled: false }`                        | Matches Settings → LLM features. Gate LLM-backed events / interactions.                 |
 
 ### Mapping plain-language `**Trigger:**`
 
@@ -304,7 +302,6 @@ event selected by the scene scheduler (forced/priority, then period room).
 | Owns / has crafted artifact \<patternKey\>                         | `artifact_owned` `{ patternKey }`                                       |
 | Has / at least N \<resource\> (e.g. magic_dust)                    | `resource_owned` `{ resourceType, value }` (positive = at least)        |
 | Has / at least N gold                                              | `gold_owned` `{ value }` (positive = at least)                          |
-| LLM features on / off                                              | `llm_features` `{ enabled: true\|false }`                               |
 
 Prefer `relation_parameter` for lasting friendship / respect / love / rivalry
 thresholds. Scene-entry offers still need `character_present` so they cannot fire
@@ -440,11 +437,8 @@ Option, skill-check, and success/failure effects stay bare `EventEffect[]`
 | `give_artifact`            | `{ patternKey, characterKey? }` — grants a finished tool or trinket instance cloned from that authored pattern; defaults to the player. Does not grant the pattern itself — pair with `acquire_artifact_pattern` if they should also learn to craft it. Distinct from `gift_artifact`, which moves an owned instance from the player to an NPC.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `gift_artifact`            | `{ patternKey, characterKey }` — moves a crafted tool or trinket matching `patternKey` from the player to that NPC. Fails with narration if the player does not own one.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `unlock_place`             | `{ placeKey }` — sets `place.locked = false` so the place becomes visible. Guardians still gate entry until defeated. Markdown e.g. `Unlock place: hidden-cloister`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `start_interaction`        | `{ characterKey, interactionKey, situation }` — opens a structured social interaction with that NPC. `interactionKey` must match a loaded template (e.g. `mods/<id>/interactions.json`). `situation` replaces the template's default situation for the whole session; use `{player}` / `{npc}` as in the template. The runner narrates the opening beat. Do not pair with `**Next:**` on the same option — the interaction owns the scene. Markdown e.g. `Start interaction argument with ousmane: {player} and {npc} face off after the whistle.`                                                                                                                                                                                                                                                                                                                                                                          |
 
 Lines created by `add_chat_topic` are kept on the save. Authored lines in `src/data/sim/chat_topics/` stay in those files.
-
-`start_interaction` needs LLM features on at runtime; a missing or unknown `interactionKey` narrates an error instead of opening the scene.
 
 ### Mapping `## Effects` to couples
 
