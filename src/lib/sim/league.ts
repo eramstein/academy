@@ -53,10 +53,11 @@ export function recordLeagueMatchResult(won: boolean) {
   }
   const opponentKey = gs.ongoingBattle.opponentKey;
   recordPlayedMatch(PLAYER_KEY, opponentKey, won);
-  if (won) {
-    gs.characters[opponentKey].matchesRecord.won++;
-  } else {
-    gs.characters[opponentKey].matchesRecord.lost++;
+  const opponent = gs.characters[opponentKey];
+  if (opponent) {
+    opponent.matchesRecord ??= { won: 0, lost: 0 };
+    if (won) opponent.matchesRecord.won++;
+    else opponent.matchesRecord.lost++;
   }
   autoPlayOtherLeagueMatches();
   // Odd-sized leagues give the player one bye round; those NPC-vs-NPC matches

@@ -1,3 +1,4 @@
+import { npcs } from '@/data/npcs';
 import { PLACES, REGIONS } from '@/data/sim/places';
 import { type BattleState, type GameState, type UiState } from '../_model';
 import { defaultBattleState } from '../battle';
@@ -70,8 +71,11 @@ export const loadGameStateFromLocalStorage = async (id: string) => {
         gs.player.artifactProgress = [];
       }
       delete (gs as { rumors?: unknown }).rumors;
+      gs.characters = mergeSavedCharacters(parsedState.characters);
       for (const character of Object.values(gs.characters)) {
         delete (character as { memories?: unknown }).memories;
+        character.matchesRecord ??= { won: 0, lost: 0 };
+        character.activityHistory ??= {};
       }
       if (!Array.isArray(gs.chatTopics)) {
         gs.chatTopics = [];
@@ -134,6 +138,18 @@ export const loadGameStateFromLocalStorage = async (id: string) => {
     return null;
   }
 };
+
+/** Catalog characters supply fields added after a save was written. Saved progress overlays them. */
+function mergeSavedCharacters(saved: GameState['characters'] | undefined): GameState['characters'] {
+  const merged: GameState['characters'] = {};
+  for (const [key, catalog] of Object.entries(npcs)) {
+    merged[key] = structuredClone(catalog);
+  }
+  for (const [key, character] of Object.entries(saved ?? {})) {
+    merged[key] = merged[key] ? { ...merged[key], ...character } : character;
+  }
+  return merged;
+}
 
 export const resetBattleState = (): void => {
   try {

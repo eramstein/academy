@@ -15,7 +15,7 @@ import type {
   Mentions,
   Narration,
 } from '../_model/model-sim';
-import { gs } from '../_state';
+import { gs, uiState } from '../_state';
 import { getRandomFromArray } from '../_utils/random';
 import type { TransactionParameters } from './actions';
 import { probeFirstExistingImage } from './activity-image';
@@ -78,6 +78,7 @@ function narrationAcceptsPrompt(
 }
 
 async function fillNarrationImage(id: string, imagePrompt: string) {
+  if (uiState.isHeadless) return;
   const entry = gs.scene.narration.find((narration) => narration.id === id);
   if (!narrationAcceptsPrompt(entry, imagePrompt)) return;
   try {

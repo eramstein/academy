@@ -85,7 +85,14 @@ function getUnusedNpcBaseCards(character: Character): CardTemplate[] {
   );
 }
 
+/** One NPC conjure pass per period. Action refresh must not mint another card. */
+let npcsConjuredStamp = '';
+
 async function makeAllNpcsConjure() {
+  const stamp = `${gs.time.day}:${gs.time.period}`;
+  if (npcsConjuredStamp === stamp) return;
+  npcsConjuredStamp = stamp;
+
   for (const character of Object.values(gs.characters)) {
     if (character.school !== SchoolName.Academy) {
       continue;

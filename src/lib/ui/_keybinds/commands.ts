@@ -22,6 +22,7 @@ import {
 import { simulateEvent } from '../../sim/scene';
 import { openCraftArtifactAction } from '../craft-artifact-session.svelte';
 import { openEventDebug } from '../event-debug-session.svelte';
+import { fastForwardToDay } from '../../sim/fast-forward';
 import { goToPeriod } from '../../sim/time';
 
 const PERIODS = [DayPeriod.Morning, DayPeriod.Afternoon, DayPeriod.Evening];
@@ -89,6 +90,16 @@ export async function executeCommand(input: string): Promise<CommandResult> {
       }
       goToPeriod(day, period);
       return { ok: true, message: `Went to day ${day} ${period}` };
+    }
+
+    case 'ff': {
+      // /ff <day> — play the sim forward until the morning of that day
+      const day = parseInt(parts[1], 10);
+      if (!Number.isInteger(day) || day < 1) {
+        return { ok: false, message: 'Usage: /ff <day>' };
+      }
+      const result = await fastForwardToDay(day);
+      return { ...result, keepOpen: true };
     }
 
     case 'e': {
