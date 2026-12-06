@@ -31,3 +31,7 @@ db.version(6).stores({
 db.version(7).stores({
   llmCache: null,
 });
+
+db.version(8).stores({
+  sceneImages: null,
+});

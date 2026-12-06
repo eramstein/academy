@@ -1,12 +1,7 @@
 <script lang="ts">
-  import { onDestroy, onMount } from 'svelte';
+  import { onMount } from 'svelte';
   import colorIdentity from '@/data/color-pie.json';
   import { getAssetPath, getCardImagePath } from '@/lib/_utils/asset-paths';
-  import { assembleCardImagePrompt, generateImage, initImageGen } from '@/lib/image_gen';
-  import {
-    persistCardImage,
-    persistFlavorCheapImage,
-  } from '@/lib/sim/cards/flavor-generation-pipeline/persist';
   import { formatKeywordLabel } from '@/lib/sim/cards/keywords';
   import CoverageGrid from './CoverageGrid.svelte';
   import TraitCoverageMatrix from './TraitCoverageMatrix.svelte';
@@ -45,18 +40,10 @@
   let missingImages = $state<MissingCardImage[] | null>(null);
   let missingImagesError = $state('');
   let missingImagesLoading = $state(false);
-  let generatingImageName = $state<string | null>(null);
-  let generateErrors = $state<Record<string, string>>({});
-  /** Object URLs for images generated this session (keyed by imageName). */
-  let generatedPreviews = $state<Record<string, string>>({});
   /** Resolved gallery art URLs after extension fallback (keyed by imageName). */
   let artSrc = $state<Record<string, string>>({});
   /** imageNames whose card file failed to load in the gallery. */
   let brokenArt = $state<Record<string, true>>({});
-
-  const stillMissingCount = $derived(
-    (missingImages ?? []).filter((row) => !generatedPreviews[row.imageName]).length
-  );
 
   const summary = $derived(summarizeByColor(records));
   const matches = $derived(filterFlavorTemplates(records, query));
@@ -83,25 +70,6 @@
       // Keep the bundled catalog.
     }
   });
-
-  onDestroy(() => {
-    for (const url of Object.values(generatedPreviews)) {
-      URL.revokeObjectURL(url);
-    }
-  });
-
-  function setPreview(imageName: string, blob: Blob) {
-    const previous = generatedPreviews[imageName];
-    if (previous) URL.revokeObjectURL(previous);
-    generatedPreviews = { ...generatedPreviews, [imageName]: URL.createObjectURL(blob) };
-  }
-
-  function clearPreviews() {
-    for (const url of Object.values(generatedPreviews)) {
-      URL.revokeObjectURL(url);
-    }
-    generatedPreviews = {};
-  }
 
   function toggleColor(color: CardColor) {
     const colors = query.colors.includes(color)
@@ -215,8 +183,6 @@
   async function loadMissingImages() {
     missingImagesLoading = true;
     missingImagesError = '';
-    clearPreviews();
-    generateErrors = {};
     try {
       const response = await fetch('/api/missing-card-images', { cache: 'no-store' });
       if (!response.ok) {
@@ -236,34 +202,6 @@
     showMissingImages = !showMissingImages;
     if (showMissingImages && missingImages === null && !missingImagesLoading) {
       await loadMissingImages();
-    }
-  }
-
-  async function generateMissingImage(row: MissingCardImage) {
-    if (generatingImageName) return;
-    generatingImageName = row.imageName;
-    const cleared = { ...generateErrors };
-    delete cleared[row.imageName];
-    generateErrors = cleared;
-
-    try {
-      if (!(await initImageGen())) {
-        throw new Error('ComfyUI is not reachable. Start Comfy and try again.');
-      }
-      const { blob } = await generateImage(
-        assembleCardImagePrompt(row.imagePrompt, { colors: row.colors }),
-        {
-          filenamePrefix: `academy_card_${row.imageName}`,
-        }
-      );
-      await persistCardImage(row.imageName, blob);
-      await persistFlavorCheapImage(row.imageName, true);
-      setPreview(row.imageName, blob);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Image generation failed';
-      generateErrors = { ...generateErrors, [row.imageName]: message };
-    } finally {
-      generatingImageName = null;
     }
   }
 </script>
@@ -309,7 +247,7 @@
           aria-pressed={showMissingImages}
           onclick={() => toggleMissingImages()}
         >
-          Missing images{missingImages ? ` · ${stillMissingCount}` : ''}
+          Missing images{missingImages ? ` · ${missingImages.length}` : ''}
         </button>
         <p class="count" aria-live="polite">
           <span class="count-num">{matches.length}</span>
@@ -467,9 +405,7 @@
         <p class="hint">
           Templates whose <code>imageName</code> has no
           <code>.jpg</code>/<code>.png</code>/<code>.webp</code> under
-          <code>public/assets/images/cards</code>. Generate uses Comfy
-          (<code>flux2-klein-text-to-image</code>) with the shared card art prompt and saves
-          <code>imageName.jpg</code>.
+          <code>public/assets/images/cards</code>.
         </p>
         {#if missingImagesError}
           <p class="empty">{missingImagesError}</p>
@@ -478,51 +414,17 @@
         {:else if missingImages && missingImages.length === 0}
           <p class="empty">All templates have a card image on disk.</p>
         {:else if missingImages}
-          <p class="hint">
-            {stillMissingCount} missing{#if stillMissingCount !== missingImages.length}
-              · {missingImages.length - stillMissingCount} generated this session{/if}
-          </p>
+          <p class="hint">{missingImages.length} missing</p>
           <ul class="list missing-list">
             {#each missingImages as row (row.imageName)}
-              {@const previewUrl = generatedPreviews[row.imageName]}
-              <li class:generated={!!previewUrl}>
-                <div class="missing-row">
-                  {#if previewUrl || generatingImageName === row.imageName}
-                    <div class="thumb-slot">
-                      {#if previewUrl}
-                        <img class="thumb" src={previewUrl} alt="{row.name} preview" />
-                      {:else}
-                        <span class="thumb-placeholder">…</span>
-                      {/if}
-                    </div>
-                  {/if}
-                  <div class="missing-body">
-                    <div class="item-top">
-                      <div class="item-labels">
-                        <span class="name" title={row.name}>{row.fileName}</span>
-                        <span class="meta">{row.name}</span>
-                      </div>
-                      <button
-                        type="button"
-                        class="chip generate-btn"
-                        disabled={generatingImageName !== null}
-                        onclick={() => generateMissingImage(row)}
-                      >
-                        {#if generatingImageName === row.imageName}
-                          Generating…
-                        {:else if previewUrl}
-                          Regenerate
-                        {:else}
-                          Generate
-                        {/if}
-                      </button>
-                    </div>
-                    <p class="prompt">{row.imagePrompt}</p>
-                    {#if generateErrors[row.imageName]}
-                      <p class="generate-error">{generateErrors[row.imageName]}</p>
-                    {/if}
+              <li>
+                <div class="item-top">
+                  <div class="item-labels">
+                    <span class="name" title={row.name}>{row.fileName}</span>
+                    <span class="meta">{row.name}</span>
                   </div>
                 </div>
+                <p class="prompt">{row.imagePrompt}</p>
               </li>
             {/each}
           </ul>
@@ -551,9 +453,6 @@
                 <div class="gallery-meta">
                   <span class="name" title="{template.imagePrompt} ({template.imageName})">
                     {template.name}
-                    {#if template.cheapImage}
-                      <span class="cheap">cheap</span>
-                    {/if}
                   </span>
                   <p class="meta">
                     {template.cardType} · {template.unitSize} · {colorSummary(template)}
@@ -684,9 +583,6 @@
               <div class="item-top">
                 <span class="name" title="{template.imagePrompt} ({template.imageName})">
                   {template.name}
-                  {#if template.cheapImage}
-                    <span class="cheap">cheap</span>
-                  {/if}
                 </span>
                 <span class="meta">
                   {template.cardType} · {template.unitSize} · {colorSummary(template)}
@@ -753,42 +649,6 @@
     font-size: 0.95rem;
   }
 
-  .missing-list .missing-row {
-    display: flex;
-    gap: 0.75rem;
-    align-items: flex-start;
-  }
-
-  .missing-list .thumb-slot {
-    flex: none;
-    width: 72px;
-    height: 72px;
-    border-radius: 4px;
-    border: 1px solid rgba(175, 142, 103, 0.35);
-    background: rgba(0, 0, 0, 0.25);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .missing-list .thumb {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .missing-list .thumb-placeholder {
-    color: var(--color-muted-label);
-    font-size: 1.1rem;
-  }
-
-  .missing-list .missing-body {
-    flex: 1;
-    min-width: 0;
-  }
-
   .missing-list .item-labels {
     display: flex;
     flex-wrap: wrap;
@@ -797,22 +657,8 @@
     min-width: 0;
   }
 
-  .missing-list .generate-btn {
-    flex: none;
-  }
-
   .missing-list .item-top {
     align-items: center;
-  }
-
-  .missing-list li.generated {
-    border-color: rgba(175, 142, 103, 0.55);
-  }
-
-  .missing-pane .generate-error {
-    margin: 0.35rem 0 0;
-    color: #e8a0a0;
-    font-size: 0.85rem;
   }
 
   .missing-pane code {
@@ -1130,15 +976,6 @@
   .name {
     font-weight: 600;
     color: var(--color-brass);
-  }
-
-  .cheap {
-    margin-left: 0.4rem;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    color: var(--color-muted-label);
   }
 
   .meta,

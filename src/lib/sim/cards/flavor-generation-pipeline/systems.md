@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Card gameplay is rolled at runtime (conjuration / invocation). Names and art come from **flavor templates**: either an unused catalog match, or (in DEV playtest) a newly generated name + image prompt + cheap local image persisted into the repo.
+Card gameplay is rolled at runtime (conjuration / invocation). Names and art come from **flavor templates**: an unused catalog match, or a best-available fallback.
 
-Production builds only match the bundled catalog. There is no on-the-fly AI generation outside DEV.
+Production and DEV both match the bundled catalog. There is no on-the-fly AI generation.
 
 ## Core types
 
@@ -25,7 +25,6 @@ Stored in [`src/data/sim/card_flavor_templates.json`](../../../../data/sim/card_
 
 - gameplay query fields: `cardType`, `colors`, `unitSize` (same bands as powerLevel), `keywords`, `actions?`, `unitTypes?`
 - presentation: `name`, `imageName`, `imagePrompt`
-- `cheapImage` — true when generated via local Comfy
 
 ## Runtime flow
 
@@ -34,20 +33,14 @@ flowchart TD
   action[ConjureOrInvoke] --> gameplay[BuildGameplayTemplate]
   gameplay --> match[ScoreUnusedFlavors]
   match -->|score >= threshold| use[MarkUsedAndReturn]
-  match -->|no match| gen{import.meta.env.DEV}
-  gen -->|yes| llm[LLM name prompt unitType]
-  llm --> comfy[Comfy cheap JPG]
-  comfy --> persist[POST save-flavor + save-image]
-  persist --> use
-  gen -->|no| fallback[BestMatchOrCatalogFallback]
+  match -->|no match| fallback[BestMatchOrCatalogFallback]
   fallback --> use
 ```
 
 1. Artificery builds gameplay stats (`buildUnitCard` / `buildSpellCard`), then a `GameplayTemplate`.
 2. `resolveFlavorTemplate` loads the catalog, excludes IndexedDB-used rows (and optional in-batch used sets), scores candidates.
 3. If best score ≥ `MATCH_SCORE_THRESHOLD`, that flavor is marked used and returned.
-4. Else in DEV: LLM text → Comfy image → Vite persist → mark used → return.
-5. Else (non-DEV or generation failure): catalog fallbacks (best unused, then any unused same type).
+4. Else: catalog fallbacks (best unused, then any unused same type).
 
 ## Matching
 
@@ -74,7 +67,7 @@ Dexie table `usedFlavorTemplates` (key: `imageName`).
 
 ## Resolution
 
-[`resolve.ts`](resolve.ts) matches an unused catalog flavor (or falls back to the best available). Runtime LLM text generation was removed. Image tools under [`@/lib/image_gen`](../../../image_gen) and [`persist.ts`](persist.ts) remain for authoring workflows.
+[`resolve.ts`](resolve.ts) matches an unused catalog flavor (or falls back to the best available).
 
 ## Persistence boundaries
 
@@ -84,10 +77,6 @@ Dexie table `usedFlavorTemplates` (key: `imageName`).
 | Production | Bundled JSON only | Match + fallback only |
 
 Vite watch ignores `card_flavor_templates.json` to avoid full reloads on append (same pattern as `events.json`).
-
-## Image upgrade (deferred)
-
-[`upgrade.ts`](upgrade.ts) exposes `ImageUpgradeProvider` with a no-op mock. Intended later: poll a remote API (~6 images/day), replace cheap JPGs, set `cheapImage: false`.
 
 ## Integration points
 
@@ -106,6 +95,4 @@ Vite watch ignores `card_flavor_templates.json` to avoid full reloads on append 
 | `types.ts` | Shared types + `costToPowerLevel` / `toGameplayTemplate` |
 | `match.ts` | Threshold scoring |
 | `used-flavors.ts` | IndexedDB helpers |
-| `persist.ts` | Dev save APIs |
-| `upgrade.ts` | Mock upgrade provider |
 | `resolve.ts` | Match / fallback → mark used |

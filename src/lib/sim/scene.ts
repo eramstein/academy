@@ -547,12 +547,12 @@ export function startScene() {
 }
 
 export function setCurrentActivity(currentScheduledActivity: ScheduledActivity) {
-  if (gs.player.placeKey !== currentScheduledActivity.placeKey) {
-    gs.scene.image = undefined;
-  }
+  // Drop prior event art so Location can show this activity's illustration
+  // (e.g. activities/date_molly.jpg), even when the place does not change.
+  gs.scene.image = undefined;
   gs.player.placeKey = currentScheduledActivity.placeKey;
   currentScheduledActivity.participants.forEach((participant) => {
-    if (participant === gs.player.key) {
+    if (participant === gs.player.key || participant === 'player') {
       return;
     }
     gs.characters[participant].placeKey = currentScheduledActivity.placeKey;

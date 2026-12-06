@@ -2,7 +2,6 @@
   import { onDestroy, onMount } from 'svelte';
   import { UiView } from './lib/_model';
   import { loadGameStateFromLocalStorage, uiState } from './lib/_state';
-  import { initImageGen } from './lib/image_gen';
   import { loadCardTemplates } from './lib/sim/cards/npc-card-templates';
   import { loadMods } from './lib/mods';
   import { loadEventTemplates } from './lib/sim/events';
@@ -25,11 +24,7 @@
       await loadMods();
       // Catalog must load before game state so progress can prune the in-memory working set.
       await loadEventTemplates();
-      await Promise.all([
-        loadGameStateFromLocalStorage('quicksave'),
-        loadCardTemplates(),
-        initImageGen(),
-      ]);
+      await Promise.all([loadGameStateFromLocalStorage('quicksave'), loadCardTemplates()]);
     } catch (error) {
       console.error('Failed to initialize game:', error);
     } finally {

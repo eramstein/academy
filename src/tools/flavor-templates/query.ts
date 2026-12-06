@@ -29,7 +29,6 @@ export interface FlavorRecord {
   imagePrompt: string;
   cardType: string;
   unitSize: string;
-  cheapImage: boolean;
   colors: string[];
   keywords: string[];
   unitTypes: string[];
@@ -185,7 +184,6 @@ function normalizeOne(entry: unknown, index: number): FlavorRecord {
     imagePrompt,
     cardType: typeof row.cardType === 'string' ? row.cardType : 'unit',
     unitSize: typeof row.unitSize === 'string' ? row.unitSize : 'weak',
-    cheapImage: row.cheapImage === true,
     colors: asStringArray(row.colors),
     keywords: asStringArray(row.keywords),
     unitTypes: asStringArray(row.unitTypes),

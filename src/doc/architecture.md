@@ -16,7 +16,7 @@ Production base path is `/artimine/` (see `vite.config.ts`). Dev serves `/`.
 
 ```
 App.svelte
-  └─ loadMods → loadEventTemplates → loadGameState + loadCardTemplates + image gen
+  └─ loadMods → loadEventTemplates → loadGameState + loadCardTemplates
   └─ Main.svelte
        ├─ Sim UI   when !gs.ongoingBattle (or battle not started)
        └─ Battle UI when gs.ongoingBattle && bs.turn > 0
@@ -119,11 +119,10 @@ Use **Svelte 5** runes (`$state`, `$derived`, `$effect`, `$props`, `onclick`).
 
 Local **mods** (`mods/<id>/events.json`, `images/...`): not in git; discovered via `/api/mods` in dev or `mods/index.json` in static builds. Toggle in settings (`disabledMods`).
 
-## Dev tools & image gen
+## Dev tools
 
 - `src/tools/*` — in-app editors (event builder, card builder, flavor browser, NPC cards), selected via `UiView` in `App.svelte`.
 - `/ff <day>` — dev console. Plays the sim forward to that day (`src/lib/sim/fast-forward.ts`): first event option, one league match a day (random result), conjure with no materials. Skips enchanting and empty-period travel.
-- `src/lib/image_gen/` — optional Comfy / transformers pipelines for art.
 - Vite middleware in `vite.config.ts` + `vite/mods.ts` — mods manifest, event save APIs, image resolution.
 
 ## Start here for common tasks

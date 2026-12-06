@@ -10,9 +10,8 @@ Flavor templates give a newly created card a name and a short image prompt that 
 - **keywords** — one or more from `UnitKeywords`. The name and prompt should depict that mechanic.
 - **unitTypes** — usually one, from `UnitType`.
 - **actions** — keys from `actionTemplates` in `src/lib/sim/cards/action-templates-data.ts`.
-- **cheapImage** — `false` unless the art was made with the local cheap generator.
 
-`name` is the card title. `imagePrompt` is the subject depiction sent to image generation. `imageName` is the file slug under `public/assets/images/cards` (saved as `imageName.jpg`; `.png` / `.webp` also count as present).
+`name` is the card title. `imagePrompt` is a short subject depiction for authors. `imageName` is the file slug under `public/assets/images/cards` (saved as `imageName.jpg`; `.png` / `.webp` also count as present).
 
 ## Gallery
 

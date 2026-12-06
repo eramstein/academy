@@ -320,11 +320,9 @@ export interface Narration {
   skipCheckText?: boolean;
   /** Action being narrated when there is no attribute check (e.g. socialize). */
   attemptedAction?: Action;
-  /** Short visual description for generating an image of this scene. */
-  imagePrompt?: string;
-  /** Object URL for a generated scene illustration. */
+  /** Static event / scene art URL. */
   imageUrl?: string;
-  /** Display size for static event art (`imageUrl` without `imagePrompt`). */
+  /** Display size for static event art. */
   imageSize?: EventImageSize;
   cardIds?: string[];
   cardTemplates?: CardTemplate[];

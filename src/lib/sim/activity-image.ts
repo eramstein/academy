@@ -19,7 +19,10 @@ export function getActivityIllustrationRefs(activity: ScheduledActivity): ImageR
     }
   }
 
-  const others = activity.participants.filter((key) => key !== gs.player.key);
+  // Authored schedules use "player"; runtime invites use gs.player.key (same today, keep both).
+  const others = activity.participants.filter(
+    (key) => key !== gs.player.key && key !== 'player'
+  );
   if (others.length === 0) return [];
 
   return getActivityImageRefs(activity.type, others, activity.placeKey);

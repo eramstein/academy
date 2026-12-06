@@ -40,7 +40,6 @@ export function extractConjurationFromCardTemplate(cardTemplates: CardTemplate[]
       imagePrompt: card.name,
       cardType: card.type,
       unitSize: costToPowerLevel(card.cost),
-      cheapImage: false,
       colors: card.colors.map((color) => color.color),
       keywords:
         isUnitCard(card) && card.keywords

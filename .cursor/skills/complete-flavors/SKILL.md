@@ -113,7 +113,6 @@ Each template closes **one** gap: one keyword, or one action, not both.
 - **Color**: one color, the gap's color. Depict that color's identity (red speed and aggression, green nature and savagery, blue magic and cunning, black industry and decay).
 - **Unit type**: exactly one string value from that color's weighted `unitTypes` (`plant`, `halfing`, not the enum key). Match the `allocate-types.mjs` counts for the batch. Spells have no unit type.
 - **Keywords / actions**: the single gap key. Units use either `keywords: ["flying"]` or `keywords: []` plus `actions: ["directDamage"]`. Spells use `keywords: []` and one action.
-- **cheapImage**: `false`.
 - **imageName**: omit it, or set the slug the script expects (lowercase, non-alphanumeric runs become `_`, trimmed, max 64 characters).
 
 A flying unit has a clear airborne silhouette. A trample unit is heavy and broad enough that its bulk reads as unstoppable. Haste looks lean and coiled. Poison looks venomous. Regeneration shows on the creature's own hide or bark.
@@ -130,7 +129,6 @@ The second sentences below only show the caption shape. A real template builds t
   "imagePrompt": "A palm-sized brass owl with rounded wings held open, a wide glass eye, and a small curious tilt of the head. High granite roost, pale silver stone and icy blue mist, silver moonlight.",
   "cardType": "unit",
   "unitSize": "weak",
-  "cheapImage": false,
   "colors": ["blue"],
   "keywords": ["flying"],
   "unitTypes": ["construct"]
@@ -143,7 +141,6 @@ The second sentences below only show the caption shape. A real template builds t
   "imagePrompt": "A crack of stolen lightning splits the sky in a proud, towering arc. Ashen hillside, copper stone and rust-red grass, approaching thunderstorm.",
   "cardType": "spell",
   "unitSize": "medium",
-  "cheapImage": false,
   "colors": ["red"],
   "keywords": [],
   "actions": ["directDamage"]

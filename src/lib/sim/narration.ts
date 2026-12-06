@@ -1,10 +1,8 @@
 import {
-  getCharacterImagePath,
   getEventImagePath,
   getEventImageRefs,
   resolveEventImageFileName,
 } from '@/lib/_utils/asset-paths';
-import { generateImage, isImageGenAvailable } from '@/lib/image_gen';
 import { ActivityType, type CardTemplate, type DayPeriod, type ScheduledActivity } from '../_model';
 import { Emotion, NarrationType } from '../_model/enums-sim';
 import type {
@@ -15,14 +13,16 @@ import type {
   Mentions,
   Narration,
 } from '../_model/model-sim';
-import { gs, uiState } from '../_state';
+import { gs } from '../_state';
 import { getRandomFromArray } from '../_utils/random';
 import type { TransactionParameters } from './actions';
-import { probeFirstExistingImage } from './activity-image';
+import {
+  getActivityIllustrationRefs,
+  probeFirstExistingImage,
+} from './activity-image';
 import { actionTemplates, getActionTemplateMeta } from './cards/action-templates';
 import { formatKeywordLabel, KEYWORD_KEYS } from './cards/keywords';
 import { readChatTopicText, textsForActivity, textsForTopic } from './chat-topics';
-import { getCachedSceneImageUrl, saveCachedSceneImage } from './scene-image-cache';
 import { getWeekDay, WEEK_DAYS } from './time';
 
 const ACTIVITY_NARRATION: Record<ActivityType, string> = {
@@ -38,103 +38,14 @@ const ACTIVITY_NARRATION: Record<ActivityType, string> = {
   [ActivityType.Adventure]: 'adventuring',
   [ActivityType.LeagueCeremony]: 'attending the league ceremony',
   [ActivityType.Sports]: 'playing sports',
+  [ActivityType.Hangout]: 'hanging out',
 };
 
 export function narrate(narration: Narration) {
-  const imagePrompt = narration.imageUrl ? undefined : narration.imagePrompt;
-  const expandedNarration = {
+  gs.scene.narration.push({
     ...narration,
-    imagePrompt: narration.imageUrl ? narration.imagePrompt : undefined,
     mentions: narration.mentions ?? findMentions(narration.text),
-  };
-  gs.scene.narration.push(expandedNarration);
-  if (imagePrompt) {
-    void fillNarrationImage(expandedNarration.id, imagePrompt);
-  }
-}
-
-function revokeNarrationImage(narration: Narration) {
-  if (!narration.imageUrl?.startsWith('blob:')) return;
-  URL.revokeObjectURL(narration.imageUrl);
-  narration.imageUrl = undefined;
-}
-
-export async function cacheNarrationSceneImage(id: string): Promise<void> {
-  const entry = gs.scene.narration.find((narration) => narration.id === id);
-  if (!entry?.imagePrompt || !entry.imageUrl) return;
-  const response = await fetch(entry.imageUrl);
-  if (!response.ok) {
-    throw new Error('Could not read scene image');
-  }
-  await saveCachedSceneImage(entry.imagePrompt, await response.blob());
-}
-
-function narrationAcceptsPrompt(
-  entry: Narration | undefined,
-  imagePrompt: string
-): entry is Narration {
-  if (!entry) return false;
-  return !entry.imagePrompt || entry.imagePrompt === imagePrompt;
-}
-
-async function fillNarrationImage(id: string, imagePrompt: string) {
-  if (uiState.isHeadless) return;
-  const entry = gs.scene.narration.find((narration) => narration.id === id);
-  if (!narrationAcceptsPrompt(entry, imagePrompt)) return;
-  try {
-    const cachedUrl = await getCachedSceneImageUrl(imagePrompt);
-    const current = gs.scene.narration.find((narration) => narration.id === id);
-    if (!narrationAcceptsPrompt(current, imagePrompt)) return;
-    if (cachedUrl) {
-      current.imagePrompt = imagePrompt;
-      revokeNarrationImage(current);
-      current.imageUrl = cachedUrl;
-      return;
-    }
-    if (!isImageGenAvailable()) return;
-    current.imagePrompt = imagePrompt;
-    const referenceImage = await loadCharacterPortrait(portraitKeyForNarration(current));
-    const { blob } = await generateImage(imagePrompt, {
-      workflow: 'flux2-klein-narration',
-      filenamePrefix: 'academy_scene',
-      referenceImage,
-    });
-    const illustrated = gs.scene.narration.find((narration) => narration.id === id);
-    if (!illustrated || illustrated.imagePrompt !== imagePrompt) return;
-    revokeNarrationImage(illustrated);
-    illustrated.imageUrl = URL.createObjectURL(blob);
-  } catch (error) {
-    console.error('Failed to generate narration image', error);
-    const current = gs.scene.narration.find((narration) => narration.id === id);
-    if (current && current.imagePrompt === imagePrompt && !current.imageUrl) {
-      current.imagePrompt = undefined;
-    }
-  }
-}
-
-function portraitKeyForNarration(entry: Narration): string {
-  const fromAction = entry.attributeCheck?.attemptedAction ?? entry.attemptedAction;
-  const params = fromAction?.actionParameters ?? {};
-  const fromParams =
-    (typeof params.characterKey === 'string' && params.characterKey) ||
-    (typeof params.partner === 'string' && params.partner) ||
-    (typeof params.opponentKey === 'string' && params.opponentKey) ||
-    (params.job && typeof params.job.employerKey === 'string' && params.job.employerKey) ||
-    undefined;
-  if (fromParams && (gs.characters[fromParams] || fromParams === gs.player.key)) {
-    return fromParams;
-  }
-  const mentioned = entry.mentions?.characters.find(([, id]) => Boolean(gs.characters[id]));
-  if (mentioned) return mentioned[1];
-  return gs.player.key;
-}
-
-async function loadCharacterPortrait(characterKey: string): Promise<Blob> {
-  const response = await fetch(getCharacterImagePath(characterKey));
-  if (!response.ok) {
-    throw new Error(`Character portrait not found: ${characterKey}`);
-  }
-  return response.blob();
+  });
 }
 
 function findMentions(text: string): Mentions {
@@ -375,7 +286,15 @@ export function narrateRelationUpdate(characterKey: string, tagText: string) {
 
 /** Prefer a ChatTopicText that fits a participant and this activity; else a short stock line. */
 export async function narrateScheduledActivity(activity: ScheduledActivity) {
-  const npcKeys = activity.participants.filter((key) => key !== gs.player.key);
+  const npcKeys = activity.participants.filter(
+    (key) => key !== gs.player.key && key !== 'player'
+  );
+  const illustration = await probeFirstExistingImage(getActivityIllustrationRefs(activity));
+  // Large: replaces the Location panel (same as event scene art), not the book portrait.
+  const imageOpts = illustration
+    ? { imageUrl: illustration.url, imageSize: 'large' as const }
+    : {};
+
   const lines = await textsForActivity(activity.type, npcKeys, activity.placeKey);
   if (lines.length > 0) {
     const line = getRandomFromArray(lines);
@@ -385,10 +304,10 @@ export async function narrateScheduledActivity(activity: ScheduledActivity) {
       const companionName = companionKey
         ? (gs.characters[companionKey]?.name ?? companionKey).split(/\s+/)[0]
         : undefined;
-      narrateText(
-        companionName ? prose.replaceAll('your companion', companionName) : prose,
-        companionKey ? { characterKey: companionKey } : undefined
-      );
+      narrateText(companionName ? prose.replaceAll('your companion', companionName) : prose, {
+        ...(companionKey ? { characterKey: companionKey } : {}),
+        ...imageOpts,
+      });
       return;
     }
   }
@@ -398,12 +317,12 @@ export async function narrateScheduledActivity(activity: ScheduledActivity) {
     .filter(Boolean);
   const phrase = ACTIVITY_NARRATION[activity.type] ?? activity.type;
   if (others.length === 0) {
-    narrateText(`You are ${phrase}.`);
+    narrateText(`You are ${phrase}.`, imageOpts);
     return;
   }
   const withWhom =
     others.length === 1
       ? others[0]
       : `${others.slice(0, -1).join(', ')} and ${others[others.length - 1]}`;
-  narrateText(`You are ${phrase} with ${withWhom}.`);
+  narrateText(`You are ${phrase} with ${withWhom}.`, imageOpts);
 }

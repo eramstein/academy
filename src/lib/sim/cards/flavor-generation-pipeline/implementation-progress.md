@@ -7,12 +7,9 @@
 | Phase 1 — Threshold match + IndexedDB used tracking | done | `match.ts`, `used-flavors.ts`, `initSim` clear |
 | Phase 2 — Async artificery + callers | done | `resolveFlavorTemplate` wired |
 | Phase 3 — DEV LLM text generation | removed | Runtime LLM path deleted with `lib/llm` |
-| Phase 4 — Comfy + Vite persist | done | `src/lib/image_gen`, `persist.ts`, vite middleware |
-| Phase 5 — Mock image upgrade | done | `upgrade.ts` no-op provider |
+| Phase 4 — Comfy + Vite persist | removed | Image generation tooling deleted |
+| Phase 5 — Mock image upgrade | removed | Upgrade provider deleted |
 
 ## Follow-ups (not started)
 
 - Tune `MATCH_SCORE_THRESHOLD`
-- Real remote image upgrade provider (~6/day)
-- Optional Sharp normalization inside save-image middleware
-- Production remote persistence (out of scope for hobby playtest)

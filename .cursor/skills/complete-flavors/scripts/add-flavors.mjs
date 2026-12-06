@@ -80,7 +80,6 @@ for (const [index, template] of incoming.entries()) {
   }
   if (!TYPES.has(template.cardType)) errors.push(`${where}: cardType must be unit or spell`);
   if (!SIZES.has(template.unitSize)) errors.push(`${where}: unitSize must be weak, medium, or powerful`);
-  if (template.cheapImage !== false) errors.push(`${where}: cheapImage must be false`);
   if (!Array.isArray(template.colors) || template.colors.length !== 1 || !COLORS.has(template.colors[0])) {
     errors.push(`${where}: colors must be a single red, green, blue, or black`);
   }
@@ -118,7 +117,6 @@ for (const [index, template] of incoming.entries()) {
     errors.push(`${where}: imageName must be "${imageName}"`);
   }
   template.imageName = imageName;
-  template.cheapImage = false;
   if (template.name) names.add(template.name);
   if (imageName) imageNames.add(imageName);
 }
@@ -135,7 +133,6 @@ function serialize(template) {
     imageName: template.imageName,
     cardType: template.cardType,
     unitSize: template.unitSize,
-    cheapImage: false,
     colors: template.colors,
     keywords: template.keywords,
   };

@@ -19,4 +19,3 @@ export {
 } from './match';
 export { resolveFlavorTemplate, type UsedFlavorsBatch, type FlavorResolveProgress, type ResolveFlavorOptions } from './resolve';
 export { clearUsedFlavors, markFlavorUsed, getUsedFlavorImageNames } from './used-flavors';
-export { upgradeCheapImages, getImageUpgradeProvider, setImageUpgradeProvider } from './upgrade';
