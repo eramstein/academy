@@ -1,7 +1,8 @@
 <script lang="ts">
   import type { Character, Npc, Player } from '@/lib/_model/model-sim';
   import { gs } from '@/lib/_state/main.svelte';
-  import { getAssetPath, getUiIconPath, isPaintedUiIcon } from '@/lib/_utils/asset-paths';
+  import { getAssetPath } from '@/lib/_utils/asset-paths';
+  import DataIcon from '../DataIcon.svelte';
   import CharacterPortrait from './CharacterPortrait.svelte';
 
   let {
@@ -29,20 +30,7 @@
   function isNpc(value: Character): value is Npc {
     return !isPlayer(value) && 'bio' in value;
   }
-
-  function iconUrl(name: string) {
-    return getUiIconPath(name);
-  }
 </script>
-
-{#snippet icon(name: string)}
-  <span
-    class="icon"
-    class:painted={isPaintedUiIcon(name)}
-    style="--icon: url('{iconUrl(name)}')"
-    aria-hidden="true"
-  ></span>
-{/snippet}
 
 {#snippet divider()}
   <div class="divider" aria-hidden="true">
@@ -82,25 +70,25 @@
       {@render divider()}
       <dl class="meta">
         <div class="meta-row">
-          {@render icon('pin')}
+          <DataIcon name="pin" tone="inherit" />
           <dt>Location</dt>
           <dd>{place?.name ?? character.placeKey}</dd>
         </div>
         {#if region}
           <div class="meta-row">
-            {@render icon('temple')}
+            <DataIcon name="temple" tone="inherit" />
             <dt>Region</dt>
             <dd>{region.name}</dd>
           </div>
         {/if}
         <div class="meta-row">
-          {@render icon('coin')}
+          <DataIcon name="coin" tone="inherit" />
           <dt>Gold</dt>
           <dd class="gold">{character.gold}</dd>
         </div>
         {#if player}
           <div class="meta-row">
-            {@render icon('spiral')}
+            <DataIcon name="spiral" tone="inherit" />
             <dt>Focus</dt>
             <dd class="gold">{player.focus}</dd>
           </div>
@@ -288,22 +276,6 @@
     gap: 0.45rem;
     align-items: center;
     min-width: 0;
-  }
-
-  .icon {
-    display: block;
-    width: 1.35rem;
-    height: 1.35rem;
-    flex-shrink: 0;
-    background: currentColor;
-    mask: var(--icon) center / contain no-repeat;
-    -webkit-mask: var(--icon) center / contain no-repeat;
-  }
-
-  .icon.painted {
-    background: var(--icon) center / contain no-repeat;
-    mask: none;
-    -webkit-mask: none;
   }
 
   .meta-row dt {

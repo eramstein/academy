@@ -6,15 +6,16 @@
     Attributes,
     CardCraftingSkills,
   } from '@/lib/_model';
-  import { CardColor } from '@/lib/_model';
   import { gs } from '@/lib/_state/main.svelte';
-  import { getAssetPath, getUiIconPath, isPaintedUiIcon } from '@/lib/_utils/asset-paths';
+  import { getColorIconPath, getUiIconPath } from '@/lib/_utils/asset-paths';
   import { getArtifactPieceCosts, type ArtifactPieceCostView } from '@/lib/sim/actions';
   import {
     getLoadedArtifact,
     isArtifactEquipped,
     toggleEquippedArtifact,
   } from '@/lib/sim/artifacts';
+  import DataIcon from '@/lib/ui/sim/DataIcon.svelte';
+  import { titleWord } from '@/lib/ui/sim/labels';
   import ResourceIcon from '@/lib/ui/sim/ResourceIcon.svelte';
   import ArtifactThumb from './ArtifactThumb.svelte';
   import PlayerDetail from './PlayerDetail.svelte';
@@ -43,9 +44,7 @@
       artifact,
       kind: 'Trinket' as const,
     }));
-    return [...tools, ...trinkets].sort((a, b) =>
-      a.artifact.name.localeCompare(b.artifact.name)
-    );
+    return [...tools, ...trinkets].sort((a, b) => a.artifact.name.localeCompare(b.artifact.name));
   });
 
   const ownedKeys = $derived(new Set(owned.map((entry) => entry.artifact.patternKey)));
@@ -85,14 +84,12 @@
     });
   }
 
-  function titleWord(value: string): string {
-    return value.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
-  }
-
   function effectLines(artifact: Artifact): string[] {
     if ('skillBonuses' in artifact) {
       return Object.entries((artifact as ArtifactTool).skillBonuses ?? {})
-        .filter((entry): entry is [keyof CardCraftingSkills, number] => typeof entry[1] === 'number')
+        .filter(
+          (entry): entry is [keyof CardCraftingSkills, number] => typeof entry[1] === 'number'
+        )
         .filter(([, value]) => value !== 0)
         .map(([key, value]) => `${value > 0 ? '+' : ''}${value} ${titleWord(key)}`);
     }
@@ -111,25 +108,7 @@
     if (need === 0 || have === 0) return '';
     return `${have}/${need} cells`;
   }
-
-  function colorPath(color: CardColor): string {
-    return getAssetPath(`images/ui/icons/color_${color}.png`);
-  }
-
-  function iconUrl(name: string) {
-    return getUiIconPath(name);
-  }
-
 </script>
-
-{#snippet icon(name: string)}
-  <span
-    class="icon"
-    class:painted={isPaintedUiIcon(name)}
-    style="--icon: url('{iconUrl(name)}')"
-    aria-hidden="true"
-  ></span>
-{/snippet}
 
 {#snippet artifactCard(
   artifact: Artifact,
@@ -182,7 +161,7 @@
             {#each artifact.colorCost as bar, index (`${bar.color}-${index}`)}
               {@const filled = opts?.filled?.[index] ?? 0}
               <li class="color">
-                <img src={colorPath(bar.color)} alt="" />
+                <img src={getColorIconPath(bar.color)} alt="" />
                 <span>{filled}/{bar.cost}</span>
               </li>
             {/each}
@@ -233,7 +212,7 @@
 <PlayerDetail title="Artifacts" {onBack}>
   <section class="section">
     <h3>
-      {@render icon('spiral')}
+      <DataIcon name="spiral" />
       Owned
     </h3>
     {#if owned.length === 0}
@@ -254,7 +233,7 @@
 
   <section class="section">
     <h3>
-      {@render icon('book')}
+      <DataIcon name="book" />
       Patterns
     </h3>
     {#if patterns.length === 0}
@@ -295,23 +274,7 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--color-brass);
-  }
-
-  .icon {
-    display: block;
-    width: 1.15rem;
-    height: 1.15rem;
-    flex-shrink: 0;
-    color: var(--color-brass);
-    background: currentColor;
-    mask: var(--icon) center / contain no-repeat;
-    -webkit-mask: var(--icon) center / contain no-repeat;
-  }
-
-  .icon.painted {
-    background: var(--icon) center / contain no-repeat;
-    mask: none;
-    -webkit-mask: none;
+    --data-icon-size: 1.15rem;
   }
 
   .empty {

@@ -4,6 +4,7 @@
   import { getAssetPath, getPieceDisplayName, getUiIconPath } from '@/lib/_utils/asset-paths';
   import type { ArtifactPieceCostView } from '@/lib/sim/actions';
   import OrnateButton from '@/lib/ui/OrnateButton.svelte';
+  import { resourceLabel } from '@/lib/ui/sim/labels';
   import ResourceIcon from '@/lib/ui/sim/ResourceIcon.svelte';
   import PieceIcon from './PieceIcon.svelte';
 
@@ -53,10 +54,7 @@
       const mod = ((current % count) + count) % count;
       return mod === choice ? current : choice;
     });
-    if (
-      synced.length !== stripAt.length ||
-      synced.some((value, i) => value !== stripAt[i])
-    ) {
+    if (synced.length !== stripAt.length || synced.some((value, i) => value !== stripAt[i])) {
       stripAt = synced;
     }
   });
@@ -132,11 +130,6 @@
   });
 
   const gold = $derived(gs.player.gold ?? 0);
-
-  function resourceLabel(type: ResourceType): string {
-    if (type === ResourceType.MollysBeads) return "Molly's Beads";
-    return type.replace(/_/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
-  }
 
   function portal(node: HTMLElement) {
     document.body.appendChild(node);

@@ -9,7 +9,13 @@
     type UnitKeywords,
   } from '@/lib/_model';
   import { gs, uiState } from '@/lib/_state';
-  import { getActionTypeIconPath, getAssetPath, getUiIconPath } from '@/lib/_utils/asset-paths';
+  import {
+    getActionTypeIconPath,
+    getAssetPath,
+    getColorIconPath,
+    getDecoratedStatIconPath,
+    getUiIconPath,
+  } from '@/lib/_utils/asset-paths';
   import { DataEffectTemplates } from '@/lib/battle/effects/effect-templates';
   import {
     commitInvokedCard,
@@ -64,9 +70,9 @@
     onBack?: () => void;
   } = $props();
 
-  const powerIcon = getAssetPath('images/ui/icons/power-icon-decorated.png');
-  const healthIcon = getAssetPath('images/ui/icons/health-icon-decorated.png');
-  const retaliateIcon = getAssetPath('images/ui/icons/retaliate-icon-decorated.png');
+  const powerIcon = getDecoratedStatIconPath('power');
+  const healthIcon = getDecoratedStatIconPath('health');
+  const retaliateIcon = getDecoratedStatIconPath('retaliate');
 
   const ESSENCE_COST: Record<EssenceKey, number> = { power: 4, hp: 2, retaliate: 1 };
   const STAT_ESSENCE_MAX = 20;
@@ -194,10 +200,6 @@
   const isUnit = $derived(cardType === CardType.Unit);
   const selectedColors = $derived(colors.length ? colors : availableColors);
 
-  function colorPath(color: CardColor): string {
-    return getAssetPath(`images/ui/icons/color_${color}.png`);
-  }
-
   function primaryGain(
     gains: KnowledgeGain[] | undefined
   ): { label: string; icon: string; points: number } | null {
@@ -205,12 +207,16 @@
     const gain = gains.find((entry) => entry.unlocked) ?? gains[0];
     return {
       label: gain.label,
-      icon: colorPath(gain.key),
+      icon: getColorIconPath(gain.key),
       points: gains.reduce((sum, entry) => sum + (entry.level - entry.previous), 0),
     };
   }
 
-  function activeArgs(name: string, committed: ActionFactoryArgs, active: boolean): ActionFactoryArgs {
+  function activeArgs(
+    name: string,
+    committed: ActionFactoryArgs,
+    active: boolean
+  ): ActionFactoryArgs {
     if (active) {
       return Object.keys(committed).length ? committed : defaultActionFactoryArgs(name);
     }
@@ -262,10 +268,7 @@
 
   const draftSpell = $derived.by((): PartialConjuredSpell | null => {
     if (cardType !== CardType.Spell || !spellAction) return null;
-    const template = createActionTemplate(
-      spellAction,
-      activeArgs(spellAction, spellArgs, true)
-    );
+    const template = createActionTemplate(spellAction, activeArgs(spellAction, spellArgs, true));
     return {
       type: CardType.Spell,
       colors: selectedColors.map((color) => ({ color, count: 1 })),
@@ -290,11 +293,7 @@
       retaliate: patch.retaliate ?? (essenceIn.retaliate ? essences.retaliate : 0),
       keywords: patch.keywords ?? keywords ?? {},
       abilities:
-        patch.abilities !== undefined
-          ? patch.abilities
-          : draftAbility
-            ? [draftAbility]
-            : undefined,
+        patch.abilities !== undefined ? patch.abilities : draftAbility ? [draftAbility] : undefined,
     };
   }
 
@@ -410,7 +409,7 @@
     if (cardType !== CardType.Unit && cardType !== CardType.Spell) return [];
     const list: RitualCharm[] = colors.map((color) => ({
       id: `pigment:${color}`,
-      icon: getAssetPath(`images/ui/icons/color_${color}.png`),
+      icon: getColorIconPath(color),
     }));
     if (cardType === CardType.Unit) {
       if (essenceIn.power) list.push({ id: 'essence:power', icon: powerIcon });
@@ -424,7 +423,10 @@
         });
       }
       if (abilityAction) {
-        list.push({ id: `incantation:${abilityAction}`, icon: getActionTypeIconPath(abilityAction) });
+        list.push({
+          id: `incantation:${abilityAction}`,
+          icon: getActionTypeIconPath(abilityAction),
+        });
       }
     } else if (spellAction) {
       list.push({ id: `incantation:${spellAction}`, icon: getActionTypeIconPath(spellAction) });
@@ -727,11 +729,13 @@
     return best;
   }
 
-  const essenceMaxes = $derived.by((): Record<EssenceKey, number> => ({
-    power: maxAffordableEssence('power'),
-    hp: maxAffordableEssence('hp'),
-    retaliate: maxAffordableEssence('retaliate'),
-  }));
+  const essenceMaxes = $derived.by(
+    (): Record<EssenceKey, number> => ({
+      power: maxAffordableEssence('power'),
+      hp: maxAffordableEssence('hp'),
+      retaliate: maxAffordableEssence('retaliate'),
+    })
+  );
 
   const runeMaxes = $derived.by((): Partial<Record<keyof UnitKeywords, number>> => {
     const maxes: Partial<Record<keyof UnitKeywords, number>> = {};
@@ -940,7 +944,7 @@
     {onCharmDismiss}
     {onSealComplete}
     {onAuguryPrepared}
-    knowledgeGain={knowledgeGain}
+    {knowledgeGain}
     bonusKind="creation"
     seal={sealing}
     shapeText={inscription}
@@ -1052,7 +1056,7 @@
           {onArgDial}
           {onIncantationMix}
           locked={sealing}
-          ingredientCap={ingredientCap}
+          {ingredientCap}
           ingredientsUsed={charms.length}
           canAdd={canAddIngredient}
           canIncrease={canIncreaseIngredient}
@@ -1067,11 +1071,7 @@
     {#if manifest === 'revealed'}
       <OrnateButton icon="spiral" onclick={leave}>Take the card</OrnateButton>
     {:else}
-      <OrnateButton
-        icon="arrow-left"
-        disabled={manifest !== 'idle' || sealing}
-        onclick={cancel}
-      >
+      <OrnateButton icon="arrow-left" disabled={manifest !== 'idle' || sealing} onclick={cancel}>
         Abandon ritual
       </OrnateButton>
       <OrnateButton

@@ -1,6 +1,11 @@
 <script lang="ts">
   import { CardColor, CardType, type UnitKeywords } from '@/lib/_model';
-  import { getActionTypeIconPath, getAssetPath } from '@/lib/_utils/asset-paths';
+  import {
+    getActionTypeIconPath,
+    getAssetPath,
+    getColorIconPath,
+    getDecoratedStatIconPath,
+  } from '@/lib/_utils/asset-paths';
   import {
     actionAreaParams,
     actionNumericParams,
@@ -11,6 +16,7 @@
   import { formatKeywordLabel, NUMERIC_KEYWORDS } from '@/lib/sim/cards/keywords';
   import { areaPickLabel, readRangeArg } from '@/lib/sim/cards/ranges';
   import IncantationDetails from './IncantationDetails.svelte';
+  import { titleWord } from '../labels';
 
   export type EssenceKey = 'power' | 'hp' | 'retaliate';
 
@@ -20,19 +26,19 @@
     {
       key: 'power',
       label: 'Power',
-      icon: getAssetPath('images/ui/icons/power-icon-decorated.png'),
+      icon: getDecoratedStatIconPath('power'),
       min: 0,
     },
     {
       key: 'hp',
       label: 'Health',
-      icon: getAssetPath('images/ui/icons/health-icon-decorated.png'),
+      icon: getDecoratedStatIconPath('health'),
       min: 1,
     },
     {
       key: 'retaliate',
       label: 'Retaliate',
-      icon: getAssetPath('images/ui/icons/retaliate-icon-decorated.png'),
+      icon: getDecoratedStatIconPath('retaliate'),
       min: 1,
     },
   ];
@@ -116,14 +122,6 @@
 
   function clamp(value: number, min: number, max: number): number {
     return Math.min(max, Math.max(min, value));
-  }
-
-  function colorPath(color: CardColor): string {
-    return getAssetPath(`images/ui/icons/color_${color}.png`);
-  }
-
-  function capitalize(value: string): string {
-    return value.charAt(0).toUpperCase() + value.slice(1);
   }
 
   function triggerLabel(key: string): string {
@@ -222,9 +220,7 @@
 
   function stoneTitle(id: string, numeric: boolean, inMix: boolean): string {
     if (!inMix && !canAdd(id)) {
-      return hints[id]
-        ? `${hints[id]}\nCannot add this ingredient`
-        : 'Cannot add this ingredient';
+      return hints[id] ? `${hints[id]}\nCannot add this ingredient` : 'Cannot add this ingredient';
     }
     if (inMix && numeric && !canIncrease(id)) {
       return hints[id]
@@ -241,10 +237,7 @@
     return hints[id] ? `${hints[id]}\n${how}` : how;
   }
 
-  function incremental(
-    id: string,
-    increment: ((event: PointerEvent) => void) | null
-  ): boolean {
+  function incremental(id: string, increment: ((event: PointerEvent) => void) | null): boolean {
     return !!increment && canIncrease(id);
   }
 
@@ -362,7 +355,6 @@
       },
     };
   }
-
 </script>
 
 {#snippet dial(
@@ -481,24 +473,24 @@
       {#if availableColors.length === 0}
         <p class="empty">No known colors yet.</p>
       {:else}
-      <div class="cluster">
-        {#each availableColors as color (color)}
-          {@const id = `pigment:${color}`}
-          {@const inMix = colors.includes(color)}
-          <div class="token icon-only" class:in-mix={inMix}>
-            {@render stone(
-              id,
-              colorPath(color),
-              capitalize(color),
-              inMix,
-              (remove) => onPigment(color, remove),
-              null,
-              false,
-              false
-            )}
-          </div>
-        {/each}
-      </div>
+        <div class="cluster">
+          {#each availableColors as color (color)}
+            {@const id = `pigment:${color}`}
+            {@const inMix = colors.includes(color)}
+            <div class="token icon-only" class:in-mix={inMix}>
+              {@render stone(
+                id,
+                getColorIconPath(color),
+                titleWord(color),
+                inMix,
+                (remove) => onPigment(color, remove),
+                null,
+                false,
+                false
+              )}
+            </div>
+          {/each}
+        </div>
       {/if}
     </section>
   {/if}
@@ -566,70 +558,70 @@
       {#if availableKeywords.length === 0}
         <p class="empty">No known runes yet. Conjure to learn them.</p>
       {:else}
-      <div class="cluster">
-        {#each availableKeywords as key (key)}
-          {@const id = `rune:${key}`}
-          {@const numeric = NUMERIC_KEYWORDS.has(key)}
-          {@const amount = runeAmounts[key] ?? 1}
-          {@const inMix = !!runeIn[key]}
-          {@const max = runeMaxes[key] ?? STAT_MAX}
-          {@const maxed = inMix && numeric && !canIncrease(id)}
-          <div
-            class="token"
-            class:in-mix={inMix}
-            class:maxed
-            use:wheelDial={numeric
-              ? {
-                  value: amount,
-                  min: 1,
-                  max,
-                  wrap: false,
-                  apply: (next: number) => onRuneDial(key, next),
-                }
-              : undefined}
-          >
-            {@render stone(
-              id,
-              getAssetPath(`images/keywords/material-icons/${key}.png`),
-              formatKeywordLabel(key),
-              inMix,
-              (remove) => onRuneMix(key, remove),
-              numeric
-                ? (event) => {
-                    if (maxed) return;
-                    const step = event.shiftKey ? 5 : 1;
-                    const value = runeAmounts[key] ?? 1;
-                    const next = dialStep(value, 1, max, false, step);
-                    if (next !== value) onRuneDial(key, next);
+        <div class="cluster">
+          {#each availableKeywords as key (key)}
+            {@const id = `rune:${key}`}
+            {@const numeric = NUMERIC_KEYWORDS.has(key)}
+            {@const amount = runeAmounts[key] ?? 1}
+            {@const inMix = !!runeIn[key]}
+            {@const max = runeMaxes[key] ?? STAT_MAX}
+            {@const maxed = inMix && numeric && !canIncrease(id)}
+            <div
+              class="token"
+              class:in-mix={inMix}
+              class:maxed
+              use:wheelDial={numeric
+                ? {
+                    value: amount,
+                    min: 1,
+                    max,
+                    wrap: false,
+                    apply: (next: number) => onRuneDial(key, next),
                   }
-                : null,
-              false,
-              true,
-              numeric
-                ? (event) => {
-                    const step = event.shiftKey ? 5 : 1;
-                    const value = runeAmounts[key] ?? 1;
-                    const next = dialStep(value, 1, max, false, -step);
-                    if (next !== value) onRuneDial(key, next);
-                    else onRuneMix(key, true);
-                  }
-                : null
-            )}
-            {#if numeric}
-              {@render dial(
-                amount,
-                1,
-                max,
+                : undefined}
+            >
+              {@render stone(
+                id,
+                getAssetPath(`images/keywords/material-icons/${key}.png`),
                 formatKeywordLabel(key),
-                (next) => onRuneDial(key, next),
-                String(amount),
+                inMix,
+                (remove) => onRuneMix(key, remove),
+                numeric
+                  ? (event) => {
+                      if (maxed) return;
+                      const step = event.shiftKey ? 5 : 1;
+                      const value = runeAmounts[key] ?? 1;
+                      const next = dialStep(value, 1, max, false, step);
+                      if (next !== value) onRuneDial(key, next);
+                    }
+                  : null,
                 false,
-                true
+                true,
+                numeric
+                  ? (event) => {
+                      const step = event.shiftKey ? 5 : 1;
+                      const value = runeAmounts[key] ?? 1;
+                      const next = dialStep(value, 1, max, false, -step);
+                      if (next !== value) onRuneDial(key, next);
+                      else onRuneMix(key, true);
+                    }
+                  : null
               )}
-            {/if}
-          </div>
-        {/each}
-      </div>
+              {#if numeric}
+                {@render dial(
+                  amount,
+                  1,
+                  max,
+                  formatKeywordLabel(key),
+                  (next) => onRuneDial(key, next),
+                  String(amount),
+                  false,
+                  true
+                )}
+              {/if}
+            </div>
+          {/each}
+        </div>
       {/if}
     </section>
   {/if}
@@ -654,7 +646,14 @@
           {@const open = openDetails === name}
           {@const summary = incantationSummary(name, args, trigger)}
           {@const maxed = inMix && numeric.length > 0 && !canIncrease(id)}
-          <div class="scroll" class:detailed class:open class:in-mix={inMix} class:blocked class:maxed>
+          <div
+            class="scroll"
+            class:detailed
+            class:open
+            class:in-mix={inMix}
+            class:blocked
+            class:maxed
+          >
             <div
               class="scroll-head"
               class:toggleable={detailed}
@@ -667,15 +666,8 @@
               onpointerdown={(event) => {
                 if (locked || event.button !== 0) return;
                 const canDrag =
-                  (!blocked && !inMix && canAdd(id)) ||
-                  (inMix && !maxed && numeric.length > 0);
-                startGesture(
-                  event,
-                  id,
-                  icon,
-                  canDrag,
-                  detailed ? () => toggleDetails(name) : null
-                );
+                  (!blocked && !inMix && canAdd(id)) || (inMix && !maxed && numeric.length > 0);
+                startGesture(event, id, icon, canDrag, detailed ? () => toggleDetails(name) : null);
               }}
               onkeydown={(event) => {
                 if (!detailed) return;
@@ -704,7 +696,9 @@
                   label: param.label,
                   value: readNumericArg(args, param.factoryKey),
                 }))}
-                targetCount={area?.targetCountKey ? readNumericArg(args, area.targetCountKey) : null}
+                targetCount={area?.targetCountKey
+                  ? readNumericArg(args, area.targetCountKey)
+                  : null}
                 rangeKey={area?.rangeKey ? readRangeArg(args[area.rangeKey]) : null}
                 onTrigger={(next) => onTriggerDial(name, next)}
                 onNumeric={(key, value) => onArgDial(name, key, value)}

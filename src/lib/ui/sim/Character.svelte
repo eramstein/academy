@@ -2,10 +2,11 @@
   import type { Action, Character as CharacterModel, Npc } from '@/lib/_model';
   import { ActionType, SubscriptionType } from '@/lib/_model/enums-sim';
   import { gs } from '@/lib/_state';
-  import { getUiIconPath, isPaintedUiIcon } from '@/lib/_utils/asset-paths';
   import { performAction, SocializeType } from '@/lib/sim/actions';
   import OrnateButton from '@/lib/ui/OrnateButton.svelte';
   import Attributes from './Attributes.svelte';
+  import DataIcon from './DataIcon.svelte';
+  import SheetDivider from './SheetDivider.svelte';
   import CardCrafting from './characters/CardCrafting.svelte';
   import CharacterIdentity from './characters/CharacterIdentity.svelte';
   import CharacterKnownTraits from './characters/CharacterKnownTraits.svelte';
@@ -126,10 +127,6 @@
     viewingNotes = false;
   });
 
-  function iconUrl(name: string) {
-    return getUiIconPath(name);
-  }
-
   function socializeLabel(type: SocializeType): string {
     return type.charAt(0).toUpperCase() + type.slice(1);
   }
@@ -178,23 +175,6 @@
     npc.relationProgress[key] = (npc.relationProgress[key] ?? 0) + 1;
   }
 </script>
-
-{#snippet icon(name: string)}
-  <span
-    class="icon"
-    class:painted={isPaintedUiIcon(name)}
-    style="--icon: url('{iconUrl(name)}')"
-    aria-hidden="true"
-  ></span>
-{/snippet}
-
-{#snippet divider()}
-  <div class="divider" aria-hidden="true">
-    <span class="rule"></span>
-    <span class="diamond"></span>
-    <span class="rule"></span>
-  </div>
-{/snippet}
 
 <div class="character">
   {#if viewingArc && npc}
@@ -248,20 +228,20 @@
     <div class="sheet-body">
       <section class="section">
         <h3 class="section-title">
-          {@render icon('compass')}
+          <DataIcon name="compass" />
           Attributes
         </h3>
-        {@render divider()}
+        <SheetDivider />
         <Attributes attributes={character.attributes} />
       </section>
 
       {#if traits.length > 0}
         <section class="section">
           <h3 class="section-title">
-            {@render icon('leaf')}
+            <DataIcon name="leaf" />
             Traits
           </h3>
-          {@render divider()}
+          <SheetDivider />
           <ul class="trait-list">
             {#each traits as trait (trait)}
               <li
@@ -280,10 +260,10 @@
         {#if relations.length > 0 || relationTags.length > 0}
           <section class="section">
             <h3 class="section-title">
-              {@render icon('people')}
+              <DataIcon name="people" />
               Relations
             </h3>
-            {@render divider()}
+            <SheetDivider />
             {#if relationTags.length > 0}
               <ul class="trait-list">
                 {#each relationTags as tag (tag)}
@@ -313,14 +293,14 @@
 
         <section class="section">
           <h3 class="section-title">
-            {@render icon('book')}
+            <DataIcon name="book" />
             Subscriptions
           </h3>
-          {@render divider()}
+          <SheetDivider />
           <ul class="sub-list">
             {#each subscriptions as sub (sub.type)}
               <li class="sub-row">
-                {@render icon(sub.icon)}
+                <DataIcon name={sub.icon} />
                 <span class="sub-name">{sub.type}</span>
                 <span class="sub-days">{sub.days} days</span>
               </li>
@@ -359,44 +339,6 @@
     box-sizing: border-box;
     scrollbar-width: thin;
     scrollbar-color: rgba(175, 142, 103, 0.35) transparent;
-  }
-
-  .icon {
-    display: block;
-    width: 1.35rem;
-    height: 1.35rem;
-    flex-shrink: 0;
-    color: var(--color-brass);
-    background: currentColor;
-    mask: var(--icon) center / contain no-repeat;
-    -webkit-mask: var(--icon) center / contain no-repeat;
-  }
-
-  .icon.painted {
-    background: var(--icon) center / contain no-repeat;
-    mask: none;
-    -webkit-mask: none;
-  }
-
-  .divider {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 0.45rem;
-  }
-
-  .rule {
-    height: 1px;
-    background: currentColor;
-    opacity: 0.38;
-  }
-
-  .diamond {
-    width: 7px;
-    height: 7px;
-    background: currentColor;
-    opacity: 0.55;
-    clip-path: polygon(50% 0%, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0% 50%, 35% 35%);
   }
 
   .character-actions {
@@ -456,20 +398,12 @@
     align-items: center;
     gap: 0.45rem;
     margin: 0;
+    --data-icon-size: 1.2rem;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-brass);
-  }
-
-  .section-title .icon {
-    width: 1.2rem;
-    height: 1.2rem;
-  }
-
-  .sheet-body .divider {
-    color: var(--brass);
   }
 
   .two-col {

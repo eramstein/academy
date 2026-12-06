@@ -7,9 +7,12 @@
   } from '@/lib/_model';
   import { PossessionType, ResourceType, SubscriptionType } from '@/lib/_model/enums-sim';
   import { gs } from '@/lib/_state/main.svelte';
-  import { getAssetPath, getUiIconPath, isPaintedUiIcon } from '@/lib/_utils/asset-paths';
+  import { getColorIconPath } from '@/lib/_utils/asset-paths';
   import { isArtifactEquipped, toggleEquippedArtifact } from '@/lib/sim/artifacts';
   import Attributes from '../Attributes.svelte';
+  import DataIcon from '../DataIcon.svelte';
+  import { resourceLabel, titleWord } from '../labels';
+  import SheetDivider from '../SheetDivider.svelte';
   import CharacterIdentity from '../characters/CharacterIdentity.svelte';
   import ResourceIcon from '../ResourceIcon.svelte';
   import Artifacts from './player/Artifacts.svelte';
@@ -159,25 +162,8 @@
   const previewJobs = $derived(player.jobs.slice(0, JOB_PREVIEW));
   const otherJobCount = $derived(Math.max(0, player.jobs.length - JOB_PREVIEW));
 
-  function titleWord(value: string): string {
-    return value.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
-  }
-
-  function resourceLabel(type: ResourceType): string {
-    if (type === ResourceType.MollysBeads) return "Molly's Beads";
-    return titleWord(type);
-  }
-
   function plural(count: number, singular: string): string {
     return `${count} ${singular}${count === 1 ? '' : 's'}`;
-  }
-
-  function iconUrl(name: string) {
-    return getUiIconPath(name);
-  }
-
-  function colorPath(color: CardColor): string {
-    return getAssetPath(`images/ui/icons/color_${color}.png`);
   }
 
   function bonusLabel(artifact: ArtifactTool | ArtifactTrinket): string {
@@ -196,27 +182,10 @@
   }
 </script>
 
-{#snippet icon(name: string)}
-  <span
-    class="icon"
-    class:painted={isPaintedUiIcon(name)}
-    style="--icon: url('{iconUrl(name)}')"
-    aria-hidden="true"
-  ></span>
-{/snippet}
-
-{#snippet divider()}
-  <div class="divider" aria-hidden="true">
-    <span class="rule"></span>
-    <span class="diamond"></span>
-    <span class="rule"></span>
-  </div>
-{/snippet}
-
 {#snippet sectionTitle(label: string, iconName: string, target: PlayerPane)}
   <button type="button" class="section-link" onclick={() => (pane = target)}>
     <span class="section-title">
-      {@render icon(iconName)}
+      <DataIcon name={iconName} />
       {label}
     </span>
     <span class="chevron" aria-hidden="true"></span>
@@ -243,17 +212,17 @@
       <div class="sheet-body">
         <section class="section">
           <h3 class="section-title">
-            {@render icon('compass')}
+            <DataIcon name="compass" />
             Attributes
           </h3>
-          {@render divider()}
+          <SheetDivider />
           <Attributes attributes={player.attributes} />
         </section>
 
         <div class="ledger">
           <section class="block">
             {@render sectionTitle('Resources', 'coin', 'resources')}
-            {@render divider()}
+            <SheetDivider />
             <ul class="resources">
               {#each featuredResources as resource (resource.type)}
                 <li class="resource">
@@ -276,7 +245,7 @@
           {#if ownedArtifacts.length > 0 || patternsToRealize > 0}
             <section class="block">
               {@render sectionTitle('Artifacts', 'spiral', 'artifacts')}
-              {@render divider()}
+              <SheetDivider />
               {#if previewArtifacts.length > 0}
                 <ul class="artifacts">
                   {#each previewArtifacts as entry, index (`${entry.kind}-${entry.artifact.patternKey}-${index}`)}
@@ -324,7 +293,7 @@
           {#if possessionGroups.length > 0}
             <section class="block">
               {@render sectionTitle('Possessions', 'boot', 'possessions')}
-              {@render divider()}
+              <SheetDivider />
               <ul class="possessions">
                 {#each possessionGroups as group (group.type)}
                   <li>
@@ -338,11 +307,11 @@
 
           <section class="block">
             {@render sectionTitle('Card Crafting', 'spiral', 'crafting')}
-            {@render divider()}
+            <SheetDivider />
             <ul class="skills">
               {#each craftingSkills as skill (skill.key)}
                 <li class="skill">
-                  {@render icon(skill.icon)}
+                  <DataIcon name={skill.icon} />
                   <span class="skill-copy">
                     <span class="skill-name">{skill.label}</span>
                     <span class="skill-value">{skill.value}</span>
@@ -360,11 +329,11 @@
           <div class="split">
             <section class="block">
               {@render sectionTitle('Subscriptions', 'temple', 'subscriptions')}
-              {@render divider()}
+              <SheetDivider />
               <ul class="subs">
                 {#each subscriptions as sub (sub.type)}
                   <li class="sub">
-                    {@render icon(sub.icon)}
+                    <DataIcon name={sub.icon} />
                     <span class="sub-name">{sub.label}</span>
                     <span class="sub-days">{sub.days} days</span>
                   </li>
@@ -374,14 +343,14 @@
 
             <section class="block">
               <h3 class="section-title">
-                {@render icon('gem')}
+                <DataIcon name="gem" />
                 Color Mastery
               </h3>
-              {@render divider()}
+              <SheetDivider />
               <ul class="subs">
                 {#each colorMastery as entry (entry.color)}
                   <li class="sub">
-                    <img class="color-pip" src={colorPath(entry.color)} alt="" />
+                    <img class="color-pip" src={getColorIconPath(entry.color)} alt="" />
                     <span class="sub-name">{entry.label}</span>
                     <span class="sub-days">{entry.points}</span>
                   </li>
@@ -392,7 +361,7 @@
 
           <section class="block">
             {@render sectionTitle('Jobs', 'handshake', 'jobs')}
-            {@render divider()}
+            <SheetDivider />
             {#if player.jobs.length === 0}
               <p class="empty">None yet.</p>
             {:else}
@@ -442,44 +411,6 @@
     scrollbar-color: rgba(175, 142, 103, 0.35) transparent;
   }
 
-  .icon {
-    display: block;
-    width: 1.35rem;
-    height: 1.35rem;
-    flex-shrink: 0;
-    color: var(--color-brass);
-    background: currentColor;
-    mask: var(--icon) center / contain no-repeat;
-    -webkit-mask: var(--icon) center / contain no-repeat;
-  }
-
-  .icon.painted {
-    background: var(--icon) center / contain no-repeat;
-    mask: none;
-    -webkit-mask: none;
-  }
-
-  .divider {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 0.45rem;
-  }
-
-  .rule {
-    height: 1px;
-    background: currentColor;
-    opacity: 0.38;
-  }
-
-  .diamond {
-    width: 7px;
-    height: 7px;
-    background: currentColor;
-    opacity: 0.55;
-    clip-path: polygon(50% 0%, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0% 50%, 35% 35%);
-  }
-
   .sheet-body {
     flex: 1 1 auto;
     display: flex;
@@ -503,20 +434,12 @@
     align-items: center;
     gap: 0.45rem;
     margin: 0;
+    --data-icon-size: 1.2rem;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-brass);
-  }
-
-  .section-title .icon {
-    width: 1.2rem;
-    height: 1.2rem;
-  }
-
-  .sheet-body .divider {
-    color: var(--brass);
   }
 
   .ledger {
@@ -529,6 +452,7 @@
     flex-direction: column;
     gap: 0.45rem;
     padding: 1.05rem 0;
+    --sheet-divider-gap: 0.25rem;
   }
 
   .ledger > .block:first-child {
@@ -549,10 +473,6 @@
     margin-left: 1.15rem;
     padding-left: 1.15rem;
     border-left: 1px solid rgba(175, 142, 103, 0.28);
-  }
-
-  .block .divider {
-    margin-bottom: 0.25rem;
   }
 
   .section-link {
@@ -792,6 +712,7 @@
     align-items: center;
     justify-content: center;
     padding: 0.15rem 0.85rem;
+    --data-icon-size: 2.65rem;
   }
 
   .skill:first-child {
@@ -804,11 +725,6 @@
 
   .skill + .skill {
     border-left: 1px solid rgba(175, 142, 103, 0.28);
-  }
-
-  .skill .icon {
-    width: 2.65rem;
-    height: 2.65rem;
   }
 
   .skill-copy {
@@ -847,9 +763,9 @@
     gap: 0.5rem;
     align-items: center;
     font-size: 0.95rem;
+    --data-icon-size: 1.45rem;
   }
 
-  .sub .icon,
   .color-pip {
     width: 1.45rem;
     height: 1.45rem;

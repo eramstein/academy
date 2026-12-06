@@ -7,7 +7,12 @@
     type ArtifactTrinket,
   } from '@/lib/_model';
   import { gs } from '@/lib/_state';
-  import { getAssetPath, getPieceDisplayName, getUiIconPath } from '@/lib/_utils/asset-paths';
+  import {
+    getAssetPath,
+    getColorIconPath,
+    getPieceDisplayName,
+    getUiIconPath,
+  } from '@/lib/_utils/asset-paths';
   import {
     canPayArtifactCell,
     dreamsphereStock,
@@ -21,9 +26,7 @@
   import ArtifactThumb from '@/lib/ui/sim/sim-data/player/ArtifactThumb.svelte';
   import PieceIcon from './PieceIcon.svelte';
 
-  type DragKind =
-    | { payment: 'mastery'; color: CardColor }
-    | { payment: 'dreamsphere' };
+  type DragKind = { payment: 'mastery'; color: CardColor } | { payment: 'dreamsphere' };
 
   interface CellLayout {
     index: number;
@@ -140,10 +143,7 @@
    * Color clusters on an upper arc, open at the bottom.
    * Slots of one color stay close; each color keeps its own stretch of the ring.
    */
-  function ringGroups(
-    bars: Artifact['colorCost'],
-    filled: number[]
-  ): ColorGroup[] {
+  function ringGroups(bars: Artifact['colorCost'], filled: number[]): ColorGroup[] {
     const radius = 40;
     const packStep = 24;
     const loneStep = 36;
@@ -198,19 +198,19 @@
   function bonusLines(artifact: Artifact): string[] {
     if ('skillBonuses' in artifact) {
       return Object.entries((artifact as ArtifactTool).skillBonuses ?? {})
-        .filter((entry): entry is [string, number] => typeof entry[1] === 'number' && entry[1] !== 0)
+        .filter(
+          (entry): entry is [string, number] => typeof entry[1] === 'number' && entry[1] !== 0
+        )
         .map(([key, value]) => `${value > 0 ? '+' : ''}${value} ${key}`);
     }
     if ('attributeBonuses' in artifact) {
       return Object.entries((artifact as ArtifactTrinket).attributeBonuses ?? {})
-        .filter((entry): entry is [string, number] => typeof entry[1] === 'number' && entry[1] !== 0)
+        .filter(
+          (entry): entry is [string, number] => typeof entry[1] === 'number' && entry[1] !== 0
+        )
         .map(([key, value]) => `${value > 0 ? '+' : ''}${value} ${key}`);
     }
     return [];
-  }
-
-  function colorPath(color: CardColor): string {
-    return getAssetPath(`images/ui/icons/color_${color}.png`);
   }
 
   function canDrop(barIndex: number, kind: DragKind): boolean {
@@ -486,7 +486,7 @@
     {#if kind.payment === 'dreamsphere'}
       <ResourceIcon type={ResourceType.Dreamspheres} />
     {:else}
-      <img src={colorPath(kind.color)} alt="" draggable="false" />
+      <img src={getColorIconPath(kind.color)} alt="" draggable="false" />
     {/if}
   </span>
 {/snippet}
@@ -652,7 +652,7 @@
                   aria-label={shown ? `${group.color} cell filled` : `${group.color} cell empty`}
                 >
                   <img
-                    src={colorPath(group.color)}
+                    src={getColorIconPath(group.color)}
                     alt=""
                     draggable="false"
                     class:dim={!shown}
@@ -665,93 +665,93 @@
       {/if}
 
       {#if working || complete}
-      <section class="sheet ledger" aria-label={working ? 'Knowledge' : 'The work'}>
-        <div class="sheet-body">
-          {#if complete}
-            <h2 class="ledger-title">
-              {@render star()}
-              The work
-              {@render star()}
-            </h2>
-            <p class="lede">The colors are set. Pick up the artifact when you are ready.</p>
-          {:else if working}
-            <h2 class="ledger-title">
-              {@render star()}
-              Knowledge
-              {@render star()}
-            </h2>
-            <div class="knowledge-grid">
-              {#each colors as item (item.color)}
-                {@const kind = masteryKind(item.color)}
+        <section class="sheet ledger" aria-label={working ? 'Knowledge' : 'The work'}>
+          <div class="sheet-body">
+            {#if complete}
+              <h2 class="ledger-title">
+                {@render star()}
+                The work
+                {@render star()}
+              </h2>
+              <p class="lede">The colors are set. Pick up the artifact when you are ready.</p>
+            {:else if working}
+              <h2 class="ledger-title">
+                {@render star()}
+                Knowledge
+                {@render star()}
+              </h2>
+              <div class="knowledge-grid">
+                {#each colors as item (item.color)}
+                  {@const kind = masteryKind(item.color)}
+                  <button
+                    type="button"
+                    class="knowledge"
+                    disabled={!canDrag(kind)}
+                    aria-label={`Click or drag ${item.color} knowledge, ${item.count} available`}
+                    onpointerdown={(event) => startPress(event, kind)}
+                    onkeydown={(event) => placeFromKey(event, kind)}
+                  >
+                    {@render knowledgeGlyph(kind)}
+                    <span class="knowledge-count">{item.count}</span>
+                    <span class="knowledge-label">{item.color} knowledge</span>
+                  </button>
+                {/each}
                 <button
                   type="button"
                   class="knowledge"
-                  disabled={!canDrag(kind)}
-                  aria-label={`Click or drag ${item.color} knowledge, ${item.count} available`}
-                  onpointerdown={(event) => startPress(event, kind)}
-                  onkeydown={(event) => placeFromKey(event, kind)}
+                  disabled={!canDrag(dreamKind)}
+                  aria-label={`Drag a dreamsphere, ${dreamspheres} available`}
+                  onpointerdown={(event) => startPress(event, dreamKind)}
                 >
-                  {@render knowledgeGlyph(kind)}
-                  <span class="knowledge-count">{item.count}</span>
-                  <span class="knowledge-label">{item.color} knowledge</span>
+                  {@render knowledgeGlyph(dreamKind)}
+                  <span class="knowledge-count">{dreamspheres}</span>
+                  <span class="knowledge-label">Dreamspheres</span>
                 </button>
-              {/each}
-              <button
-                type="button"
-                class="knowledge"
-                disabled={!canDrag(dreamKind)}
-                aria-label={`Drag a dreamsphere, ${dreamspheres} available`}
-                onpointerdown={(event) => startPress(event, dreamKind)}
-              >
-                {@render knowledgeGlyph(dreamKind)}
-                <span class="knowledge-count">{dreamspheres}</span>
-                <span class="knowledge-label">Dreamspheres</span>
-              </button>
-            </div>
+              </div>
 
-            <section class="care">
-              <h3 class="care-title">
-                <span class="care-seal">
-                  <img src={hourglassPath} alt="" draggable="false" />
-                </span>
-                {sessionTakeYourTime ? 'Careful crafting' : 'Steady work'}
-              </h3>
-              {#if notice}
-                <p class="notice" aria-live="polite">{notice}</p>
-              {/if}
-              {#if !progressedThisSession || !sessionTakeYourTime}
-                <p class="care-copy">
-                  {#if sessionTakeYourTime}
-                    The next cell is guaranteed a second.
-                  {:else}
-                    A color settles on its own circles. A dreamsphere settles on any.
-                  {/if}
-                </p>
-                <p class="care-note">
-                  {#if sessionTakeYourTime}
-                    This session ends afterward.
-                  {:else}
-                    Each placement can fill one more cell.
-                  {/if}
-                </p>
-              {/if}
-              <p class="pill">
-                <img class="pill-glass" src={hourglassPath} alt="" draggable="false" />
-                {#if sessionTakeYourTime}
-                  {progressedThisSession ? '0 actions remaining' : '1 action remaining'}
-                {:else}
-                  {chance}% extra cell
+              <section class="care">
+                <h3 class="care-title">
+                  <span class="care-seal">
+                    <img src={hourglassPath} alt="" draggable="false" />
+                  </span>
+                  {sessionTakeYourTime ? 'Careful crafting' : 'Steady work'}
+                </h3>
+                {#if notice}
+                  <p class="notice" aria-live="polite">{notice}</p>
                 {/if}
-              </p>
-            </section>
-          {/if}
-          {#if complete && notice}
-            <p class="notice" class:warn={!affordable} aria-live="polite">{notice}</p>
-          {:else if complete && !affordable}
-            <p class="notice warn">The color work is done. Gold and materials are still short.</p>
-          {/if}
-        </div>
-      </section>
+                {#if !progressedThisSession || !sessionTakeYourTime}
+                  <p class="care-copy">
+                    {#if sessionTakeYourTime}
+                      The next cell is guaranteed a second.
+                    {:else}
+                      A color settles on its own circles. A dreamsphere settles on any.
+                    {/if}
+                  </p>
+                  <p class="care-note">
+                    {#if sessionTakeYourTime}
+                      This session ends afterward.
+                    {:else}
+                      Each placement can fill one more cell.
+                    {/if}
+                  </p>
+                {/if}
+                <p class="pill">
+                  <img class="pill-glass" src={hourglassPath} alt="" draggable="false" />
+                  {#if sessionTakeYourTime}
+                    {progressedThisSession ? '0 actions remaining' : '1 action remaining'}
+                  {:else}
+                    {chance}% extra cell
+                  {/if}
+                </p>
+              </section>
+            {/if}
+            {#if complete && notice}
+              <p class="notice" class:warn={!affordable} aria-live="polite">{notice}</p>
+            {:else if complete && !affordable}
+              <p class="notice warn">The color work is done. Gold and materials are still short.</p>
+            {/if}
+          </div>
+        </section>
       {/if}
     </div>
 
@@ -781,7 +781,7 @@
 
   {#each flyers as flyer (flyer.id)}
     <div class="flyer" use:launchFlyer={flyer}>
-      <img src={colorPath(flyer.color)} alt="" draggable="false" />
+      <img src={getColorIconPath(flyer.color)} alt="" draggable="false" />
     </div>
   {/each}
 </div>
@@ -1048,7 +1048,11 @@
     transform: translate(-50%, -50%);
     border-radius: 50%;
     border: 1.5px solid var(--color-brass);
-    background: radial-gradient(circle at 50% 42%, var(--color-wood-hover), var(--color-deep-brown) 72%);
+    background: radial-gradient(
+      circle at 50% 42%,
+      var(--color-wood-hover),
+      var(--color-deep-brown) 72%
+    );
     box-shadow:
       inset 0 2px 4px rgba(0, 0, 0, 0.7),
       0 1px 2px rgba(0, 0, 0, 0.45);
@@ -1117,7 +1121,11 @@
     transform: translate(-50%, -52%);
     border: 2px solid var(--color-brass);
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 38%, var(--color-wood-hover), var(--color-deep-brown) 70%);
+    background: radial-gradient(
+      circle at 50% 38%,
+      var(--color-wood-hover),
+      var(--color-deep-brown) 70%
+    );
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
   }
 
@@ -1307,7 +1315,11 @@
     flex-shrink: 0;
     border: 1.5px solid var(--color-brass);
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 38%, var(--color-wood-hover), var(--color-deep-brown) 72%);
+    background: radial-gradient(
+      circle at 50% 38%,
+      var(--color-wood-hover),
+      var(--color-deep-brown) 72%
+    );
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
   }
 

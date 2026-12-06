@@ -1,13 +1,7 @@
 <script lang="ts">
   import { gs } from '@/lib/_state/main.svelte';
   import { getUiIconPath } from '@/lib/_utils/asset-paths';
-
-  function characterName(characterKey: string): string {
-    if (characterKey === gs.player.key) {
-      return gs.player.name;
-    }
-    return gs.characters[characterKey]?.name ?? characterKey;
-  }
+  import { characterName } from '../names';
 
   const season = $derived(gs.league.season);
   const rankings = $derived(

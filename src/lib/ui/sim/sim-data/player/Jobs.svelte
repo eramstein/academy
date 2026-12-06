@@ -3,20 +3,12 @@
   import { gs } from '@/lib/_state/main.svelte';
   import { quitJob } from '@/lib/sim/jobs';
   import { narrateText } from '@/lib/sim/narration';
+  import { characterName, placeName } from '../../names';
   import PlayerDetail from './PlayerDetail.svelte';
 
   let { onBack }: { onBack: () => void } = $props();
 
   const jobs = $derived(gs.player.jobs);
-
-  function characterName(characterKey: string): string {
-    if (characterKey === gs.player.key) return gs.player.name;
-    return gs.characters[characterKey]?.name ?? characterKey;
-  }
-
-  function placeName(placeKey: string): string {
-    return gs.places[placeKey]?.name ?? placeKey;
-  }
 
   function handleQuitJob(job: Job) {
     narrateText(quitJob(job));

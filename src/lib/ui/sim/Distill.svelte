@@ -11,7 +11,12 @@
     type UnitKeywords,
   } from '@/lib/_model';
   import { gs } from '@/lib/_state';
-  import { getAssetPath, getUiIconPath } from '@/lib/_utils/asset-paths';
+  import {
+    getAssetPath,
+    getColorIconPath,
+    getDecoratedStatIconPath,
+    getUiIconPath,
+  } from '@/lib/_utils/asset-paths';
   import {
     getDistillPreview,
     getCardEnchantmentBonuses,
@@ -27,10 +32,7 @@
     getActionTemplateMeta,
     getActionTemplateNameForEffect,
   } from '@/lib/sim/cards/action-templates';
-  import {
-    previewKnowledgeGains,
-    type KnowledgeGain,
-  } from '@/lib/sim/cards/crafting-skills';
+  import { previewKnowledgeGains, type KnowledgeGain } from '@/lib/sim/cards/crafting-skills';
   import { formatKeywordLabel, KEYWORD_KEYS, NUMERIC_KEYWORDS } from '@/lib/sim/cards/keywords';
   import { playAddResourceSound } from '@/lib/sim/sound';
   import CardCompact from '@/lib/ui/cards/CardCompact.svelte';
@@ -53,9 +55,9 @@
     onDone: () => void;
   } = $props();
 
-  const powerIcon = getAssetPath('images/ui/icons/power-icon-decorated.png');
-  const healthIcon = getAssetPath('images/ui/icons/health-icon-decorated.png');
-  const retaliateIcon = getAssetPath('images/ui/icons/retaliate-icon-decorated.png');
+  const powerIcon = getDecoratedStatIconPath('power');
+  const healthIcon = getDecoratedStatIconPath('health');
+  const retaliateIcon = getDecoratedStatIconPath('retaliate');
   const abilityIcon = getUiIconPath('conjure');
 
   let power = $state(0);
@@ -322,10 +324,6 @@
     points: number;
   } | null>(null);
 
-  function colorPath(color: CardColor): string {
-    return getAssetPath(`images/ui/icons/color_${color}.png`);
-  }
-
   function primaryGain(
     gains: KnowledgeGain[] | undefined
   ): { label: string; icon: string; points: number } | null {
@@ -333,7 +331,7 @@
     const gain = gains.find((entry) => entry.unlocked) ?? gains[0];
     return {
       label: gain.label,
-      icon: colorPath(gain.key),
+      icon: getColorIconPath(gain.key),
       points: gains.reduce((sum, entry) => sum + (entry.level - entry.previous), 0),
     };
   }
@@ -420,7 +418,7 @@
       {onCharmDismiss}
       {onSealComplete}
       {onAuguryPrepared}
-      knowledgeGain={knowledgeGain}
+      {knowledgeGain}
       seal={sealing}
       shapeText={shapeSummary}
       shapeCost={distillReady ? -costDecrease : null}

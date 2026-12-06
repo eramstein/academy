@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ResourceType } from '@/lib/_model/enums-sim';
   import { gs } from '@/lib/_state/main.svelte';
+  import { resourceLabel } from '@/lib/ui/sim/labels';
   import ResourceIcon from '@/lib/ui/sim/ResourceIcon.svelte';
   import PlayerDetail from './PlayerDetail.svelte';
 
@@ -13,11 +14,6 @@
       label: resourceLabel(type),
     }))
   );
-
-  function resourceLabel(type: ResourceType): string {
-    if (type === ResourceType.MollysBeads) return "Molly's Beads";
-    return type.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
-  }
 </script>
 
 <PlayerDetail title="Resources" {onBack}>

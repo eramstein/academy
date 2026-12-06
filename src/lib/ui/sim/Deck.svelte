@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { CardColor, type CardTemplate, type Deck as DeckModel } from '@/lib/_model';
+  import { type CardTemplate, type Deck as DeckModel } from '@/lib/_model';
   import { gs } from '@/lib/_state/main.svelte';
-  import { getAssetPath } from '@/lib/_utils/asset-paths';
+  import { getColorIconPath } from '@/lib/_utils/asset-paths';
   import { resolveDeckCards } from '@/lib/sim/deck';
   import CardCompact from '@/lib/ui/cards/CardCompact.svelte';
 
@@ -28,10 +28,6 @@
       if (a.cost !== b.cost) return a.cost - b.cost;
       return a.name.localeCompare(b.name);
     });
-  }
-
-  function colorPath(color: CardColor): string {
-    return getAssetPath(`images/ui/icons/color_${color}.png`);
   }
 
   const cards = $derived(resolveDeckCards(deck.cards, collection));
@@ -66,7 +62,7 @@
           {#each colors as color (color)}
             <div
               class="color-indicator"
-              style="background-image: url('{colorPath(color)}')"
+              style="background-image: url('{getColorIconPath(color)}')"
               title={color}
             ></div>
           {/each}

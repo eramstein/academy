@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Npc } from '@/lib/_model/model-sim';
-  import { getAssetPath, getUiIconPath, isPaintedUiIcon } from '@/lib/_utils/asset-paths';
+  import { getAssetPath } from '@/lib/_utils/asset-paths';
+  import DataIcon from '../DataIcon.svelte';
 
   let {
     character,
@@ -13,20 +14,7 @@
   const parchmentPath = getAssetPath('images/ui/backgrounds/parchment.png');
   const dataBgPath = getAssetPath('images/ui/backgrounds/data-background.png');
   const traits = $derived(character.knownTraits ?? []);
-
-  function iconUrl(name: string) {
-    return getUiIconPath(name);
-  }
 </script>
-
-{#snippet icon(name: string)}
-  <span
-    class="icon"
-    class:painted={isPaintedUiIcon(name)}
-    style="--icon: url('{iconUrl(name)}')"
-    aria-hidden="true"
-  ></span>
-{/snippet}
 
 <div
   class="notes-overlay"
@@ -37,7 +25,7 @@
 >
   <header class="notes-header">
     <h2 id="notes-title" class="notes-title">
-      {@render icon('book')}
+      <DataIcon name="book" />
       Notes on {character.name}
     </h2>
     <button type="button" class="close-btn" onclick={onClose}>Close</button>
@@ -95,23 +83,7 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--color-brass);
-  }
-
-  .icon {
-    display: block;
-    width: 1.2rem;
-    height: 1.2rem;
-    flex-shrink: 0;
-    color: var(--color-brass);
-    background: currentColor;
-    mask: var(--icon) center / contain no-repeat;
-    -webkit-mask: var(--icon) center / contain no-repeat;
-  }
-
-  .icon.painted {
-    background: var(--icon) center / contain no-repeat;
-    mask: none;
-    -webkit-mask: none;
+    --data-icon-size: 1.2rem;
   }
 
   .close-btn {

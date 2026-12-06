@@ -1,7 +1,7 @@
 <script lang="ts">
   import { CARD_HEIGHT, CARD_WIDTH } from '@/lib/_config/ui-config';
   import { CardColor, type Ability, type UnitKeywords } from '@/lib/_model';
-  import { getAssetPath } from '@/lib/_utils/asset-paths';
+  import { getAssetPath, getColorIconPath } from '@/lib/_utils/asset-paths';
   import Abilities from '@/lib/ui/battle/Abilities.svelte';
   import Keywords from '@/lib/ui/battle/Keywords.svelte';
 
@@ -33,10 +33,6 @@
   const hasKeywords = $derived(Object.keys(keywords).length > 0);
   const hasStats = $derived(power !== null || health !== null || retaliate !== null);
   const hasAbilities = $derived(abilities.length > 0);
-
-  function colorPath(color: CardColor): string {
-    return getAssetPath(`images/ui/icons/color_${color}.png`);
-  }
 </script>
 
 <div
@@ -53,7 +49,10 @@
     <div class="mana-bar">
       <div class="mana-colors">
         {#each colors as color (color)}
-          <div class="color-pip emerge" style="background-image: url('{colorPath(color)}')"></div>
+          <div
+            class="color-pip emerge"
+            style="background-image: url('{getColorIconPath(color)}')"
+          ></div>
         {/each}
       </div>
     </div>

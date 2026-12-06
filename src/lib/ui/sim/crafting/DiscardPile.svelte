@@ -1,6 +1,6 @@
 <script lang="ts">
   import { CardType, type Ability, type UnitKeywords } from '@/lib/_model';
-  import { getAssetPath, getUiIconPath } from '@/lib/_utils/asset-paths';
+  import { getAssetPath, getDecoratedStatIconPath, getUiIconPath } from '@/lib/_utils/asset-paths';
   import { formatKeywordLabel, NUMERIC_KEYWORDS } from '@/lib/sim/cards/keywords';
 
   type SpellParam = {
@@ -65,9 +65,9 @@
   } = $props();
 
   const parchment = getAssetPath('images/ui/backgrounds/parchment.png');
-  const powerIcon = getAssetPath('images/ui/icons/power-icon-decorated.png');
-  const healthIcon = getAssetPath('images/ui/icons/health-icon-decorated.png');
-  const retaliateIcon = getAssetPath('images/ui/icons/retaliate-icon-decorated.png');
+  const powerIcon = getDecoratedStatIconPath('power');
+  const healthIcon = getDecoratedStatIconPath('health');
+  const retaliateIcon = getDecoratedStatIconPath('retaliate');
   const abilityIcon = getUiIconPath('conjure');
   const isUnit = $derived(cardType === CardType.Unit);
 

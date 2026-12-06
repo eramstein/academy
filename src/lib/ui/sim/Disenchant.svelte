@@ -6,6 +6,7 @@
   import CardCompact from '@/lib/ui/cards/CardCompact.svelte';
   import CardFilters from '@/lib/ui/cards/CardFilters.svelte';
   import OrnateButton from '@/lib/ui/OrnateButton.svelte';
+  import { resourceLabel } from '@/lib/ui/sim/labels';
   import ResourceIcon from './ResourceIcon.svelte';
   import WorkbenchShell from './crafting/WorkbenchShell.svelte';
 
@@ -36,7 +37,7 @@
   );
   const hasActiveFilters = $derived(hasActiveCardFilters(cardFilters));
   const canChangeCard = $derived(availableCards.length > 1);
-  const rewardLabel = $derived(rewardType ? formatResource(rewardType) : '');
+  const rewardLabel = $derived(rewardType ? resourceLabel(rewardType) : '');
 
   $effect(() => {
     function onKey(event: KeyboardEvent) {
@@ -55,10 +56,6 @@
   function initialHeld(): CardTemplate | null {
     const cards = getDisenchantableCards();
     return cards.length === 1 ? cards[0] : null;
-  }
-
-  function formatResource(type: ResourceType): string {
-    return type.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
   }
 
   function selectCard(id: string) {
@@ -110,7 +107,12 @@
 </script>
 
 {#if phase === 'pick'}
-  <WorkbenchShell title="Disenchant a Card" subtitle="Choose a card to unmake." wide scene="invocation">
+  <WorkbenchShell
+    title="Disenchant a Card"
+    subtitle="Choose a card to unmake."
+    wide
+    scene="invocation"
+  >
     <section class="picker" aria-label="Cards">
       {#if availableCards.length === 0}
         <p class="empty">No cards available.</p>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { PossessionType } from '@/lib/_model/enums-sim';
   import { gs } from '@/lib/_state/main.svelte';
+  import { titleWord } from '@/lib/ui/sim/labels';
   import PlayerDetail from './PlayerDetail.svelte';
 
   let { onBack }: { onBack: () => void } = $props();
@@ -16,10 +17,6 @@
   );
 
   const total = $derived((gs.player.possessions ?? []).length);
-
-  function titleWord(value: string): string {
-    return value.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
-  }
 </script>
 
 <PlayerDetail title="Possessions" {onBack}>

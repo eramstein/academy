@@ -2,7 +2,7 @@
   import { type Deck as DeckModel } from '@/lib/_model';
   import { gs } from '@/lib/_state/main.svelte';
   import { uiState } from '@/lib/_state/state-ui.svelte';
-  import { getAssetPath } from '@/lib/_utils/asset-paths';
+  import { getColorIconPath } from '@/lib/_utils/asset-paths';
   import { resolveDeckCards } from '@/lib/sim/deck';
   import Deck from '../Deck.svelte';
 
@@ -24,10 +24,6 @@
       ...resolveDeckCards(deck.lands, collection),
     ];
     return [...new Set(cards.flatMap((c) => c.colors.map((col) => col.color)))];
-  }
-
-  function colorPath(color: string): string {
-    return getAssetPath(`images/ui/icons/color_${color}.png`);
   }
 
   function openCreate() {
@@ -72,7 +68,7 @@
                   {#each deckColors(deck) as color (color)}
                     <div
                       class="color-indicator"
-                      style="background-image: url('{colorPath(color)}')"
+                      style="background-image: url('{getColorIconPath(color)}')"
                       title={color}
                     ></div>
                   {/each}

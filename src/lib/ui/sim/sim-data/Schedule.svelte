@@ -10,17 +10,14 @@
   import { gs } from '@/lib/_state/main.svelte';
   import { getAssetPath, getUiIconPath } from '@/lib/_utils/asset-paths';
   import CharacterPortrait from '../characters/CharacterPortrait.svelte';
+  import { titleWord } from '../labels';
+  import { placeName } from '../names';
+  import { periodIconPath } from '../period-icon';
   import League from './League.svelte';
 
   const dayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const periods = [DayPeriod.Morning, DayPeriod.Afternoon, DayPeriod.Evening];
   const maxPortraits = 3;
-
-  const periodIcon: Record<DayPeriod, string> = {
-    [DayPeriod.Morning]: 'sunrise',
-    [DayPeriod.Afternoon]: 'sun',
-    [DayPeriod.Evening]: 'moon',
-  };
 
   const flourishPath = getAssetPath('images/ui/decorations/page-flourish.svg');
 
@@ -33,17 +30,9 @@
     return dow === 0 ? day - 6 : day - (dow - 1);
   }
 
-  function titleCase(value: string): string {
-    return value
-      .split(/[\s_]+/)
-      .filter(Boolean)
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(' ');
-  }
-
   function activityTitle(activity: ScheduledActivity): string {
-    if (isClassActivity(activity)) return titleCase(activity.classType);
-    return titleCase(activity.type);
+    if (isClassActivity(activity)) return titleWord(activity.classType);
+    return titleWord(activity.type);
   }
 
   function activityIconName(activity: ScheduledActivity): string {
@@ -77,10 +66,6 @@
     }
   }
 
-  function placeName(placeKey: string): string {
-    return gs.places[placeKey]?.name ?? placeKey;
-  }
-
   /** Drop a leading class name so "Artificery" / "Artificery Class Room" reads as a room line. */
   function placeLabel(activity: ScheduledActivity): string {
     const place = placeName(activity.placeKey);
@@ -111,16 +96,15 @@
   const activityGrid = $derived(
     periods.map((period) =>
       weekDays.map((day) =>
-        gs.scheduledActivities.filter((activity) => activity.day === day && activity.period === period)
+        gs.scheduledActivities.filter(
+          (activity) => activity.day === day && activity.period === period
+        )
       )
     )
   );
 </script>
 
-<div
-  class="schedule"
-  style="--flourish: url('{flourishPath}')"
->
+<div class="schedule" style="--flourish: url('{flourishPath}')">
   <header class="mast">
     {#if canGoPrev}
       <button
@@ -157,10 +141,7 @@
     <div class="period-gap" aria-hidden="true"></div>
     {#each periods as period (period)}
       <div class="period">
-        <span
-          class="period-icon"
-          style="--icon: url('{getUiIconPath(periodIcon[period])}')"
-          aria-hidden="true"
+        <span class="period-icon" style="--icon: url('{periodIconPath(period)}')" aria-hidden="true"
         ></span>
         <span class="period-name">{period}</span>
       </div>

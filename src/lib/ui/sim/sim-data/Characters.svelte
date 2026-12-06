@@ -4,6 +4,7 @@
   import { selectSimCharacter, uiState } from '@/lib/_state/state-ui.svelte';
   import Character from '../Character.svelte';
   import CharacterPortrait from '../characters/CharacterPortrait.svelte';
+  import { placeName } from '../names';
 
   const characters = $derived(
     Object.values(gs.characters).sort((a, b) => a.name.localeCompare(b.name))
@@ -33,10 +34,6 @@
       uiState.sim.characterBackTab = null;
     }
   });
-
-  function locationName(placeKey: string): string {
-    return gs.places[placeKey]?.name ?? placeKey;
-  }
 </script>
 
 {#if selectedCharacter}
@@ -62,7 +59,7 @@
                 </span>
                 <div class="character-info">
                   <h4 class="character-name">{character.name}</h4>
-                  <p class="character-location">{locationName(character.placeKey)}</p>
+                  <p class="character-location">{placeName(character.placeKey)}</p>
                 </div>
               </button>
             </li>

@@ -11,7 +11,12 @@
     type UnitKeywords,
   } from '@/lib/_model';
   import { gs } from '@/lib/_state';
-  import { getActionTypeIconPath, getAssetPath } from '@/lib/_utils/asset-paths';
+  import {
+    getActionTypeIconPath,
+    getAssetPath,
+    getColorIconPath,
+    getDecoratedStatIconPath,
+  } from '@/lib/_utils/asset-paths';
   import {
     getAugmentPreview,
     getEnchantableCards,
@@ -36,10 +41,7 @@
   } from '@/lib/sim/cards/action-templates';
   import { getAbilityCost, getKeywordBudget } from '@/lib/sim/cards/card-budget';
   import type { PartialConjuredUnit } from '@/lib/sim/cards/creation';
-  import {
-    previewKnowledgeGains,
-    type KnowledgeGain,
-  } from '@/lib/sim/cards/crafting-skills';
+  import { previewKnowledgeGains, type KnowledgeGain } from '@/lib/sim/cards/crafting-skills';
   import { formatKeywordLabel, KEYWORD_KEYS, NUMERIC_KEYWORDS } from '@/lib/sim/cards/keywords';
   import { playAddResourceSound } from '@/lib/sim/sound';
   import { getKeywordTooltip } from '@/lib/ui/_helpers/keywordTooltips';
@@ -60,9 +62,9 @@
     onDone: () => void;
   } = $props();
 
-  const powerIcon = getAssetPath('images/ui/icons/power-icon-decorated.png');
-  const healthIcon = getAssetPath('images/ui/icons/health-icon-decorated.png');
-  const retaliateIcon = getAssetPath('images/ui/icons/retaliate-icon-decorated.png');
+  const powerIcon = getDecoratedStatIconPath('power');
+  const healthIcon = getDecoratedStatIconPath('health');
+  const retaliateIcon = getDecoratedStatIconPath('retaliate');
   const parchmentPath = getAssetPath('images/ui/backgrounds/parchment.png');
 
   const ESSENCE_COST: Record<EssenceKey, number> = { power: 4, hp: 2, retaliate: 1 };
@@ -163,7 +165,11 @@
     });
   });
 
-  function activeArgs(name: string, committed: ActionFactoryArgs, active: boolean): ActionFactoryArgs {
+  function activeArgs(
+    name: string,
+    committed: ActionFactoryArgs,
+    active: boolean
+  ): ActionFactoryArgs {
     if (active) {
       return Object.keys(committed).length ? committed : defaultActionFactoryArgs(name);
     }
@@ -333,7 +339,10 @@
         });
       }
       if (abilityAction) {
-        list.push({ id: `incantation:${abilityAction}`, icon: getActionTypeIconPath(abilityAction) });
+        list.push({
+          id: `incantation:${abilityAction}`,
+          icon: getActionTypeIconPath(abilityAction),
+        });
       }
     } else if (spellCard) {
       for (const [indexKey, args] of Object.entries(spellArgDeltas)) {
@@ -724,10 +733,6 @@
     points: number;
   } | null>(null);
 
-  function colorPath(color: CardColor): string {
-    return getAssetPath(`images/ui/icons/color_${color}.png`);
-  }
-
   function primaryGain(
     gains: KnowledgeGain[] | undefined
   ): { label: string; icon: string; points: number } | null {
@@ -735,7 +740,7 @@
     const gain = gains.find((entry) => entry.unlocked) ?? gains[0];
     return {
       label: gain.label,
-      icon: colorPath(gain.key),
+      icon: getColorIconPath(gain.key),
       points: gains.reduce((sum, entry) => sum + (entry.level - entry.previous), 0),
     };
   }
@@ -816,11 +821,13 @@
     return best;
   }
 
-  const essenceMaxes = $derived.by((): Record<EssenceKey, number> => ({
-    power: maxAffordableEssence('power'),
-    hp: maxAffordableEssence('hp'),
-    retaliate: maxAffordableEssence('retaliate'),
-  }));
+  const essenceMaxes = $derived.by(
+    (): Record<EssenceKey, number> => ({
+      power: maxAffordableEssence('power'),
+      hp: maxAffordableEssence('hp'),
+      retaliate: maxAffordableEssence('retaliate'),
+    })
+  );
 
   const runeMaxes = $derived.by((): Partial<Record<keyof UnitKeywords, number>> => {
     const maxes: Partial<Record<keyof UnitKeywords, number>> = {};
@@ -924,7 +931,7 @@
       {onFortuneLanded}
       {onSealComplete}
       {onAuguryPrepared}
-      knowledgeGain={knowledgeGain}
+      {knowledgeGain}
       seal={sealing}
       shapeText={shapeSummary}
       shapeCost={hasAugmentIngredients ? (augmentPreview?.costIncrease ?? null) : null}
@@ -1169,5 +1176,4 @@
     font: inherit;
     text-align: center;
   }
-
 </style>

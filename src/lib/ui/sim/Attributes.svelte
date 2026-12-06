@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Attributes as AttributeStats } from '@/lib/_model';
-  import { getUiIconPath, isPaintedUiIcon } from '@/lib/_utils/asset-paths';
+  import DataIcon from './DataIcon.svelte';
 
   let { attributes }: { attributes: AttributeStats } = $props();
 
@@ -28,21 +28,12 @@
       ...ATTR_META[key],
     }))
   );
-
-  function iconUrl(name: string) {
-    return getUiIconPath(name);
-  }
 </script>
 
 <ul class="attr-list">
   {#each rows as attr (attr.key)}
     <li class="attr-row" style="--attr-color: {attr.color}">
-      <span
-        class="icon"
-        class:painted={isPaintedUiIcon(attr.icon)}
-        style="--icon: url('{iconUrl(attr.icon)}')"
-        aria-hidden="true"
-      ></span>
+      <DataIcon name={attr.icon} />
       <span class="attr-name">{attr.key}</span>
       <div class="attr-bar" aria-hidden="true">
         <div class="attr-fill" style="width: {attr.pct}%"></div>
@@ -60,23 +51,6 @@
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
-  }
-
-  .icon {
-    display: block;
-    width: 1.35rem;
-    height: 1.35rem;
-    flex-shrink: 0;
-    color: var(--color-brass);
-    background: currentColor;
-    mask: var(--icon) center / contain no-repeat;
-    -webkit-mask: var(--icon) center / contain no-repeat;
-  }
-
-  .icon.painted {
-    background: var(--icon) center / contain no-repeat;
-    mask: none;
-    -webkit-mask: none;
   }
 
   .attr-row {

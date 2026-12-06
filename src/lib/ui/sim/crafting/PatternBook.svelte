@@ -7,7 +7,7 @@
     CardCraftingSkills,
   } from '@/lib/_model';
   import { gs } from '@/lib/_state';
-  import { getAssetPath, getUiIconPath } from '@/lib/_utils/asset-paths';
+  import { getAssetPath, getColorIconPath, getUiIconPath } from '@/lib/_utils/asset-paths';
   import type { ArtifactCostLine, ArtifactCraftView } from '@/lib/sim/actions';
   import OrnateButton from '@/lib/ui/OrnateButton.svelte';
   import ResourceIcon from '@/lib/ui/sim/ResourceIcon.svelte';
@@ -76,10 +76,6 @@
     const view = patterns.find((pattern) => pattern.artifact.patternKey === patternKey);
     if (!view || view.missingPatternNames.length > 0) return;
     onConfirm(patternKey);
-  }
-
-  function colorPath(color: CardColor): string {
-    return getAssetPath(`images/ui/icons/color_${color}.png`);
   }
 
   function masteryHave(color: CardColor): number {
@@ -228,7 +224,7 @@
                 class="cost"
                 title={`${masteryHave(bar.color)} ${bar.color} mastery, ${bar.cost} cells`}
               >
-                <img class="cost-icon" src={colorPath(bar.color)} alt="" />
+                <img class="cost-icon" src={getColorIconPath(bar.color)} alt="" />
                 <span class="num" class:short={colorShort(pattern, index)}>
                   {masteryHave(bar.color)}/{bar.cost}
                 </span>

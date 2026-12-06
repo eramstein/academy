@@ -1,7 +1,7 @@
 <script lang="ts">
   import { ResourceType } from '@/lib/_model';
   import { gs } from '@/lib/_state';
-  import { getAssetPath, getUiIconPath } from '@/lib/_utils/asset-paths';
+  import { getAssetPath, getDecoratedStatIconPath, getUiIconPath } from '@/lib/_utils/asset-paths';
   import { fortuneBudgetToStats, rollExtraBudget, type ConjurationAugury } from '@/lib/sim/actions';
   import { effectiveCraftingSkills } from '@/lib/sim/artifacts';
   import {
@@ -212,8 +212,8 @@
   /** Conjure: let colors and ingredients fade before the first die. */
   const OFFERING_FADE_MS = 620;
   const DIE_TICK_MS = 40;
-  const healthIcon = getAssetPath('images/ui/icons/health-icon-decorated.png');
-  const retaliateIcon = getAssetPath('images/ui/icons/retaliate-icon-decorated.png');
+  const healthIcon = getDecoratedStatIconPath('health');
+  const retaliateIcon = getDecoratedStatIconPath('retaliate');
 
   const orbitRadius = $derived(split ? RADIUS_SPLIT : RADIUS_BASE);
 
@@ -292,9 +292,7 @@
       .map((row) => ({ type: row.type, count: row.selected }))
   );
 
-  const profile = $derived(
-    craftProfile(effectiveCraftingSkills(gs.player), resources, craft)
-  );
+  const profile = $derived(craftProfile(effectiveCraftingSkills(gs.player), resources, craft));
   let visionCount = $state<number | null>(null);
   let visionDiscovery = $state<number | null>(null);
   let eruditionOutcome = $state(false);

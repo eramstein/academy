@@ -1,17 +1,10 @@
 <script lang="ts">
-  import { DayPeriod } from '@/lib/_model';
   import { gs } from '@/lib/_state/main.svelte';
-  import { getUiIconPath } from '@/lib/_utils/asset-paths';
+  import { periodIconPath } from './period-icon';
 
   const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-  const periodIcon: Record<DayPeriod, string> = {
-    [DayPeriod.Morning]: 'sunrise',
-    [DayPeriod.Afternoon]: 'sun',
-    [DayPeriod.Evening]: 'moon',
-  };
-
-  const iconPath = $derived(getUiIconPath(periodIcon[gs.time.period]));
+  const iconPath = $derived(periodIconPath(gs.time.period));
 </script>
 
 <div class="time-display">

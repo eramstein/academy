@@ -454,6 +454,14 @@ export function getUiIconPath(name: string): string {
   return getAssetPath(`images/ui/icons/${file}.png`);
 }
 
+export function getColorIconPath(color: string): string {
+  return getAssetPath(`images/ui/icons/color_${color}.png`);
+}
+
+export function getDecoratedStatIconPath(stat: 'power' | 'health' | 'retaliate'): string {
+  return getAssetPath(`images/ui/icons/${stat}-icon-decorated.png`);
+}
+
 /** Per-action-type icons for crafting incantations (images/ui/icons/action_types). */
 export function getActionTypeIconPath(actionName: string): string {
   return getAssetPath(`images/ui/icons/action_types/${actionName}.png`);

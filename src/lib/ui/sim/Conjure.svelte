@@ -2,7 +2,7 @@
   import type { CardTemplate } from '@/lib/_model';
   import { CardColor, ResourceType } from '@/lib/_model';
   import { gs } from '@/lib/_state';
-  import { getAssetPath } from '@/lib/_utils/asset-paths';
+  import { getColorIconPath } from '@/lib/_utils/asset-paths';
   import {
     getConjurationOptionCount,
     type CardCreationResult,
@@ -15,6 +15,7 @@
   import OrnateButton from '@/lib/ui/OrnateButton.svelte';
   import CardCompact from '@/lib/ui/cards/CardCompact.svelte';
   import RitualStage, { type AuguryBeat as RitualAuguryBeat } from './crafting/RitualStage.svelte';
+  import { titleWord } from './labels';
   import WorkbenchShell from './crafting/WorkbenchShell.svelte';
 
   type ResourceAmount = { type: ResourceType; count: number };
@@ -119,10 +120,9 @@
 
   /** Most common color in the player's collection. */
   function defaultColors(): CardColor[] {
-    const tallies = Object.fromEntries(Object.values(CardColor).map((color) => [color, 0])) as Record<
-      CardColor,
-      number
-    >;
+    const tallies = Object.fromEntries(
+      Object.values(CardColor).map((color) => [color, 0])
+    ) as Record<CardColor, number>;
     for (const card of gs.player.collection) {
       const seen = new Set<CardColor>();
       for (const entry of card.colors ?? []) {
@@ -148,14 +148,6 @@
     return Object.values(ResourceType)
       .map((type) => ({ type, count: selected[type] ?? 0 }))
       .filter((row) => row.count > 0);
-  }
-
-  function colorPath(color: CardColor): string {
-    return getAssetPath(`images/ui/icons/color_${color}.png`);
-  }
-
-  function capitalize(value: string): string {
-    return value.charAt(0).toUpperCase() + value.slice(1);
   }
 
   function onPigment(color: CardColor, remove: boolean) {
@@ -216,7 +208,7 @@
   }
 
   function gainIcon(gain: KnowledgeGain): string {
-    return colorPath(gain.key);
+    return getColorIconPath(gain.key);
   }
 
   function primaryGain(
@@ -263,9 +255,12 @@
     auguryBeat = { stage: 'learning', learning: null, fortune: null };
     playSimSound('big-swoosh');
     if (fadeTimer) clearTimeout(fadeTimer);
-    fadeTimer = setTimeout(() => {
-      rollsReady = true;
-    }, reduceMotion ? 0 : FADE_MS);
+    fadeTimer = setTimeout(
+      () => {
+        rollsReady = true;
+      },
+      reduceMotion ? 0 : FADE_MS
+    );
   }
 
   async function onAuguryComplete(augury: ConjurationAugury) {
@@ -330,27 +325,32 @@
 </script>
 
 <WorkbenchShell {title} scene="invocation" ignite={phase === 'augury' || phase === 'conjuring'}>
-  <section class="pigments" class:gone={phase !== 'idle'} aria-label="Colors" aria-hidden={phase !== 'idle'}>
-      <div class="pigment-cluster">
-        {#each availableColors as color (color)}
-          {@const inMix = colors.includes(color)}
-          <button
-            type="button"
-            class="pigment"
-            class:in-mix={inMix}
-            aria-pressed={inMix}
-            aria-label={capitalize(color)}
-            title="{capitalize(color)} · Click to {inMix ? 'remove' : 'add'}"
-            onclick={() => togglePigment(color)}
-            oncontextmenu={(event) => {
-              event.preventDefault();
-              onPigment(color, true);
-            }}
-          >
-            <img src={colorPath(color)} alt="" draggable="false" />
-          </button>
-        {/each}
-      </div>
+  <section
+    class="pigments"
+    class:gone={phase !== 'idle'}
+    aria-label="Colors"
+    aria-hidden={phase !== 'idle'}
+  >
+    <div class="pigment-cluster">
+      {#each availableColors as color (color)}
+        {@const inMix = colors.includes(color)}
+        <button
+          type="button"
+          class="pigment"
+          class:in-mix={inMix}
+          aria-pressed={inMix}
+          aria-label={titleWord(color)}
+          title="{titleWord(color)} · Click to {inMix ? 'remove' : 'add'}"
+          onclick={() => togglePigment(color)}
+          oncontextmenu={(event) => {
+            event.preventDefault();
+            onPigment(color, true);
+          }}
+        >
+          <img src={getColorIconPath(color)} alt="" draggable="false" />
+        </button>
+      {/each}
+    </div>
   </section>
   <RitualStage
     bind:selected
@@ -361,52 +361,52 @@
     craft="conjure"
     rollAugury={phase === 'augury'}
     suppressCore={phase === 'conjuring' || phase === 'revealed'}
-    knowledgeGain={knowledgeGain}
+    {knowledgeGain}
     onAuguryBeat={(beat) => (auguryBeat = beat)}
     {onAuguryComplete}
   >
     {#snippet circleContent()}
-    {#if phase === 'conjuring' || phase === 'revealed'}
-      <div
-        class="creations"
-        class:summoning={phase === 'conjuring'}
-        class:rows={summonSlots.length >= 3}
-      >
-        {#if phase === 'revealed' && !hasAnyOption}
-          <p class="empty">Nothing took form.</p>
-        {:else}
-          {#each summonSlots as slot, i (slot.key)}
-            <button
-              type="button"
-              class="card-pick"
-              class:summon-slot={phase === 'conjuring' || !slot.result}
-              class:chosen={!!slot.result && pickedId === slot.result.template.id}
-              class:picking={pickedId !== null &&
-                !!slot.result &&
-                pickedId !== slot.result.template.id}
-              style="--i: {i}; --tilt: {tilts[i % tilts.length]}deg; --lift: {lifts[
-                i % lifts.length
-              ]}px"
-              disabled={phase !== 'revealed' || !slot.result || pickedId !== null}
-              onmouseenter={() => {
-                if (slot.result?.learningGains?.length) {
-                  knowledgeGain = primaryGain(slot.result.learningGains);
-                }
-              }}
-              onclick={() => pick(slot)}
-            >
-              {#if slot.template}
-                <div class="card-body" class:enter={slot.entered}>
-                  <CardCompact card={slot.template} reveal={displayReveal(slot)} />
-                </div>
-              {:else}
-                <div class="empty-frame" aria-hidden="true"></div>
-              {/if}
-            </button>
-          {/each}
-        {/if}
-      </div>
-    {/if}
+      {#if phase === 'conjuring' || phase === 'revealed'}
+        <div
+          class="creations"
+          class:summoning={phase === 'conjuring'}
+          class:rows={summonSlots.length >= 3}
+        >
+          {#if phase === 'revealed' && !hasAnyOption}
+            <p class="empty">Nothing took form.</p>
+          {:else}
+            {#each summonSlots as slot, i (slot.key)}
+              <button
+                type="button"
+                class="card-pick"
+                class:summon-slot={phase === 'conjuring' || !slot.result}
+                class:chosen={!!slot.result && pickedId === slot.result.template.id}
+                class:picking={pickedId !== null &&
+                  !!slot.result &&
+                  pickedId !== slot.result.template.id}
+                style="--i: {i}; --tilt: {tilts[i % tilts.length]}deg; --lift: {lifts[
+                  i % lifts.length
+                ]}px"
+                disabled={phase !== 'revealed' || !slot.result || pickedId !== null}
+                onmouseenter={() => {
+                  if (slot.result?.learningGains?.length) {
+                    knowledgeGain = primaryGain(slot.result.learningGains);
+                  }
+                }}
+                onclick={() => pick(slot)}
+              >
+                {#if slot.template}
+                  <div class="card-body" class:enter={slot.entered}>
+                    <CardCompact card={slot.template} reveal={displayReveal(slot)} />
+                  </div>
+                {:else}
+                  <div class="empty-frame" aria-hidden="true"></div>
+                {/if}
+              </button>
+            {/each}
+          {/if}
+        </div>
+      {/if}
     {/snippet}
   </RitualStage>
 
@@ -474,10 +474,7 @@
     height: 94%;
     object-fit: contain;
     pointer-events: none;
-    filter:
-      grayscale(0.35)
-      brightness(0.92)
-      drop-shadow(0 1px 2px rgba(42, 24, 16, 0.35));
+    filter: grayscale(0.35) brightness(0.92) drop-shadow(0 1px 2px rgba(42, 24, 16, 0.35));
   }
 
   .pigment:hover,

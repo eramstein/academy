@@ -2,11 +2,10 @@
   import type { Npc } from '@/lib/_model/model-sim';
   import {
     getAssetPath,
-    getUiIconPath,
-    isPaintedUiIcon,
     resolveStoredImage,
     storedImageCandidates,
   } from '@/lib/_utils/asset-paths';
+  import DataIcon from '../DataIcon.svelte';
 
   let {
     character,
@@ -24,10 +23,6 @@
   let expandedIndex = $state<number | null>(null);
   let expandedTextIndexes = $state(new Set<number>());
   let overflowingTextIndexes = $state(new Set<number>());
-
-  function iconUrl(name: string) {
-    return getUiIconPath(name);
-  }
 
   /** Event filenames, `folder/file` under images/, or `mod/<id>/...`. */
   function resolveImage(image: string): string {
@@ -83,15 +78,6 @@
   }
 </script>
 
-{#snippet icon(name: string)}
-  <span
-    class="icon"
-    class:painted={isPaintedUiIcon(name)}
-    style="--icon: url('{iconUrl(name)}')"
-    aria-hidden="true"
-  ></span>
-{/snippet}
-
 <div
   class="arc-overlay"
   style="--parchment: url('{parchmentPath}'); --data-bg: url('{dataBgPath}')"
@@ -101,7 +87,7 @@
 >
   <header class="arc-header">
     <h2 id="arc-title" class="arc-title">
-      {@render icon('feather')}
+      <DataIcon name="feather" />
       Story with {character.name}
     </h2>
     <button type="button" class="close-btn" onclick={onClose}>Close</button>
@@ -204,23 +190,7 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--color-brass);
-  }
-
-  .icon {
-    display: block;
-    width: 1.2rem;
-    height: 1.2rem;
-    flex-shrink: 0;
-    color: var(--color-brass);
-    background: currentColor;
-    mask: var(--icon) center / contain no-repeat;
-    -webkit-mask: var(--icon) center / contain no-repeat;
-  }
-
-  .icon.painted {
-    background: var(--icon) center / contain no-repeat;
-    mask: none;
-    -webkit-mask: none;
+    --data-icon-size: 1.2rem;
   }
 
   .close-btn {

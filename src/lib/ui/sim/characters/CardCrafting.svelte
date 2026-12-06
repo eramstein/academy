@@ -5,9 +5,11 @@
     type Character,
     type UnitKeywords,
   } from '@/lib/_model';
-  import { getAssetPath, getUiIconPath, isPaintedUiIcon } from '@/lib/_utils/asset-paths';
+  import { getColorIconPath } from '@/lib/_utils/asset-paths';
   import { getActionTemplateMeta } from '@/lib/sim/cards/action-templates';
   import Tooltip from '@/lib/ui/Tooltip.svelte';
+  import DataIcon from '../DataIcon.svelte';
+  import SheetDivider from '../SheetDivider.svelte';
 
   let { character }: { character: Character } = $props();
   let hoveredLabel = $state<string | null>(null);
@@ -70,27 +72,10 @@
     })
   );
 
-  function colorPath(color: CardColor): string {
-    return getAssetPath(`images/ui/icons/color_${color}.png`);
-  }
-
   function formatKeyword(keyword: string): string {
     return keyword.replace(/([a-z])([A-Z])/g, '$1 $2');
   }
-
-  function iconUrl(name: string) {
-    return getUiIconPath(name);
-  }
 </script>
-
-{#snippet icon(name: string)}
-  <span
-    class="icon"
-    class:painted={isPaintedUiIcon(name)}
-    style="--icon: url('{iconUrl(name)}')"
-    aria-hidden="true"
-  ></span>
-{/snippet}
 
 {#snippet levelBar(level: number)}
   <span class="level-bar" aria-label="Level {level} of 3" title="Level {level}">
@@ -100,25 +85,17 @@
   </span>
 {/snippet}
 
-{#snippet divider()}
-  <div class="divider" aria-hidden="true">
-    <span class="rule"></span>
-    <span class="diamond"></span>
-    <span class="rule"></span>
-  </div>
-{/snippet}
-
 <section class="section">
   <div class="header-row" class:single={craftingColors.length === 0}>
     <h3 class="section-title">
-      {@render icon('spiral')}
+      <DataIcon name="spiral" />
       Card Crafting
     </h3>
     {#if craftingColors.length > 0}
       <h4 class="subsection-title">Colors</h4>
     {/if}
   </div>
-  {@render divider()}
+  <SheetDivider />
   <div class="two-col" class:single={craftingColors.length === 0}>
     <div class="col">
       <ul class="kv-list">
@@ -136,7 +113,7 @@
           {#each craftingColors as { color, level } (color)}
             <li
               class="color-indicator"
-              style="background-image: url('{colorPath(color)}')"
+              style="background-image: url('{getColorIconPath(color)}')"
               title="{color} · {level}"
             ></li>
           {/each}
@@ -211,45 +188,6 @@
 </section>
 
 <style>
-  .icon {
-    display: block;
-    width: 1.35rem;
-    height: 1.35rem;
-    flex-shrink: 0;
-    color: var(--color-brass);
-    background: currentColor;
-    mask: var(--icon) center / contain no-repeat;
-    -webkit-mask: var(--icon) center / contain no-repeat;
-  }
-
-  .icon.painted {
-    background: var(--icon) center / contain no-repeat;
-    mask: none;
-    -webkit-mask: none;
-  }
-
-  .divider {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 0.45rem;
-    color: var(--color-brass);
-  }
-
-  .rule {
-    height: 1px;
-    background: currentColor;
-    opacity: 0.38;
-  }
-
-  .diamond {
-    width: 7px;
-    height: 7px;
-    background: currentColor;
-    opacity: 0.55;
-    clip-path: polygon(50% 0%, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0% 50%, 35% 35%);
-  }
-
   .section {
     display: flex;
     flex-direction: column;
@@ -273,16 +211,12 @@
     align-items: center;
     gap: 0.45rem;
     margin: 0;
+    --data-icon-size: 1.2rem;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-brass);
-  }
-
-  .section-title .icon {
-    width: 1.2rem;
-    height: 1.2rem;
   }
 
   .two-col {

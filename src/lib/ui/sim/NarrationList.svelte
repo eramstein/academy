@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { CardTemplate, Character, Narration } from '@/lib/_model';
-  import { DayPeriod, Emotion, NarrationType, ResourceType } from '@/lib/_model/enums-sim';
+  import { Emotion, NarrationType, ResourceType } from '@/lib/_model/enums-sim';
   import { gs } from '@/lib/_state/main.svelte';
-  import { getUiIconPath, isPaintedUiIcon } from '@/lib/_utils/asset-paths';
+  import { getUiIconPath } from '@/lib/_utils/asset-paths';
   import { addCardToDeck } from '@/lib/sim/deck';
   import { acceptGiftCard } from '@/lib/sim/effects/gifts';
   import CardCompact from '@/lib/ui/cards/CardCompact.svelte';
@@ -12,6 +12,7 @@
   import CraftingKnowledgeNarration from './CraftingKnowledgeNarration.svelte';
   import type { InkBeat } from './ink-beat';
   import NarrationText from './NarrationText.svelte';
+  import { periodIconPath } from './period-icon';
   import ResourceIcon from './ResourceIcon.svelte';
 
   let {
@@ -27,12 +28,6 @@
   const LOAD_OLDER_BATCH = 20;
   const NEAR_TOP_PX = 80;
   const NEAR_TAIL_PX = 48;
-
-  const periodIcon: Record<DayPeriod, string> = {
-    [DayPeriod.Morning]: 'sunrise',
-    [DayPeriod.Afternoon]: 'sun',
-    [DayPeriod.Evening]: 'moon',
-  };
 
   const narration = $derived(gs.scene.narration);
 
@@ -302,15 +297,6 @@
     completeEntry(entry.id);
   }
 
-  function periodIconPath(period?: DayPeriod) {
-    const key = period ?? gs.time.period;
-    return getUiIconPath(periodIcon[key]);
-  }
-
-  function uiIconPath(name: string) {
-    return getUiIconPath(name);
-  }
-
   function formatResource(type: string): string {
     return type.replace(/_/g, ' ');
   }
@@ -515,7 +501,7 @@
 {/snippet}
 
 {#snippet periodSeparator(entry: Narration)}
-  {@const iconPath = periodIconPath(entry.period)}
+  {@const iconPath = periodIconPath(entry.period ?? gs.time.period)}
   <div class="period-separator" role="separator" aria-label={entry.text}>
     <span class="period-rule" aria-hidden="true"></span>
     <span class="period-badge">
@@ -574,7 +560,7 @@
 {/snippet}
 
 {#snippet goldEarned(gold: number)}
-  {@const coinPath = uiIconPath('coin')}
+  {@const coinPath = getUiIconPath('coin')}
   <div class="gold-earned" aria-label={`Earned ${gold} gold`}>
     <span class="tx-chip tx-gain">
       <span class="tx-icon painted" style="--icon: url('{coinPath}')"></span>
@@ -587,7 +573,7 @@
   {@const cost = entry.transaction?.cost ?? 0}
   {@const items = purchasedResources(entry)}
   {@const possessionNames = purchasedPossessions(entry)}
-  {@const coinPath = uiIconPath('coin')}
+  {@const coinPath = getUiIconPath('coin')}
   <div class="transaction">
     <NarrationText
       class="narration"

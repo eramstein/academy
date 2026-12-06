@@ -60,10 +60,6 @@
   const borderUrl = getAssetPath('images/ui/decorations/border.png');
   const cornerUrl = getAssetPath('images/ui/decorations/corner.png');
   const joinUrl = getAssetPath('images/ui/decorations/tab-join.png');
-
-  function iconUrl(name: string) {
-    return getUiIconPath(name);
-  }
 </script>
 
 <div
@@ -99,7 +95,10 @@
             <span class="seam"></span>
           </span>
           <span class="tab-face">
-            <span class="tab-icon" style="--icon: url('{iconUrl(tab.icon)}')" aria-hidden="true"
+            <span
+              class="tab-icon"
+              style="--icon: url('{getUiIconPath(tab.icon)}')"
+              aria-hidden="true"
             ></span>
             <span class="tab-label">{tab.label}</span>
           </span>
