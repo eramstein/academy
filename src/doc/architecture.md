@@ -138,6 +138,7 @@ Local **mods** (`mods/<id>/events.json`, `images/...`): not in git; discovered v
 | Battle screen UI | `ui/battle/` |
 | Card presentation | `ui/cards/` (+ battle `Card.svelte` for in-fight) |
 | Fill flavor gaps | skill: `complete-flavors` |
+| Card template from a description | skill: `create-card`; JSON is `serializeCard` in `src/tools/card-builder/model.ts` |
 | Types for a feature | `_model/model-sim.ts` or `model-battle.ts` (+ enums) |
 | Persist / migrate save fields | `_state/main.svelte.ts` load path + `defaultGameState` |
 | Assets / icons | `public/assets/images/...` + `_utils/asset-paths.ts` |
@@ -149,7 +150,7 @@ Local **mods** (`mods/<id>/events.json`, `images/...`): not in git; discovered v
 | `AGENTS.md` | Always-on pointers |
 | `.cursor/rules/ui-design-system.mdc` | Sim UI visual system |
 | `.cursorrules` | Svelte 5 syntax preferences |
-| `.cursor/skills/*` | Repeatable workflows (events, effects, flavors, AI play) |
+| `.cursor/skills/*` | Repeatable workflows (cards, events, effects, flavors, AI play) |
 | `src/doc/writing/`, `npc/`, `world/`, `game_rules/` | Narrative and design intent |
 | `src/doc/ui/*.png` | Visual references for sim/battle chrome |
 

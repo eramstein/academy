@@ -1,8 +1,8 @@
 [
   {
-    "id": "molly_just_a_rabbit",
+    "id": "just_a_rabbit",
     "name": "Just a Rabbit",
-    "imageFileName": "molly_just_a_rabbit",
+    "imageFileName": "just_a_rabbit",
     "cost": 2,
     "colors": [
       {

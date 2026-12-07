@@ -301,7 +301,7 @@
         "count": 2
       }
     ],
-    "poolKeys": ["ousmane", "base"],
+    "poolKeys": ["ousmane", "event"],
     "type": "unit",
     "power": 1,
     "maxHealth": 6,

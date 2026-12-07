@@ -2336,7 +2336,7 @@
                 "type": "offer_card_gifts",
                 "parameters": {
                   "count": 1,
-                  "specificCardKeys": ["molly_just_a_rabbit"]
+                  "specificCardKeys": ["just_a_rabbit"]
                 }
               },
               {
@@ -2386,7 +2386,7 @@
                 "type": "gift_card_to_character",
                 "parameters": {
                   "characterKey": "molly",
-                  "cardKey": "molly_just_a_rabbit",
+                  "cardKey": "just_a_rabbit",
                   "fromPlayer": false
                 }
               },
@@ -2994,6 +2994,432 @@
       }
     },
     "characterArc": "molly"
+  },
+  {
+    "key": "molly_forest_mothers_bargain",
+    "text": "\"Do you have any plans for the afternoon?\" Molly asks, holding up two wicker baskets. \"I know a lovely spot in the forest where Schlupak mushrooms grow. And if we're lucky, we might find some honey. Emma says it's excellent for artificery, although I suspect it's even better on toast.\"\n\nAn afternoon in the woods with Molly sounds rather more appealing than another afternoon studying the theoretical properties of magical pigments.\n\nMolly turns out to be an excellent gathering companion, although not an exceptionally focused one. Every interesting flower warrants an investigation, every squirrel deserves a greeting, and a particularly large mushroom occasions a small celebration. Nevertheless, after a couple of hours, your baskets are respectably full.\n\nYou are making your way back when Molly suddenly grabs your arm. A large wild sow stands across the path, her bristling back raised and her little eyes fixed on you. Behind her, three rather skinny piglets rummage through the earth.\n\n\"Don't move,\" Molly whispers.\n\nYou find this instruction remarkably easy to follow.\n\nYou slowly withdraw behind a large oak. From there, Molly notices that a fallen tree and its enormous uprooted mass have obstructed the narrow passage leading to a clearing rich in fallen acorns. The sow and her young appear confined between the obstruction and the steep banks of a stream.\n\n\"Poor things,\" Molly murmurs. \"She must be exhausted. She's only trying to look after her babies.\"\n\nThe sow lets out another rather intimidating grunt. You would appreciate it if her maternal devotion could be expressed a little less vigorously.\n\n\"There's a forester's cottage not far from here,\" Molly says. \"He might have something to help them. We could offer him what we've gathered in exchange.\"",
+    "triggers": [
+      {
+        "triggerType": "day_of_week",
+        "parameters": {
+          "daysOfWeek": [6, 7]
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "afternoon"
+        }
+      },
+      {
+        "triggerType": "relation_parameter",
+        "parameters": {
+          "characterKey": "molly",
+          "relationParameter": "friendship",
+          "value": 2
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Exchange your findings for help",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "The forester is quite enthusiastic about your mushrooms and honey. In exchange, he agrees to bring his tools and help open another passage into the clearing, working from the opposite side so as not to disturb the sow.\n\nYou and Molly watch from a safe distance as the little family eventually discovers the opening. The piglets scamper into the clearing, their mother following close behind.\n\nMolly watches them for a while, smiling. Then she looks down at your decidedly empty baskets.\n\n\"Oh. I invited you here to collect ingredients, didn't I?\"\n\nShe rummages through her bag and produces a little collection of cards.\n\n\"Here, pick one. I've been working on these lately. I'd rather you didn't go home empty-handed because of me.\""
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["molly", "base"]
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "molly_forest_family_helped"
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "molly_memory_forest_family",
+              "type": "memory",
+              "text": "\"I wonder how our little piglets are doing,\" Molly muses. \"Although they're probably not so little anymore. Imagine having three children, each perfectly capable of destroying your vegetable garden.\"",
+              "knownByNpcKeys": ["molly"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Retreat carefully with your findings",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You point out that interfering with a frightened wild animal might do more harm than good. Molly reluctantly agrees, and the two of you take a lengthy detour through the woods.\n\nOn your way back, you stop at the forester's cottage to tell him about the stranded family. He promises to investigate when he has finished his rounds.\n\n\"I suppose he knows what he's doing better than we do,\" Molly admits. She looks into her basket and smiles. \"At least we had a good afternoon. And nobody got eaten.\"\n\n\"Wild boars don't generally eat people.\"\n\n\"Well, I'm glad we didn't have to test the theory.\""
+            }
+          },
+          {
+            "type": "add_resource",
+            "parameters": {
+              "resourceType": "schlupak_mushrooms",
+              "amount": 3
+            }
+          },
+          {
+            "type": "add_resource",
+            "parameters": {
+              "resourceType": "schlupak_honey",
+              "amount": 3
+            }
+          }
+        ]
+      },
+      {
+        "text": "Find another way into the clearing",
+        "attributeCheck": {
+          "attribute": "intelligence",
+          "difficulty": "medium",
+          "successEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "You study the terrain from a distance and notice an old drainage channel on the other side of the clearing. Its entrance is obstructed by a tangle of broken branches rather than the fallen tree itself.\n\nAfter a considerable detour, you and Molly manage to clear the channel without approaching the animals. You leave the area and watch from afar until the sow discovers the passage.\n\nMolly is delighted. She is considerably less delighted when she discovers that your baskets have tipped over during the work, spilling their contents down the muddy slope.\n\nShe surveys the damage, then bursts out laughing.\n\n\"Well, we're evidently much better at rescuing animals than collecting mushrooms.\"\n\nOn the way home, she offers you a choice of cards from her latest creations."
+              }
+            },
+            {
+              "type": "offer_card_gifts",
+              "parameters": {
+                "count": 3,
+                "poolKeys": ["molly", "base"]
+              }
+            },
+            {
+              "type": "add_story_tag",
+              "parameters": {
+                "tag": "molly_forest_family_helped"
+              }
+            },
+            {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "molly",
+                "relationParameter": "respect",
+                "amount": 1
+              }
+            }
+          ],
+          "failureEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "After a lengthy examination of the terrain, you conclude that there is no practical way to clear a passage with the equipment you have brought.\n\nMolly dusts off her trousers.\n\n\"Perhaps we should leave this to someone who actually knows about forests.\"\n\nYou report the situation to the forester on your way home. Fortunately, your ingredients have survived your brief and unsuccessful career in civil engineering."
+              }
+            },
+            {
+              "type": "add_resource",
+              "parameters": {
+                "resourceType": "schlupak_mushrooms",
+                "amount": 3
+              }
+            },
+            {
+              "type": "add_resource",
+              "parameters": {
+                "resourceType": "schlupak_honey",
+                "amount": 3
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "title": "The Forest Mother's Bargain",
+    "invitationText": "Molly is planning an expedition into the Forest of Schlupak and has brought an extra basket.",
+    "characterArc": "molly",
+    "place": "forest_of_schlupak",
+    "image": "molly_forest_mothers_bargain.jpg",
+    "imageSize": "large"
+  },
+  {
+    "key": "molly_too_many_promises",
+    "text": "You find Molly sitting at a table, staring at a collection of little handwritten notes with an expression of profound concentration. She moves one note to the left, another to the right, sighs, and starts again.\n\n\"Oh, Antonio! Perhaps you can help me. You're good at solving problems.\"\n\nShe explains that she has promised to help several children with their reading at the library, two struggling students with their deck building, and Mrs Mathilda with the preparations for a large banquet at the Royal Pigeon Inn. The latter is a paid job, for which she has been offered two hundred gold.\n\n\"And when are you supposed to do all this?\"\n\n\"This afternoon.\"\n\nYou look at the notes. Unless Molly has recently discovered an entirely new branch of artificery involving the manipulation of time, there appears to be a slight problem.\n\n\"I know, I know,\" she says, burying her face in her hands. \"But every time someone asked me, it seemed like such a reasonable thing to do!\"\n\nShe looks genuinely miserable.\n\n\"The worst part is that they're all counting on me now.\"",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 14
+        }
+      },
+      {
+        "triggerType": "day_of_week",
+        "parameters": {
+          "daysOfWeek": [6, 7]
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "morning"
+        }
+      },
+      {
+        "triggerType": "relation_parameter",
+        "parameters": {
+          "characterKey": "molly",
+          "relationParameter": "friendship",
+          "value": 2
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Offer to take care of the banquet preparations",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"You would? Really?\" Molly's face lights up. \"I'll tell Mrs Mathilda you're coming. You can keep the money, of course!\"\n\nYou spend the next few hours carrying crates, peeling vegetables, arranging tables and discovering the remarkable variety of ways in which an innkeeper can pronounce the words a little faster.\n\nBy the time the preparations are complete, you have developed a newfound respect for the hospitality industry and a considerable appetite.\n\nMrs Mathilda seems satisfied with your work and hands you your wages. Shortly afterwards, Molly arrives, looking considerably more cheerful than when you left her.\n\n\"Everyone got their lessons! How did it go here?\"\n\nYou inform her that you never wish to see another potato."
+            }
+          },
+          {
+            "type": "add_gold",
+            "parameters": {
+              "amount": 200
+            }
+          }
+        ]
+      },
+      {
+        "text": "Help her organize her commitments",
+        "attributeCheck": {
+          "attribute": "intelligence",
+          "difficulty": "medium",
+          "successEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "You take a closer look at the notes. The students need help with their decks, but there is no particular reason why they should require Molly's undivided attention. In fact, helping younger children with simple exercises might be a useful lesson for them too.\n\nWith a little rearranging, you turn two separate obligations into a single group session at the library. You also suggest that Molly ask the librarian to prepare the reading exercises in advance.\n\nIt takes some persuasion and a few visits around the Academy, but everyone agrees to the new arrangement. Molly will even have time to reach the inn before the banquet preparations begin.\n\nShe looks at her newly organized schedule with genuine admiration.\n\n\"You know, when Emma does something clever, I sometimes suspect she's just showing off. But you actually make cleverness look useful!\"\n\nShe pauses.\n\n\"Please don't tell her I said that.\""
+              }
+            },
+            {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "molly",
+                "relationParameter": "respect",
+                "amount": 3
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "molly_memory_impossible_schedule",
+                "type": "memory",
+                "text": "\"I've started writing down my promises before making new ones,\" Molly tells you proudly. \"Of course, now I occasionally need a second piece of paper. But it's progress!\"",
+                "knownByNpcKeys": ["molly"]
+              }
+            }
+          ],
+          "failureEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "After twenty minutes of rearranging notes, you have produced an elaborate schedule involving two trips across town, a remarkably optimistic estimate of walking speeds, and no provision whatsoever for lunch.\n\nMolly examines your work.\n\n\"Antonio, I think we've accidentally scheduled me to be at the inn before I leave the library.\"\n\nShe starts giggling. You eventually abandon the enterprise and help her write apologies to the students, who agree to postpone their session."
+              }
+            },
+            {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "molly",
+                "relationParameter": "respect",
+                "amount": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "text": "Tell her that she is allowed to say no",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You ask Molly what she would think of a friend who worked herself to exhaustion trying to please everybody.\n\n\"Well, I'd tell her she was being silly. She ought to look after herself a little.\"\n\nYou wait.\n\nMolly opens her mouth, closes it again, and gives you a distinctly reproachful look.\n\n\"Oh, that's a very unfair way of making a point.\"\n\nYou explain that disappointing someone occasionally is not the same as letting them down. And that promising more than she can deliver is perhaps less kind than being honest about what she can manage.\n\nTogether, you find the two students and explain the situation. To Molly's considerable surprise, neither seems particularly upset. They readily agree to arrange another session.\n\n\"That was considerably less horrible than I imagined,\" she admits afterwards.\n\nShe gathers her remaining notes and slips them into her bag. Before leaving, she gives you a long, affectionate hug.\n\n\"Thank you, Antonio. For looking after me a little.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "molly",
+              "relationParameter": "friendship",
+              "amount": 3
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "molly_learning_boundaries"
+            }
+          },
+          {
+            "type": "add_known_trait",
+            "parameters": {
+              "characterKey": "molly",
+              "title": "Overcommitment",
+              "description": "Molly sometimes struggles to refuse requests for help, even at the expense of her own well-being."
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "molly_memory_learning_to_say_no",
+              "type": "memory",
+              "text": "\"Someone asked me for help when I was already busy, and I said no!\" Molly announces, looking absurdly pleased with herself. \"Well, technically I said 'not until Thursday.' But you have to start somewhere.\"",
+              "knownByNpcKeys": ["molly"]
+            }
+          }
+        ]
+      }
+    ],
+    "title": "A Very Good Bad Idea",
+    "invitationText": "Molly is sitting in the cafeteria, surrounded by an unusual quantity of handwritten notes.",
+    "characterArc": "molly",
+    "place": "cafeteria",
+    "image": "molly_too_many_promises.jpg",
+    "imageSize": "large"
+  },
+  {
+    "key": "molly_moonlight_picnic",
+    "title": "The Moonlight Picnic",
+    "invitationText": "Molly has prepared a picnic and seems particularly keen on spending the evening alone with you.",
+    "text": "\"Antonio! What a coincidence! I was just thinking of going for a little walk by the lake. Would you like to come?\"\n\nConsidering that Molly is carrying a large picnic basket, two blankets and a bottle of wine, and has apparently spent some considerable time doing her hair, you have certain reservations about the spontaneous nature of this expedition.\n\nYou accompany her to the lake above town, where she leads you to a secluded little meadow overlooking the water. The last light of the evening is fading behind the mountains, and the moon is already visible above the trees.\n\nMolly spreads out a blanket and begins unpacking her basket. Fresh bread, cheese, strawberries, little pastries from the inn, and several other delicacies emerge in quick succession.\n\n\"I might have got a little carried away.\"\n\n{{seduction}}\n\nUnfortunately, while Molly is otherwise occupied, a small and remarkably enterprising rabbit has taken an interest in the picnic. By the time she notices it, the creature is making off with a rather substantial strawberry.\n\n\"Hey! Those are for Antonio!\"\n\nShe gives chase for approximately three steps before apparently remembering that she is supposed to be having a romantic evening. She returns to the blanket, laughing at herself.\n\n\"Oh, this was all going to be so elegant.\"\n\nShe settles beside you, considerably closer than before.\n\n{{confession}}\n\nFor once, Molly doesn't fill the ensuing silence with nervous chatter. She simply looks at you, waiting.",
+    "passages": {
+      "seduction": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "relation_tag",
+                "parameters": {
+                  "characterKey": "molly",
+                  "relationTag": "Molly is not as shy as you thought"
+                }
+              }
+            ],
+            "text": "Molly slips off her little cardigan, revealing a light summer dress that leaves her shoulders bare and follows the generous curves of her figure rather nicely.\n\n\"Do you like it?\" she asks, with an innocent expression that you have learned not to trust entirely.\n\nYou suspect she already knows the answer. Molly has had ample opportunity to establish which aspects of her wardrobe you find particularly agreeable, and she has become quite shameless about exploiting this knowledge.\n\nShe catches you looking and grins.\n\n\"Good. I was beginning to worry you'd only come for the pastries.\""
+          }
+        ],
+        "fallback": "Molly takes off her cardigan and carefully folds it beside the basket. Underneath, she is wearing a rather pretty summer dress, light and fitted at the waist, which does considerably more justice to her figure than her usual comfortable student clothes.\n\nYou have always known that Molly is a pretty girl. You are currently discovering that this observation may have been something of an understatement.\n\nShe notices your expression and blushes, looking rather pleased with herself.\n\n\"Emma helped me choose it,\" she admits. \"Although she made me promise not to tell you why.\"\n\nA pause.\n\n\"Oh.\"\n\nWell done, Molly."
+      },
+      "confession": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "relation_tag",
+                "parameters": {
+                  "characterKey": "molly",
+                  "relationTag": "Molly is not as shy as you thought"
+                }
+              }
+            ],
+            "text": "\"You know, I really like what we have together,\" she begins. \"And not just the fun parts. Although I do like those. Quite a lot, actually.\"\n\nShe laughs softly, then takes your hand.\n\n\"But sometimes, when something nice happens, you're the first person I want to tell. And when we spend the night together, I find myself looking forward to the morning just as much.\"\n\nShe absently plays with your fingers.\n\n\"I think I'd like to be your girlfriend, Antonio. Properly, I mean. If you'd like that too.\""
+          }
+        ],
+        "fallback": "\"I've been trying to find a nice way of telling you something for ages,\" Molly says. \"Emma suggested being a little mysterious, but I'm really not very good at that. I get excited and tell people everything.\"\n\nShe takes a deep breath, then moves closer, resting her hand on yours.\n\n\"I really like you, Antonio. Rather more than I think I've managed to let on.\"\n\nShe smiles shyly.\n\n\"And I'd quite like to kiss you. And take you on dates. And be terribly distracting when you're trying to study.\"\n\nHer cheeks grow a little pinker.\n\n\"Would you like me to be your girlfriend?\""
+      }
+    },
+    "triggers": [
+      {
+        "triggerType": "day_of_week",
+        "parameters": {
+          "daysOfWeek": [6, 7]
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "evening"
+        }
+      },
+      {
+        "triggerType": "relation_parameter",
+        "parameters": {
+          "characterKey": "molly",
+          "relationParameter": "love",
+          "value": 10
+        }
+      },
+      {
+        "triggerType": "relation_tag",
+        "parameters": {
+          "characterKey": "molly",
+          "relationTag": "significant_other",
+          "value": -1
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Kiss her",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You lean towards Molly and kiss her.\n\nFor a moment, she seems quite taken by surprise. Then her arms find their way around your neck, and she responds with an enthusiasm that leaves very little room for ambiguity.\n\nWhen you finally draw apart, she is positively beaming.\n\n\"Is that a yes?\"\n\nYou assure her that it is.\n\n\"Oh, wonderful!\"\n\nShe kisses you again, apparently feeling that the matter deserves further celebration.\n\nThe picnic lasts well into the night. You talk, laugh, share the remaining strawberries, and discover that a blanket intended for two people is considerably larger than necessary when neither has any particular interest in personal space.\n\nAt some point, Molly rests her head against your shoulder.\n\n\"I'm really happy, Antonio.\"\n\nThe moon travels slowly across the lake. Neither of you is in much of a hurry to go home."
+            }
+          },
+          {
+            "type": "add_relation_tag",
+            "parameters": {
+              "characterKey": "molly",
+              "relationTag": "significant_other"
+            }
+          },
+          {
+            "type": "remove_relation_tag",
+            "parameters": {
+              "characterKey": "molly",
+              "relationTag": "Molly is not as shy as you thought"
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "molly_memory_moonlight_picnic",
+              "type": "memory",
+              "text": "\"You know, I spent practically the whole afternoon preparing that picnic by the lake,\" Molly confesses. \"I even practised what I was going to say. And then you kissed me and I forgot absolutely everything. Very inconsiderate of you, really.\"",
+              "knownByNpcKeys": ["molly"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Tell her you would rather keep things as they are",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You take Molly's hand and gently explain that you enjoy spending time with her, but that you aren't ready to make that sort of commitment.\n\nHer smile fades a little.\n\n\"Oh. Well... I suppose I did rather spring it on you, didn't I?\"\n\nShe looks out across the lake for a moment, then gives your hand a little squeeze.\n\n\"Thank you for telling me. I'd rather know how you really feel.\"\n\nAfter a brief silence, she reaches for the basket and retrieves one of the surviving pastries.\n\n\"Right. I've made far too much food, and I'm certainly not carrying it all the way back.\"\n\nThe conversation gradually finds its familiar rhythm again. There is a little awkwardness at first, but by the time you leave the lake, Molly has managed to make you laugh more than once.\n\nShe is disappointed, certainly. But the affection between you was never an invention, and it needn't disappear because the evening didn't go quite as she had hoped."
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "molly_romance_declined"
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "molly",
+    "image": "molly_moonlight_picnic.jpg",
+    "place": "gray_mountains",
+    "imageSize": "large"
   },
   {
     "key": "academy-first-enchantment",
