@@ -37,6 +37,23 @@
   const periodEventOffer = $derived(gs.scene.periodEventOffer);
 
   let hoveredOptionIndex = $state<number | null>(null);
+  let hoveredOfferIndex = $state<number | null>(null);
+
+  function offerTooltipText(label: string, invitationText?: string): string {
+    return invitationText ? `${label} — ${invitationText}` : label;
+  }
+
+  function isTextTruncated(el: Element | null | undefined): boolean {
+    if (!(el instanceof HTMLElement)) return false;
+    return el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+  }
+
+  function offerNeedsTooltip(root: HTMLElement): boolean {
+    return (
+      isTextTruncated(root.querySelector('.offer-label')) ||
+      isTextTruncated(root.querySelector('.offer-hint'))
+    );
+  }
 
   const actionIcons: Partial<Record<ActionType, string>> = {
     [ActionType.Socialize]: 'people',
@@ -364,28 +381,42 @@
     {/if}
     <div class="action-buttons" class:offer-grid={!!periodEventOffer}>
       {#if periodEventOffer}
-        {#each periodEventOffer.events as offered (offered.eventKey)}
+        {#each periodEventOffer.events as offered, i (offered.eventKey)}
           {@const character = offered.characterKey ? gs.characters[offered.characterKey] : undefined}
-          {#if character}
-            <OrnateButton portrait onclick={() => selectOfferedEvent(offered.eventKey)}>
-              {#snippet lead()}
-                <span class="option-thumb portrait offer-portrait" aria-hidden="true">
-                  <CharacterPortrait {character} emotion={offered.emotion} />
-                </span>
-              {/snippet}
-              {offered.label}
-              {#if offered.invitationText}
-                <span class="offer-hint">{offered.invitationText}</span>
+          <Tooltip
+            content={offerTooltipText(offered.label, offered.invitationText)}
+            show={hoveredOfferIndex === i}
+            placement="top"
+          >
+            <div
+              class="offer-option"
+              onmouseenter={(e) => {
+                hoveredOfferIndex = offerNeedsTooltip(e.currentTarget) ? i : null;
+              }}
+              onmouseleave={() => (hoveredOfferIndex = null)}
+            >
+              {#if character}
+                <OrnateButton portrait onclick={() => selectOfferedEvent(offered.eventKey)}>
+                  {#snippet lead()}
+                    <span class="option-thumb portrait offer-portrait" aria-hidden="true">
+                      <CharacterPortrait {character} emotion={offered.emotion} />
+                    </span>
+                  {/snippet}
+                  <span class="offer-label">{offered.label}</span>
+                  {#if offered.invitationText}
+                    <span class="offer-hint">{offered.invitationText}</span>
+                  {/if}
+                </OrnateButton>
+              {:else}
+                <OrnateButton onclick={() => selectOfferedEvent(offered.eventKey)}>
+                  <span class="offer-label">{offered.label}</span>
+                  {#if offered.invitationText}
+                    <span class="offer-hint">{offered.invitationText}</span>
+                  {/if}
+                </OrnateButton>
               {/if}
-            </OrnateButton>
-          {:else}
-            <OrnateButton onclick={() => selectOfferedEvent(offered.eventKey)}>
-              {offered.label}
-              {#if offered.invitationText}
-                <span class="offer-hint">{offered.invitationText}</span>
-              {/if}
-            </OrnateButton>
-          {/if}
+            </div>
+          </Tooltip>
         {/each}
       {:else if event && event.options.length > 0}
         {#each event.options as option, i (i)}
@@ -549,18 +580,26 @@
     gap: 10px;
   }
 
+  .action-buttons.offer-grid :global(.tooltip-reference),
+  .offer-option {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
   .action-buttons.offer-grid :global(.ornate-button) {
     --offer-portrait-size: 5.5rem;
     width: 100%;
     min-width: 0;
     max-width: 100%;
-    height: auto;
+    height: var(--offer-portrait-size);
     align-self: start;
     overflow: hidden;
   }
 
   .action-buttons.offer-grid :global(.ornate-button .content) {
     width: 100%;
+    height: 100%;
     box-sizing: border-box;
     min-height: var(--offer-portrait-size);
     padding: 0;
@@ -576,6 +615,8 @@
 
   .action-buttons.offer-grid :global(.ornate-button .label) {
     max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
     white-space: normal;
     gap: 0.35em;
   }
@@ -591,15 +632,27 @@
     padding: 0.7rem 0.55rem 0.75rem 0.5rem;
   }
 
-  .offer-hint {
+  .offer-label {
     display: block;
-    max-width: none;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .offer-hint {
+    display: -webkit-box;
+    max-width: 100%;
     width: 100%;
     margin-top: 0.15em;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
     font-size: 0.82rem;
     font-weight: 400;
     font-style: italic;
-    line-height: 1.4;
+    line-height: 1.35;
     text-align: center;
     color: var(--color-muted-label);
     text-shadow: none;
