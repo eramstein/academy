@@ -43,7 +43,7 @@ Row damage is a pure combat model, not the epilogue:
 
 - Spend attackers intelligently: the cheapest unit that can kill the front blocker does so; the rest continue into the land, then the player.
 - Account for current blockers and standing lands on that row.
-- Keywords that change who can join or how damage spills: `moveAndAttack` (a unit on another row may join if an empty cell exists on its owner's side), `ranged` (still cannot hit land or face while a unit is in the row, so it only competes to clear), `trample` (one excess spill, matching combat).
+- Keywords that change who can join or how damage spills: `moveAndAttack` (a unit on another row may join if an empty cell exists on its owner's side), `ranged` (still cannot hit land or face while a unit is in the row, so it only competes to clear), `trample` (one excess spill, matching combat — ruined land is not a blocker, so leftover hits face).
 - For the AI's own offense only: payable `haste` units in hand, and at most one removal among `damageUnit`, `destroyUnit`, `bounceUnit`, and `forceMoveUnit` (spell in hand or activated unit ability on the board). The opponent's hand is unknown, so haste and removals for them are ignored.
 
 **Defensive** obvious lethal: at least one row where that model deals face damage ≥ AI life.

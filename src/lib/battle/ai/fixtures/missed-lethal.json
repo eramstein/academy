@@ -1,0 +1,1651 @@
+{
+  "turn": 19,
+  "isPlayersTurn": true,
+  "playerIdWon": null,
+  "players": [
+    {
+      "id": 0,
+      "name": "player",
+      "isPlayer": true,
+      "mana": 0,
+      "maxMana": 10,
+      "life": 4,
+      "hand": [
+        {
+          "id": "regrowth-52c4d690-d828-4c29-96a9-4ae966f39a9a",
+          "name": "Regrowth",
+          "imageFileName": "regrowth",
+          "type": "spell",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 2 }],
+          "actions": [
+            {
+              "effect": { "name": "regrowCard", "args": {} },
+              "targets": [{ "type": "graveyard_card", "count": 1 }]
+            }
+          ],
+          "ownerPlayerId": 0,
+          "instanceId": "675b7fde-73af-4d85-927a-a3a56177b434"
+        },
+        {
+          "id": "the_beast-e3ee5bd0-4877-4f7f-a68a-a13c7e8a066d",
+          "name": "The Beast",
+          "imageFileName": "the_beast",
+          "type": "unit",
+          "cost": 6,
+          "colors": [{ "color": "green", "count": 6 }],
+          "power": 5,
+          "maxHealth": 6,
+          "retaliate": 6,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "4df822fe-c08b-436d-aea4-c700e893896c"
+        },
+        {
+          "id": "bear_minimum-b3f47a95-d1d1-412e-be1e-7e730b9581b7",
+          "name": "Bear Minimum",
+          "imageFileName": "bear_minimum",
+          "type": "unit",
+          "cost": 3,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 3,
+          "maxHealth": 3,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "947947ee-c1e2-4fb7-8ddb-83c152fd2760"
+        },
+        {
+          "id": "boring_boar-5541264d-b678-46ca-af89-48fe4d37f946",
+          "name": "Boring Boar",
+          "imageFileName": "boring_boar",
+          "type": "unit",
+          "cost": 4,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 3,
+          "maxHealth": 4,
+          "retaliate": 2,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "c2333e23-c796-4dc1-8dd5-803a5a705909"
+        }
+      ],
+      "deck": [
+        {
+          "id": "tantrum-e5c1353c-edae-4483-b5de-49f00b0e105e",
+          "name": "Tantrum",
+          "imageFileName": "tantrum",
+          "type": "spell",
+          "cost": 5,
+          "colors": [{ "color": "green", "count": 3 }],
+          "actions": [
+            {
+              "effect": {
+                "name": "combine",
+                "args": {
+                  "effectTemplates": [
+                    {
+                      "name": "staticKeyword",
+                      "args": { "abilityName": "tantrum", "keyword": "trample" }
+                    },
+                    { "name": "staticStats", "args": { "power": 3 } }
+                  ]
+                }
+              },
+              "targets": [{ "type": "unit", "count": 1 }]
+            }
+          ],
+          "ownerPlayerId": 0,
+          "instanceId": "bbc2d344-df9a-4110-8628-c8970ccd5931"
+        },
+        {
+          "id": "young_druidess-f0751e9a-2130-4752-ab6d-eb9f7bebf951",
+          "name": "Young Druidess",
+          "imageFileName": "young_druidess",
+          "type": "unit",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 0,
+          "maxHealth": 1,
+          "retaliate": 0,
+          "unitTypes": ["halfing"],
+          "abilities": [
+            {
+              "actions": [
+                {
+                  "effect": {
+                    "name": "healUnit",
+                    "args": { "health": 1, "range": { "allies": true, "adjacent": true } }
+                  }
+                }
+              ],
+              "trigger": { "type": "After Moving", "range": { "self": true } }
+            }
+          ],
+          "ownerPlayerId": 0,
+          "instanceId": "8d4ce42c-6c43-43ec-aeac-6d2f5691de7f"
+        }
+      ],
+      "graveyard": [
+        {
+          "id": "sudden_growth-83ae0900-f275-4ded-bdd4-bf2a3d50a9a6",
+          "name": "Sudden Growth",
+          "imageFileName": "sudden_growth",
+          "type": "spell",
+          "cost": 4,
+          "colors": [{ "color": "green", "count": 2 }],
+          "actions": [
+            {
+              "effect": {
+                "name": "addCounters",
+                "args": { "counterType": "growth", "counterValue": 2 }
+              },
+              "targets": [{ "type": "unit", "count": 1 }]
+            }
+          ],
+          "ownerPlayerId": 0,
+          "instanceId": "2795b5b6-e4a5-4171-926a-0cb8c2488c3f"
+        },
+        {
+          "id": "savannah_lion-7986f880-dad5-4532-8d66-8c0166bcbda0",
+          "name": "Savannah Lion",
+          "imageFileName": "savannah_lion",
+          "type": "unit",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 2,
+          "maxHealth": 2,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "02f6397c-26e5-4122-8a00-22ed09394da5",
+          "position": { "row": 2, "column": 1 },
+          "health": -3,
+          "hasAttacked": true,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": {},
+          "isDying": true
+        },
+        {
+          "id": "savannah_lion-7986f880-dad5-4532-8d66-8c0166bcbda0",
+          "name": "Savannah Lion",
+          "imageFileName": "savannah_lion",
+          "type": "unit",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 2,
+          "maxHealth": 2,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "02f6397c-26e5-4122-8a00-22ed09394da5",
+          "position": { "row": 2, "column": 1 },
+          "health": -3,
+          "hasAttacked": true,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": {},
+          "isDying": true
+        },
+        {
+          "id": "vigorous_entling-7dcf3a7a-503b-4d44-ae20-614025073ffb",
+          "name": "Vigorous Entling",
+          "imageFileName": "vigorous_entling",
+          "type": "unit",
+          "cost": 3,
+          "colors": [{ "color": "green", "count": 3 }],
+          "power": 2,
+          "maxHealth": 5,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "keywords": { "regeneration": 3 },
+          "ownerPlayerId": 0,
+          "instanceId": "8cf378c1-80b1-4a89-9290-17ce45439acb",
+          "position": { "row": 1, "column": 1 },
+          "health": -1,
+          "hasAttacked": true,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": { "regeneration": 3 },
+          "isDying": true
+        },
+        {
+          "id": "old_badger-9ee58b3d-dafc-4835-8af8-46dfd91159b8",
+          "name": "Old Badger",
+          "imageFileName": "old_badger",
+          "type": "unit",
+          "cost": 5,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 4,
+          "maxHealth": 5,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "a10991cd-9db5-44cb-90d6-1c156fef7d50",
+          "position": { "row": 2, "column": 0 },
+          "health": -1,
+          "hasAttacked": true,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": {},
+          "isDying": true
+        },
+        {
+          "id": "snek-2d664926-55e8-4af0-a9de-97d3c9fb0bed",
+          "name": "Snek",
+          "imageFileName": "snek",
+          "type": "unit",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 1,
+          "maxHealth": 2,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "keywords": { "poisonous": 1 },
+          "ownerPlayerId": 0,
+          "instanceId": "550b01f1-0dac-4649-8ade-f1d15b6332b2",
+          "position": { "row": 1, "column": 0 },
+          "health": 0,
+          "hasAttacked": true,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": { "poisonous": 1 },
+          "isDying": true
+        },
+        {
+          "id": "healing_balm-1eb5fd6b-9267-4592-8eaa-66305853eba7",
+          "name": "Healing Balm",
+          "imageFileName": "healing_balm",
+          "type": "spell",
+          "cost": 1,
+          "colors": [{ "color": "green", "count": 2 }],
+          "actions": [
+            {
+              "effect": { "name": "healUnit", "args": { "health": 3 } },
+              "targets": [{ "type": "unit", "count": 1 }]
+            }
+          ],
+          "ownerPlayerId": 0,
+          "instanceId": "bc2eae31-90dc-46b6-a0ed-ab6c6d7ed39e"
+        },
+        {
+          "id": "not_so_little_pig-4098744f-bf84-4002-b308-314feb3c115d",
+          "name": "Not So Little Pig",
+          "imageFileName": "not_so_little_pig",
+          "type": "unit",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 2 }],
+          "power": 2,
+          "maxHealth": 4,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "6bd03d42-ac64-491e-88e5-c74298b5c2fa",
+          "position": { "row": 3, "column": 1 },
+          "health": -1,
+          "hasAttacked": true,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": {},
+          "isDying": true
+        },
+        {
+          "id": "alpha_deer-48274f27-d446-43a6-84c3-c067789b9f59",
+          "name": "Alpha Deer",
+          "imageFileName": "alpha_deer",
+          "type": "unit",
+          "cost": 7,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 5,
+          "maxHealth": 7,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "5b22105e-282b-4636-82b7-e70bedbb3aac",
+          "position": { "row": 1, "column": 1 },
+          "health": 0,
+          "hasAttacked": false,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": {},
+          "isDying": true
+        }
+      ],
+      "playedCards": [
+        {
+          "id": "savannah_lion-7986f880-dad5-4532-8d66-8c0166bcbda0",
+          "name": "Savannah Lion",
+          "imageFileName": "savannah_lion",
+          "type": "unit",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 2,
+          "maxHealth": 2,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "02f6397c-26e5-4122-8a00-22ed09394da5"
+        },
+        {
+          "id": "not_so_little_pig-4098744f-bf84-4002-b308-314feb3c115d",
+          "name": "Not So Little Pig",
+          "imageFileName": "not_so_little_pig",
+          "type": "unit",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 2 }],
+          "power": 2,
+          "maxHealth": 4,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "6bd03d42-ac64-491e-88e5-c74298b5c2fa"
+        },
+        {
+          "id": "sudden_growth-83ae0900-f275-4ded-bdd4-bf2a3d50a9a6",
+          "name": "Sudden Growth",
+          "imageFileName": "sudden_growth",
+          "type": "spell",
+          "cost": 4,
+          "colors": [{ "color": "green", "count": 2 }],
+          "actions": [
+            {
+              "effect": {
+                "name": "addCounters",
+                "args": { "counterType": "growth", "counterValue": 2 }
+              },
+              "targets": [{ "type": "unit", "count": 1 }]
+            }
+          ],
+          "ownerPlayerId": 0,
+          "instanceId": "2795b5b6-e4a5-4171-926a-0cb8c2488c3f"
+        },
+        {
+          "id": "old_badger-9ee58b3d-dafc-4835-8af8-46dfd91159b8",
+          "name": "Old Badger",
+          "imageFileName": "old_badger",
+          "type": "unit",
+          "cost": 5,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 4,
+          "maxHealth": 5,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "a10991cd-9db5-44cb-90d6-1c156fef7d50"
+        },
+        {
+          "id": "retired_soldier-7fb375d8-9b19-435b-afbb-f2919a9cc79b",
+          "name": "Retired Soldier",
+          "imageFileName": "retired_soldier",
+          "type": "unit",
+          "cost": 5,
+          "colors": [{ "color": "green", "count": 4 }],
+          "power": 5,
+          "maxHealth": 5,
+          "retaliate": 1,
+          "unitTypes": ["human"],
+          "ownerPlayerId": 0,
+          "instanceId": "d6ae27dc-970e-4c49-af39-9a6adb2507eb"
+        },
+        {
+          "id": "vigorous_entling-7dcf3a7a-503b-4d44-ae20-614025073ffb",
+          "name": "Vigorous Entling",
+          "imageFileName": "vigorous_entling",
+          "type": "unit",
+          "cost": 3,
+          "colors": [{ "color": "green", "count": 3 }],
+          "power": 2,
+          "maxHealth": 5,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "keywords": { "regeneration": 3 },
+          "ownerPlayerId": 0,
+          "instanceId": "8cf378c1-80b1-4a89-9290-17ce45439acb"
+        },
+        {
+          "id": "snek-2d664926-55e8-4af0-a9de-97d3c9fb0bed",
+          "name": "Snek",
+          "imageFileName": "snek",
+          "type": "unit",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 1,
+          "maxHealth": 2,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "keywords": { "poisonous": 1 },
+          "ownerPlayerId": 0,
+          "instanceId": "550b01f1-0dac-4649-8ade-f1d15b6332b2"
+        },
+        {
+          "id": "lazy_elephant-22e71e5a-f0a7-45b8-9921-7af12e9b20b1",
+          "name": "Lazy Elephant",
+          "imageFileName": "lazy_elephant",
+          "type": "unit",
+          "cost": 6,
+          "colors": [{ "color": "green", "count": 2 }],
+          "power": 2,
+          "maxHealth": 14,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "keywords": { "trample": true },
+          "ownerPlayerId": 0,
+          "instanceId": "82a8720c-1474-4e75-8331-416c3ea90057"
+        },
+        {
+          "id": "shroomy-2070b112-2576-4077-800f-1358bea5bf34",
+          "name": "Shroomy",
+          "imageFileName": "shroomy",
+          "type": "unit",
+          "cost": 1,
+          "colors": [{ "color": "green", "count": 3 }],
+          "power": 1,
+          "maxHealth": 1,
+          "retaliate": 0,
+          "unitTypes": ["mushroom"],
+          "abilities": [
+            {
+              "actions": [
+                {
+                  "effect": {
+                    "name": "addCounters",
+                    "args": { "counterType": "growth", "counterValue": 1 }
+                  }
+                }
+              ],
+              "trigger": { "type": "On Turn Start", "range": { "self": true } }
+            }
+          ],
+          "ownerPlayerId": 0,
+          "instanceId": "035362a0-a682-42db-9cd3-4b42c9ee75bc"
+        },
+        {
+          "id": "force_of_nature-1ab78684-a973-4b49-934c-ffbc792eed77",
+          "name": "Force of Nature",
+          "imageFileName": "force_of_nature",
+          "type": "unit",
+          "cost": 8,
+          "colors": [{ "color": "green", "count": 4 }],
+          "power": 6,
+          "maxHealth": 6,
+          "retaliate": 1,
+          "unitTypes": ["elemental"],
+          "keywords": { "trample": true },
+          "ownerPlayerId": 0,
+          "instanceId": "570c2110-8b76-424c-bfc1-177e92f1c979"
+        },
+        {
+          "id": "healing_balm-1eb5fd6b-9267-4592-8eaa-66305853eba7",
+          "name": "Healing Balm",
+          "imageFileName": "healing_balm",
+          "type": "spell",
+          "cost": 1,
+          "colors": [{ "color": "green", "count": 2 }],
+          "actions": [
+            {
+              "effect": { "name": "healUnit", "args": { "health": 3 } },
+              "targets": [{ "type": "unit", "count": 1 }]
+            }
+          ],
+          "ownerPlayerId": 0,
+          "instanceId": "bc2eae31-90dc-46b6-a0ed-ab6c6d7ed39e"
+        },
+        {
+          "id": "alpha_deer-48274f27-d446-43a6-84c3-c067789b9f59",
+          "name": "Alpha Deer",
+          "imageFileName": "alpha_deer",
+          "type": "unit",
+          "cost": 7,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 5,
+          "maxHealth": 7,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "5b22105e-282b-4636-82b7-e70bedbb3aac"
+        },
+        {
+          "id": "pandy_panda-5a59bdd1-f60c-4cc1-b1bc-fa903d2f0eb3",
+          "name": "Pandy Panda",
+          "imageFileName": "pandy_panda",
+          "type": "unit",
+          "cost": 4,
+          "colors": [{ "color": "green", "count": 3 }],
+          "power": 3,
+          "maxHealth": 6,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "ac4b5982-8ba2-4498-9692-17e27e81fd46"
+        },
+        {
+          "id": "halfling_sentinel-9ae7dccd-d55a-40a3-8ce8-911bcade51e1",
+          "name": "Halfling Sentinel",
+          "imageFileName": "halfling_sentinel",
+          "type": "unit",
+          "cost": 3,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 2,
+          "maxHealth": 5,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "9a3bfd7d-407c-459a-bf15-fed786c68008"
+        },
+        {
+          "id": "pack_of_wolves-7999cc90-aaf5-4b5f-ad74-07a004656f96",
+          "name": "Pack of Wolves",
+          "imageFileName": "pack_of_wolves",
+          "type": "unit",
+          "cost": 3,
+          "colors": [{ "color": "green", "count": 2 }],
+          "power": 3,
+          "maxHealth": 3,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 0,
+          "instanceId": "b53eabc7-6737-4c98-a1e8-f82f8e6e5062"
+        }
+      ],
+      "colors": { "green": 5 },
+      "lands": [
+        {
+          "id": "forest-dec42407-83aa-44fb-8d80-78eb583d7686",
+          "name": "Forest",
+          "imageFileName": "forest",
+          "type": "land",
+          "cost": 0,
+          "colors": [{ "color": "green", "count": 1 }],
+          "health": -1,
+          "ownerPlayerId": 0,
+          "instanceId": "ada4df3e-36d9-43b0-a5cd-877231c01f9f",
+          "position": 0,
+          "isRuined": true
+        },
+        {
+          "id": "plains-4f291c69-f2c0-4b4f-bf24-6d5d321bc87f",
+          "name": "Plains",
+          "imageFileName": "plains",
+          "type": "land",
+          "cost": 0,
+          "colors": [],
+          "health": 8,
+          "ownerPlayerId": 0,
+          "instanceId": "8ca1a519-0a3e-4e40-9c29-ca9f5920f4a9",
+          "position": 1,
+          "isRuined": false
+        },
+        {
+          "id": "market-45fe9fe6-884c-4f08-9dff-38b30656823a",
+          "name": "Market",
+          "imageFileName": "market",
+          "type": "land",
+          "cost": 0,
+          "colors": [],
+          "health": 3,
+          "abilities": [
+            {
+              "trigger": { "type": "Activated" },
+              "actions": [{ "effect": { "name": "drawCard", "args": { "count": 1 } } }],
+              "cost": 1,
+              "exhausts": true
+            }
+          ],
+          "ownerPlayerId": 0,
+          "instanceId": "9911903a-c627-4887-ab4b-0ac34f4e2e22",
+          "position": 2,
+          "isRuined": false
+        },
+        {
+          "id": "enchanter_lair-1ae45661-76b6-4874-985d-94ee1645c8d2",
+          "name": "Enchanter Lair",
+          "imageFileName": "enchanter_lair",
+          "type": "land",
+          "cost": 0,
+          "colors": [],
+          "health": 6,
+          "abilities": [
+            {
+              "trigger": { "type": "Activated" },
+              "actions": [
+                {
+                  "effect": { "name": "damageUnit", "args": { "damage": 1 } },
+                  "targets": [{ "type": "unit", "count": 1 }]
+                }
+              ],
+              "cost": 6,
+              "exhausts": true
+            }
+          ],
+          "ownerPlayerId": 0,
+          "instanceId": "72eb3d9e-cc18-48d1-a1e1-837de5e23c1b",
+          "position": 3,
+          "isRuined": false
+        }
+      ],
+      "abilityUsed": true
+    },
+    {
+      "id": 1,
+      "name": "molly",
+      "isPlayer": false,
+      "mana": 3,
+      "maxMana": 10,
+      "life": 3,
+      "hand": [
+        {
+          "id": "force_of_nature-7a9e1550-6df3-42ac-a611-e77ec5e4bd22",
+          "name": "Force of Nature",
+          "imageFileName": "force_of_nature",
+          "type": "unit",
+          "cost": 8,
+          "colors": [{ "color": "green", "count": 4 }],
+          "power": 6,
+          "maxHealth": 6,
+          "retaliate": 1,
+          "unitTypes": ["elemental"],
+          "keywords": { "trample": true },
+          "ownerPlayerId": 1,
+          "instanceId": "53f84575-9c86-4a6f-b082-30503bfed116"
+        },
+        {
+          "id": "the_beast-2a1056d7-4667-4af5-8f91-59c2dfbd9143",
+          "name": "The Beast",
+          "imageFileName": "the_beast",
+          "type": "unit",
+          "cost": 6,
+          "colors": [{ "color": "green", "count": 6 }],
+          "power": 5,
+          "maxHealth": 6,
+          "retaliate": 6,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "1274c494-6b76-44d1-90d9-d893fdc237b8"
+        },
+        {
+          "id": "tantrum-9c14fa6f-eab6-4c08-9ec8-f0201e7554f2",
+          "name": "Tantrum",
+          "imageFileName": "tantrum",
+          "type": "spell",
+          "cost": 5,
+          "colors": [{ "color": "green", "count": 3 }],
+          "actions": [
+            {
+              "effect": {
+                "name": "combine",
+                "args": {
+                  "effectTemplates": [
+                    {
+                      "name": "staticKeyword",
+                      "args": { "abilityName": "tantrum", "keyword": "trample" }
+                    },
+                    { "name": "staticStats", "args": { "power": 3 } }
+                  ]
+                }
+              },
+              "targets": [{ "type": "unit", "count": 1 }]
+            }
+          ],
+          "ownerPlayerId": 1,
+          "instanceId": "dd980988-156b-411c-844e-df911a6ccb3f"
+        },
+        {
+          "id": "healing_balm-1f1801c1-4dc2-4412-9baa-d79599d034de",
+          "name": "Healing Balm",
+          "imageFileName": "healing_balm",
+          "type": "spell",
+          "cost": 1,
+          "colors": [{ "color": "green", "count": 2 }],
+          "actions": [
+            {
+              "effect": { "name": "healUnit", "args": { "health": 3 } },
+              "targets": [{ "type": "unit", "count": 1 }]
+            }
+          ],
+          "ownerPlayerId": 1,
+          "instanceId": "8f430c26-d396-4af1-9a8b-a43f26abce24"
+        },
+        {
+          "id": "retired_soldier-9132a80f-f8f3-4bb9-bb18-b694f540a20a",
+          "name": "Retired Soldier",
+          "imageFileName": "retired_soldier",
+          "type": "unit",
+          "cost": 5,
+          "colors": [{ "color": "green", "count": 4 }],
+          "power": 5,
+          "maxHealth": 5,
+          "retaliate": 1,
+          "unitTypes": ["human"],
+          "ownerPlayerId": 1,
+          "instanceId": "9eb263e6-6c43-4b2a-be07-b1597a9f721c"
+        }
+      ],
+      "deck": [
+        {
+          "id": "shroomy-a5c74d78-9df3-46e6-b81f-a788f340730a",
+          "name": "Shroomy",
+          "imageFileName": "shroomy",
+          "type": "unit",
+          "cost": 1,
+          "colors": [{ "color": "green", "count": 3 }],
+          "power": 1,
+          "maxHealth": 1,
+          "retaliate": 0,
+          "unitTypes": ["mushroom"],
+          "abilities": [
+            {
+              "actions": [
+                {
+                  "effect": {
+                    "name": "addCounters",
+                    "args": { "counterType": "growth", "counterValue": 1 }
+                  }
+                }
+              ],
+              "trigger": { "type": "On Turn Start", "range": { "self": true } }
+            }
+          ],
+          "ownerPlayerId": 1,
+          "instanceId": "d52db66e-3beb-40e1-839c-3b7ae0e4b32b"
+        },
+        {
+          "id": "sudden_growth-fd807401-9cc4-4672-8628-53b81ce8161c",
+          "name": "Sudden Growth",
+          "imageFileName": "sudden_growth",
+          "type": "spell",
+          "cost": 4,
+          "colors": [{ "color": "green", "count": 2 }],
+          "actions": [
+            {
+              "effect": {
+                "name": "addCounters",
+                "args": { "counterType": "growth", "counterValue": 2 }
+              },
+              "targets": [{ "type": "unit", "count": 1 }]
+            }
+          ],
+          "ownerPlayerId": 1,
+          "instanceId": "593784f0-0725-4449-80f8-99221556bcb5"
+        }
+      ],
+      "graveyard": [
+        {
+          "id": "snek-8bde5451-6f2e-4196-9255-59d526875898",
+          "name": "Snek",
+          "imageFileName": "snek",
+          "type": "unit",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 1,
+          "maxHealth": 2,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "keywords": { "poisonous": 1 },
+          "ownerPlayerId": 1,
+          "instanceId": "ca8f64c0-f38b-4802-b1b4-0956392e59cc",
+          "position": { "row": 3, "column": 2 },
+          "health": 0,
+          "hasAttacked": false,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": { "poisonous": 1 },
+          "isDying": true
+        },
+        {
+          "id": "regrowth-099ef8ae-984c-4e08-b78a-59f7302edf17",
+          "name": "Regrowth",
+          "imageFileName": "regrowth",
+          "type": "spell",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 2 }],
+          "actions": [
+            {
+              "effect": { "name": "regrowCard", "args": {} },
+              "targets": [{ "type": "graveyard_card", "count": 1 }]
+            }
+          ],
+          "ownerPlayerId": 1,
+          "instanceId": "4d7c41f6-8b12-4baf-a24b-6ded2e919516"
+        },
+        {
+          "id": "bear_minimum-724c91fe-1b37-4441-9f19-40e289e61de0",
+          "name": "Bear Minimum",
+          "imageFileName": "bear_minimum",
+          "type": "unit",
+          "cost": 3,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 3,
+          "maxHealth": 3,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "12dd826b-8a9f-4908-b5f8-4b217355eabe",
+          "position": { "row": 3, "column": 2 },
+          "health": -4,
+          "hasAttacked": false,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": {},
+          "isDying": true
+        },
+        {
+          "id": "old_badger-3d7feb6a-1f0d-4834-a2c5-21732f7060a1",
+          "name": "Old Badger",
+          "imageFileName": "old_badger",
+          "type": "unit",
+          "cost": 5,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 4,
+          "maxHealth": 5,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "d1e5cd5b-98ee-40d0-b22c-7773450a2e6e",
+          "position": { "row": 1, "column": 2 },
+          "health": 0,
+          "hasAttacked": true,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": { "poison": 2 },
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": {},
+          "isDying": true
+        },
+        {
+          "id": "halfling_sentinel-f263c9da-9173-4382-a507-34ecfc009473",
+          "name": "Halfling Sentinel",
+          "imageFileName": "halfling_sentinel",
+          "type": "unit",
+          "cost": 3,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 2,
+          "maxHealth": 5,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "27ada94e-8b0f-4e88-90cc-a187b18caf14",
+          "position": { "row": 0, "column": 2 },
+          "health": -1,
+          "hasAttacked": true,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": {},
+          "isDying": true
+        },
+        {
+          "id": "pack_of_wolves-5297b6dd-0d64-4b51-9889-c637736e4451",
+          "name": "Pack of Wolves",
+          "imageFileName": "pack_of_wolves",
+          "type": "unit",
+          "cost": 3,
+          "colors": [{ "color": "green", "count": 2 }],
+          "power": 3,
+          "maxHealth": 3,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "b5024437-2b64-4b3a-9722-85336878160d",
+          "position": { "row": 0, "column": 3 },
+          "health": -1,
+          "hasAttacked": true,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": {},
+          "isDying": true
+        },
+        {
+          "id": "vigorous_entling-dfe3e14e-1d46-4eb0-8782-9dc5de4d7a8b",
+          "name": "Vigorous Entling",
+          "imageFileName": "vigorous_entling",
+          "type": "unit",
+          "cost": 3,
+          "colors": [{ "color": "green", "count": 3 }],
+          "power": 2,
+          "maxHealth": 5,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "keywords": { "regeneration": 3 },
+          "ownerPlayerId": 1,
+          "instanceId": "3170a1ce-bc69-456c-881b-5c366047dc56",
+          "position": { "row": 3, "column": 2 },
+          "health": 0,
+          "hasAttacked": false,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": { "regeneration": 3 },
+          "isDying": true
+        },
+        {
+          "id": "lazy_elephant-23df053c-0c00-460b-ad43-3b811e7a19df",
+          "name": "Lazy Elephant",
+          "imageFileName": "lazy_elephant",
+          "type": "unit",
+          "cost": 6,
+          "colors": [{ "color": "green", "count": 2 }],
+          "power": 2,
+          "maxHealth": 14,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "keywords": { "trample": true },
+          "ownerPlayerId": 1,
+          "instanceId": "f3f17229-0775-49b7-b4c8-a66336ba7e33",
+          "position": { "row": 2, "column": 2 },
+          "health": -5,
+          "hasAttacked": true,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": { "trample": true },
+          "isDying": true
+        },
+        {
+          "id": "boring_boar-3aa2a471-8815-4daa-a0d5-6bf1d26c35f4",
+          "name": "Boring Boar",
+          "imageFileName": "boring_boar",
+          "type": "unit",
+          "cost": 4,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 3,
+          "maxHealth": 4,
+          "retaliate": 2,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "c3924c9d-6bb8-45ca-9c55-5959c3dca461",
+          "position": { "row": 2, "column": 3 },
+          "health": -3,
+          "hasAttacked": true,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": {},
+          "isDying": true
+        },
+        {
+          "id": "young_druidess-323b9f34-af5a-40d2-9476-b32707846add",
+          "name": "Young Druidess",
+          "imageFileName": "young_druidess",
+          "type": "unit",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 0,
+          "maxHealth": 1,
+          "retaliate": 0,
+          "unitTypes": ["halfing"],
+          "abilities": [
+            {
+              "actions": [
+                {
+                  "effect": {
+                    "name": "healUnit",
+                    "args": { "health": 1, "range": { "allies": true, "adjacent": true } }
+                  }
+                }
+              ],
+              "trigger": { "type": "After Moving", "range": { "self": true } }
+            }
+          ],
+          "ownerPlayerId": 1,
+          "instanceId": "481bb002-78e7-4372-a5ff-4dc344b1df92",
+          "position": { "row": 2, "column": 2 },
+          "health": -5,
+          "hasAttacked": false,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": {},
+          "isDying": true
+        }
+      ],
+      "playedCards": [
+        {
+          "id": "savannah_lion-84856618-7fce-4350-a1fa-710cb8cb0212",
+          "name": "Savannah Lion",
+          "imageFileName": "savannah_lion",
+          "type": "unit",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 2,
+          "maxHealth": 2,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "62e82fcb-05a1-46ef-962c-39dab9e00739"
+        },
+        {
+          "id": "bear_minimum-724c91fe-1b37-4441-9f19-40e289e61de0",
+          "name": "Bear Minimum",
+          "imageFileName": "bear_minimum",
+          "type": "unit",
+          "cost": 3,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 3,
+          "maxHealth": 3,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "12dd826b-8a9f-4908-b5f8-4b217355eabe"
+        },
+        {
+          "id": "not_so_little_pig-adcb25c6-1b0c-46cd-892c-52f24da0907a",
+          "name": "Not So Little Pig",
+          "imageFileName": "not_so_little_pig",
+          "type": "unit",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 2 }],
+          "power": 2,
+          "maxHealth": 4,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "a99569c7-e2ca-4b9e-9a7b-981a68e09d55"
+        },
+        {
+          "id": "pack_of_wolves-5297b6dd-0d64-4b51-9889-c637736e4451",
+          "name": "Pack of Wolves",
+          "imageFileName": "pack_of_wolves",
+          "type": "unit",
+          "cost": 3,
+          "colors": [{ "color": "green", "count": 2 }],
+          "power": 3,
+          "maxHealth": 3,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "b5024437-2b64-4b3a-9722-85336878160d"
+        },
+        {
+          "id": "lazy_elephant-23df053c-0c00-460b-ad43-3b811e7a19df",
+          "name": "Lazy Elephant",
+          "imageFileName": "lazy_elephant",
+          "type": "unit",
+          "cost": 6,
+          "colors": [{ "color": "green", "count": 2 }],
+          "power": 2,
+          "maxHealth": 14,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "keywords": { "trample": true },
+          "ownerPlayerId": 1,
+          "instanceId": "f3f17229-0775-49b7-b4c8-a66336ba7e33"
+        },
+        {
+          "id": "snek-8bde5451-6f2e-4196-9255-59d526875898",
+          "name": "Snek",
+          "imageFileName": "snek",
+          "type": "unit",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 1,
+          "maxHealth": 2,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "keywords": { "poisonous": 1 },
+          "ownerPlayerId": 1,
+          "instanceId": "ca8f64c0-f38b-4802-b1b4-0956392e59cc"
+        },
+        {
+          "id": "boring_boar-3aa2a471-8815-4daa-a0d5-6bf1d26c35f4",
+          "name": "Boring Boar",
+          "imageFileName": "boring_boar",
+          "type": "unit",
+          "cost": 4,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 3,
+          "maxHealth": 4,
+          "retaliate": 2,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "c3924c9d-6bb8-45ca-9c55-5959c3dca461"
+        },
+        {
+          "id": "regrowth-099ef8ae-984c-4e08-b78a-59f7302edf17",
+          "name": "Regrowth",
+          "imageFileName": "regrowth",
+          "type": "spell",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 2 }],
+          "actions": [
+            {
+              "effect": { "name": "regrowCard", "args": {} },
+              "targets": [{ "type": "graveyard_card", "count": 1 }]
+            }
+          ],
+          "ownerPlayerId": 1,
+          "instanceId": "4d7c41f6-8b12-4baf-a24b-6ded2e919516"
+        },
+        {
+          "id": "old_badger-3d7feb6a-1f0d-4834-a2c5-21732f7060a1",
+          "name": "Old Badger",
+          "imageFileName": "old_badger",
+          "type": "unit",
+          "cost": 5,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 4,
+          "maxHealth": 5,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "d1e5cd5b-98ee-40d0-b22c-7773450a2e6e"
+        },
+        {
+          "id": "bear_minimum-724c91fe-1b37-4441-9f19-40e289e61de0",
+          "name": "Bear Minimum",
+          "imageFileName": "bear_minimum",
+          "type": "unit",
+          "cost": 3,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 3,
+          "maxHealth": 3,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "12dd826b-8a9f-4908-b5f8-4b217355eabe",
+          "position": { "row": 1, "column": 2 },
+          "health": -1,
+          "hasAttacked": false,
+          "hasMoved": false,
+          "exhausted": true,
+          "statuses": {},
+          "untilEndOfTurn": {},
+          "staticModifiers": [],
+          "counters": {},
+          "initialKeywords": {},
+          "isDying": true
+        },
+        {
+          "id": "halfling_sentinel-f263c9da-9173-4382-a507-34ecfc009473",
+          "name": "Halfling Sentinel",
+          "imageFileName": "halfling_sentinel",
+          "type": "unit",
+          "cost": 3,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 2,
+          "maxHealth": 5,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "27ada94e-8b0f-4e88-90cc-a187b18caf14"
+        },
+        {
+          "id": "vigorous_entling-dfe3e14e-1d46-4eb0-8782-9dc5de4d7a8b",
+          "name": "Vigorous Entling",
+          "imageFileName": "vigorous_entling",
+          "type": "unit",
+          "cost": 3,
+          "colors": [{ "color": "green", "count": 3 }],
+          "power": 2,
+          "maxHealth": 5,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "keywords": { "regeneration": 3 },
+          "ownerPlayerId": 1,
+          "instanceId": "3170a1ce-bc69-456c-881b-5c366047dc56"
+        },
+        {
+          "id": "alpha_deer-51b95951-740d-4e70-8796-da75f819fd4c",
+          "name": "Alpha Deer",
+          "imageFileName": "alpha_deer",
+          "type": "unit",
+          "cost": 7,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 5,
+          "maxHealth": 7,
+          "retaliate": 0,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "2a9375f3-d9eb-44bd-be29-b541607c8b13"
+        },
+        {
+          "id": "pandy_panda-24956e33-9f4c-4223-938e-e08ad3914fa6",
+          "name": "Pandy Panda",
+          "imageFileName": "pandy_panda",
+          "type": "unit",
+          "cost": 4,
+          "colors": [{ "color": "green", "count": 3 }],
+          "power": 3,
+          "maxHealth": 6,
+          "retaliate": 1,
+          "unitTypes": ["beast"],
+          "ownerPlayerId": 1,
+          "instanceId": "bf8b26dc-d6e1-4a62-92e4-74d408f933d2"
+        },
+        {
+          "id": "young_druidess-323b9f34-af5a-40d2-9476-b32707846add",
+          "name": "Young Druidess",
+          "imageFileName": "young_druidess",
+          "type": "unit",
+          "cost": 2,
+          "colors": [{ "color": "green", "count": 1 }],
+          "power": 0,
+          "maxHealth": 1,
+          "retaliate": 0,
+          "unitTypes": ["halfing"],
+          "abilities": [
+            {
+              "actions": [
+                {
+                  "effect": {
+                    "name": "healUnit",
+                    "args": { "health": 1, "range": { "allies": true, "adjacent": true } }
+                  }
+                }
+              ],
+              "trigger": { "type": "After Moving", "range": { "self": true } }
+            }
+          ],
+          "ownerPlayerId": 1,
+          "instanceId": "481bb002-78e7-4372-a5ff-4dc344b1df92"
+        }
+      ],
+      "colors": { "green": 3 },
+      "lands": [
+        {
+          "id": "forest-2c47c482-9c46-4890-b42c-7252defc07cb",
+          "name": "Forest",
+          "imageFileName": "forest",
+          "type": "land",
+          "cost": 0,
+          "colors": [{ "color": "green", "count": 1 }],
+          "health": 0,
+          "ownerPlayerId": 1,
+          "instanceId": "06853b61-c187-43fc-b105-233203f6862d",
+          "position": 0,
+          "isRuined": true
+        },
+        {
+          "id": "plains-52b79eca-7723-4006-a7b9-f0cef19ad585",
+          "name": "Plains",
+          "imageFileName": "plains",
+          "type": "land",
+          "cost": 0,
+          "colors": [],
+          "health": 4,
+          "ownerPlayerId": 1,
+          "instanceId": "b786d881-5c80-4f2a-9e1c-95014fe7c99d",
+          "position": 1,
+          "isRuined": false
+        },
+        {
+          "id": "market-02f7dae5-3ad4-41b7-a26a-e9aa9bfe0afb",
+          "name": "Market",
+          "imageFileName": "market",
+          "type": "land",
+          "cost": 0,
+          "colors": [],
+          "health": -3,
+          "ownerPlayerId": 1,
+          "instanceId": "275bfaf1-1ce7-47a1-8ba3-95e068cf14f3",
+          "position": 2,
+          "isRuined": true
+        },
+        {
+          "id": "enchanter_lair-f993c8e9-44a7-4847-91d7-2cf57b7875f6",
+          "name": "Enchanter Lair",
+          "imageFileName": "enchanter_lair",
+          "type": "land",
+          "cost": 0,
+          "colors": [],
+          "health": -1,
+          "ownerPlayerId": 1,
+          "instanceId": "cc1801cc-9593-4432-b784-03eb77979837",
+          "position": 3,
+          "isRuined": true
+        }
+      ],
+      "abilityUsed": true
+    }
+  ],
+  "units": [
+    {
+      "id": "savannah_lion-84856618-7fce-4350-a1fa-710cb8cb0212",
+      "name": "Savannah Lion",
+      "imageFileName": "savannah_lion",
+      "type": "unit",
+      "cost": 2,
+      "colors": [{ "color": "green", "count": 1 }],
+      "power": 2,
+      "maxHealth": 2,
+      "retaliate": 1,
+      "unitTypes": ["beast"],
+      "ownerPlayerId": 1,
+      "instanceId": "62e82fcb-05a1-46ef-962c-39dab9e00739",
+      "position": { "row": 1, "column": 3 },
+      "health": 1,
+      "hasAttacked": true,
+      "hasMoved": false,
+      "exhausted": true,
+      "statuses": {},
+      "untilEndOfTurn": {},
+      "staticModifiers": [],
+      "counters": {},
+      "initialKeywords": {},
+      "isDying": false
+    },
+    {
+      "id": "not_so_little_pig-adcb25c6-1b0c-46cd-892c-52f24da0907a",
+      "name": "Not So Little Pig",
+      "imageFileName": "not_so_little_pig",
+      "type": "unit",
+      "cost": 2,
+      "colors": [{ "color": "green", "count": 2 }],
+      "power": 2,
+      "maxHealth": 4,
+      "retaliate": 1,
+      "unitTypes": ["beast"],
+      "ownerPlayerId": 1,
+      "instanceId": "a99569c7-e2ca-4b9e-9a7b-981a68e09d55",
+      "position": { "row": 3, "column": 3 },
+      "health": 1,
+      "hasAttacked": true,
+      "hasMoved": false,
+      "exhausted": true,
+      "statuses": {},
+      "untilEndOfTurn": {},
+      "staticModifiers": [],
+      "counters": {},
+      "initialKeywords": {},
+      "isDying": false
+    },
+    {
+      "id": "retired_soldier-7fb375d8-9b19-435b-afbb-f2919a9cc79b",
+      "name": "Retired Soldier",
+      "imageFileName": "retired_soldier",
+      "type": "unit",
+      "cost": 5,
+      "colors": [{ "color": "green", "count": 4 }],
+      "power": 5,
+      "maxHealth": 5,
+      "retaliate": 1,
+      "unitTypes": ["human"],
+      "ownerPlayerId": 0,
+      "instanceId": "d6ae27dc-970e-4c49-af39-9a6adb2507eb",
+      "position": { "row": 3, "column": 0 },
+      "health": 4,
+      "hasAttacked": true,
+      "hasMoved": false,
+      "exhausted": true,
+      "statuses": {},
+      "untilEndOfTurn": {},
+      "staticModifiers": [],
+      "counters": {},
+      "initialKeywords": {},
+      "isDying": false
+    },
+    {
+      "id": "lazy_elephant-22e71e5a-f0a7-45b8-9921-7af12e9b20b1",
+      "name": "Lazy Elephant",
+      "imageFileName": "lazy_elephant",
+      "type": "unit",
+      "cost": 6,
+      "colors": [{ "color": "green", "count": 2 }],
+      "power": 2,
+      "maxHealth": 14,
+      "retaliate": 0,
+      "unitTypes": ["beast"],
+      "keywords": { "trample": true },
+      "ownerPlayerId": 0,
+      "instanceId": "82a8720c-1474-4e75-8331-416c3ea90057",
+      "position": { "row": 0, "column": 1 },
+      "health": 6,
+      "hasAttacked": true,
+      "hasMoved": false,
+      "exhausted": true,
+      "statuses": {},
+      "untilEndOfTurn": {},
+      "staticModifiers": [],
+      "counters": {},
+      "initialKeywords": { "trample": true },
+      "isDying": false
+    },
+    {
+      "id": "shroomy-2070b112-2576-4077-800f-1358bea5bf34",
+      "name": "Shroomy",
+      "imageFileName": "shroomy",
+      "type": "unit",
+      "cost": 1,
+      "colors": [{ "color": "green", "count": 3 }],
+      "power": 4,
+      "maxHealth": 4,
+      "retaliate": 0,
+      "unitTypes": ["mushroom"],
+      "abilities": [
+        {
+          "actions": [
+            {
+              "effect": {
+                "name": "addCounters",
+                "args": { "counterType": "growth", "counterValue": 1 }
+              }
+            }
+          ],
+          "trigger": { "type": "On Turn Start", "range": { "self": true } }
+        }
+      ],
+      "ownerPlayerId": 0,
+      "instanceId": "035362a0-a682-42db-9cd3-4b42c9ee75bc",
+      "position": { "row": 0, "column": 0 },
+      "health": 4,
+      "hasAttacked": true,
+      "hasMoved": false,
+      "exhausted": true,
+      "statuses": {},
+      "untilEndOfTurn": {},
+      "staticModifiers": [],
+      "counters": { "growth": 3 },
+      "initialKeywords": {},
+      "isDying": false
+    },
+    {
+      "id": "force_of_nature-1ab78684-a973-4b49-934c-ffbc792eed77",
+      "name": "Force of Nature",
+      "imageFileName": "force_of_nature",
+      "type": "unit",
+      "cost": 8,
+      "colors": [{ "color": "green", "count": 4 }],
+      "power": 6,
+      "maxHealth": 6,
+      "retaliate": 1,
+      "unitTypes": ["elemental"],
+      "keywords": { "trample": true },
+      "ownerPlayerId": 0,
+      "instanceId": "570c2110-8b76-424c-bfc1-177e92f1c979",
+      "position": { "row": 2, "column": 1 },
+      "health": 4,
+      "hasAttacked": true,
+      "hasMoved": false,
+      "exhausted": true,
+      "statuses": {},
+      "untilEndOfTurn": {},
+      "staticModifiers": [],
+      "counters": {},
+      "initialKeywords": { "trample": true },
+      "isDying": false
+    },
+    {
+      "id": "alpha_deer-51b95951-740d-4e70-8796-da75f819fd4c",
+      "name": "Alpha Deer",
+      "imageFileName": "alpha_deer",
+      "type": "unit",
+      "cost": 7,
+      "colors": [{ "color": "green", "count": 1 }],
+      "power": 5,
+      "maxHealth": 7,
+      "retaliate": 0,
+      "unitTypes": ["beast"],
+      "ownerPlayerId": 1,
+      "instanceId": "2a9375f3-d9eb-44bd-be29-b541607c8b13",
+      "position": { "row": 1, "column": 2 },
+      "health": 7,
+      "hasAttacked": true,
+      "hasMoved": false,
+      "exhausted": true,
+      "statuses": {},
+      "untilEndOfTurn": {},
+      "staticModifiers": [],
+      "counters": {},
+      "initialKeywords": {},
+      "isDying": false
+    },
+    {
+      "id": "pandy_panda-24956e33-9f4c-4223-938e-e08ad3914fa6",
+      "name": "Pandy Panda",
+      "imageFileName": "pandy_panda",
+      "type": "unit",
+      "cost": 4,
+      "colors": [{ "color": "green", "count": 3 }],
+      "power": 3,
+      "maxHealth": 6,
+      "retaliate": 1,
+      "unitTypes": ["beast"],
+      "ownerPlayerId": 1,
+      "instanceId": "bf8b26dc-d6e1-4a62-92e4-74d408f933d2",
+      "position": { "row": 3, "column": 2 },
+      "health": 1,
+      "hasAttacked": false,
+      "hasMoved": false,
+      "exhausted": true,
+      "statuses": {},
+      "untilEndOfTurn": {},
+      "staticModifiers": [],
+      "counters": {},
+      "initialKeywords": {},
+      "isDying": false
+    },
+    {
+      "id": "pandy_panda-5a59bdd1-f60c-4cc1-b1bc-fa903d2f0eb3",
+      "name": "Pandy Panda",
+      "imageFileName": "pandy_panda",
+      "type": "unit",
+      "cost": 4,
+      "colors": [{ "color": "green", "count": 3 }],
+      "power": 3,
+      "maxHealth": 6,
+      "retaliate": 1,
+      "unitTypes": ["beast"],
+      "ownerPlayerId": 0,
+      "instanceId": "ac4b5982-8ba2-4498-9692-17e27e81fd46",
+      "position": { "row": 1, "column": 1 },
+      "health": 6,
+      "hasAttacked": false,
+      "hasMoved": false,
+      "exhausted": true,
+      "statuses": {},
+      "untilEndOfTurn": {},
+      "staticModifiers": [],
+      "counters": {},
+      "initialKeywords": {},
+      "isDying": false
+    },
+    {
+      "id": "halfling_sentinel-9ae7dccd-d55a-40a3-8ce8-911bcade51e1",
+      "name": "Halfling Sentinel",
+      "imageFileName": "halfling_sentinel",
+      "type": "unit",
+      "cost": 3,
+      "colors": [{ "color": "green", "count": 1 }],
+      "power": 2,
+      "maxHealth": 5,
+      "retaliate": 0,
+      "unitTypes": ["beast"],
+      "ownerPlayerId": 0,
+      "instanceId": "9a3bfd7d-407c-459a-bf15-fed786c68008",
+      "position": { "row": 1, "column": 0 },
+      "health": 5,
+      "hasAttacked": false,
+      "hasMoved": false,
+      "exhausted": true,
+      "statuses": {},
+      "untilEndOfTurn": {},
+      "staticModifiers": [],
+      "counters": {},
+      "initialKeywords": {},
+      "isDying": false
+    },
+    {
+      "id": "pack_of_wolves-7999cc90-aaf5-4b5f-ad74-07a004656f96",
+      "name": "Pack of Wolves",
+      "imageFileName": "pack_of_wolves",
+      "type": "unit",
+      "cost": 3,
+      "colors": [{ "color": "green", "count": 2 }],
+      "power": 3,
+      "maxHealth": 3,
+      "retaliate": 1,
+      "unitTypes": ["beast"],
+      "ownerPlayerId": 0,
+      "instanceId": "b53eabc7-6737-4c98-a1e8-f82f8e6e5062",
+      "position": { "row": 3, "column": 1 },
+      "health": 3,
+      "hasAttacked": false,
+      "hasMoved": false,
+      "exhausted": true,
+      "statuses": {},
+      "untilEndOfTurn": {},
+      "staticModifiers": [],
+      "counters": {},
+      "initialKeywords": {},
+      "isDying": false
+    }
+  ],
+  "aiState": { "strategy": "Defend", "goals": [], "dismissedCards": {} }
+}

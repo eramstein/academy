@@ -455,6 +455,7 @@ function rowFaceDamage(attackers: Swing[], blockers: Wall[], land: number | null
   const pool = attackers.map((attacker) => ({ ...attacker }));
   const line = blockers.map((blocker) => ({ ...blocker }));
   let landHp = land;
+  let face = 0;
   while (line.length > 0) {
     const front = line[0];
     let best = -1;
@@ -475,12 +476,14 @@ function rowFaceDamage(attackers: Swing[], blockers: Wall[], land: number | null
         line[0].health -= excess;
         if (line[0].health <= 0) line.shift();
       } else if (landHp !== null) {
-        landHp -= excess;
-        if (landHp <= 0) landHp = null;
+        // Standing land soaks; overflow past a raze hits face (ruined land is not a blocker).
+        if (excess > landHp) face += excess - landHp;
+        landHp = excess >= landHp ? null : landHp - excess;
+      } else {
+        face += excess;
       }
     }
   }
-  let face = 0;
   while (landHp !== null && pool.length > 0) {
     let finisher = -1;
     let finisherPower = Infinity;

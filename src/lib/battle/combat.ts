@@ -101,12 +101,12 @@ export function attackUnit(unit: UnitDeployed, target: UnitDeployed) {
     if (!wasDestroyed && attackedUnit.retaliate && !unit.keywords?.ranged) {
       damageUnit(unit, attackedUnit.retaliate, true);
     }
-    if (excessDamage && unit.keywords?.trample) {
+    if (excessDamage > 0 && unit.keywords?.trample) {
       const nextUnit = getClosestBlocker(unit);
       if (nextUnit) {
         damageUnit(nextUnit, excessDamage);
       } else {
-        damageLand(bs.players[attackedUnit.ownerPlayerId].lands[unit.position.row], excessDamage);
+        spillTramplePastUnits(attackedUnit.ownerPlayerId, unit.position.row, excessDamage);
       }
     }
   });
@@ -114,17 +114,34 @@ export function attackUnit(unit: UnitDeployed, target: UnitDeployed) {
   recordUnitHasAttacked(unit);
 }
 
+/** Ruined lands are not blockers: leftover trample hits the player, same as an open lane. */
+function spillTramplePastUnits(ownerPlayerId: number, row: number, excessDamage: number) {
+  const owner = bs.players[ownerPlayerId];
+  const land = owner.lands.find((entry) => entry.position === row);
+  if (land && !land.isRuined && land.health > 0) {
+    const healthBefore = land.health;
+    damageLand(land, excessDamage);
+    const leftover = excessDamage - healthBefore;
+    if (leftover > 0) {
+      damagePlayer(owner, leftover);
+    }
+    return;
+  }
+  damagePlayer(owner, excessDamage);
+}
+
 export function attackLand(unit: UnitDeployed, target: Land) {
   if (!isValidTarget(unit, target)) {
     throw new Error('Invalid attack target');
   }
   useRage(unit);
+  const healthBefore = target.health;
   const wasDestroyed = damageLand(target, unit.power);
   if (!wasDestroyed && target.retaliate) {
     damageUnit(unit, target.retaliate);
   }
-  const excessDamage = unit.power - target.health;
-  if (excessDamage && unit.keywords?.trample) {
+  const excessDamage = unit.power - healthBefore;
+  if (excessDamage > 0 && unit.keywords?.trample) {
     damagePlayer(bs.players[target.ownerPlayerId], excessDamage);
   }
   onCombatResolution(unit, target);
