@@ -1,14 +1,17 @@
 <script lang="ts">
   import { bs, gs } from '../_state';
+  import { getTableImagePath } from '../_utils/asset-paths';
   import Battle from './battle/Battle.svelte';
   import ConsoleCommand from './ConsoleCommand.svelte';
   import ModalHost from './ModalHost.svelte';
   import Sim from './sim/Sim.svelte';
   import Toast from './Toast.svelte';
+
+  const tablePath = getTableImagePath();
 </script>
 
 <ModalHost />
-<div class="main">
+<div class="main" style="--table: url('{tablePath}');">
   <div class="scene-container">
     {#if gs.ongoingBattle && bs.turn > 0}
       <Battle />
@@ -32,11 +35,14 @@
     position: relative;
     width: 100%;
     height: 100%;
+    background: var(--color-wood) var(--table) center / cover;
   }
 
   .scene-container {
     width: 100%;
+    max-width: 1900px;
     height: 100%;
+    margin-inline: auto;
   }
 
   .tooltip-portal {

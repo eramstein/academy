@@ -36,7 +36,6 @@
     font-family: var(--font-narrative);
     display: flex;
     flex-direction: row;
-    background: var(--color-wood) var(--table) center / cover;
   }
 
   .current-view {
