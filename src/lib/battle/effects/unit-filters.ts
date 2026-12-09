@@ -37,9 +37,8 @@ export interface UnitFilterArgs {
 }
 
 export function filterUnits(filterArgs: UnitFilterArgs): UnitDeployed[] {
-  if (filterArgs.all) {
-    return bs.units;
-  }
+  // `all` means the whole board is eligible. Other flags still narrow that set,
+  // and excludeSelf still removes the reference unit.
   if (filterArgs.self && filterArgs.unit) {
     return [filterArgs.unit];
   }
@@ -105,44 +104,216 @@ export function filterUnits(filterArgs: UnitFilterArgs): UnitDeployed[] {
   return validUnits;
 }
 
-export function getRangeLabel(filterArgs: UnitFilterArgs) {
-  const labels = [];
-  if (filterArgs.all) {
-    labels.push('all units');
+export type UnitPhraseOptions = {
+  /** Chosen target the filter is measured from, e.g. "target unit". */
+  anchor?: string;
+  /**
+   * each — every matching unit.
+   * one — a single matching unit, for trigger text.
+   * random — one random matching unit.
+   * A number — that many random matching units.
+   */
+  pick?: 'each' | 'one' | 'random' | number;
+  /** addSelf on an effect includes both; on a trigger it matches either. */
+  includeSelf?: 'and' | 'or';
+};
+
+const PLURAL_TYPES: Record<string, string> = {
+  elf: 'elves',
+  dwarf: 'dwarves',
+  undead: 'undead',
+};
+
+function readableName(key: string): string {
+  return key.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+}
+
+function pluralize(word: string): string {
+  const lower = word.toLowerCase();
+  if (PLURAL_TYPES[lower]) {
+    return PLURAL_TYPES[lower];
   }
-  if (filterArgs.sameRow) {
-    labels.push('same row');
+  if (lower.endsWith('s')) {
+    return lower;
   }
-  if (filterArgs.sameColumn) {
-    labels.push('same column');
+  return `${lower}s`;
+}
+
+function indefinite(noun: string): string {
+  // "unit" starts with a vowel letter but takes "a".
+  if (/^uni/i.test(noun)) {
+    return 'a';
   }
-  if (filterArgs.adjacent) {
-    labels.push('adjacent');
+  return /^[aeiou]/i.test(noun) ? 'an' : 'a';
+}
+
+function hasNarrowing(filter: UnitFilterArgs): boolean {
+  return !!(
+    filter.sameRow ||
+    filter.sameColumn ||
+    filter.allies ||
+    filter.ennemies ||
+    filter.adjacent ||
+    filter.inFrontOf ||
+    filter.unitType ||
+    filter.hasKeyword ||
+    filter.hasStatus
+  );
+}
+
+function traitPhrase(filter: UnitFilterArgs): string {
+  const traits: string[] = [];
+  if (filter.hasKeyword) {
+    traits.push(`with ${readableName(String(filter.hasKeyword))}`);
   }
-  if (filterArgs.allies) {
-    labels.push('allies');
+  if (filter.hasStatus === 'any') {
+    traits.push('with a status');
+  } else if (filter.hasStatus) {
+    traits.push(`with ${readableName(String(filter.hasStatus))}`);
   }
-  if (filterArgs.ennemies) {
-    labels.push('enemies');
+  return traits.join(' and ');
+}
+
+function placePhrase(filter: UnitFilterArgs, anchor?: string): string {
+  const asAnchor = anchor ? ` as ${anchor}` : '';
+  if (filter.sameRow && filter.sameColumn) {
+    return `in the same row and column${asAnchor}`;
   }
-  if (filterArgs.inFrontOf) {
-    labels.push('in front of');
+  if (filter.sameRow) {
+    return `in the same row${asAnchor}`;
   }
-  if (filterArgs.unitType) {
-    labels.push('with ' + filterArgs.unitType);
+  if (filter.sameColumn) {
+    return `in the same column${asAnchor}`;
   }
-  if (filterArgs.hasKeyword) {
-    labels.push('has ' + filterArgs.hasKeyword);
+  if (filter.adjacent && anchor) {
+    return `adjacent to ${anchor}`;
   }
-  if (filterArgs.hasStatus) {
-    labels.push(
-      filterArgs.hasStatus === 'any' ? 'has a status' : 'has ' + filterArgs.hasStatus
-    );
+  return '';
+}
+
+function quantify(noun: string, pick: UnitPhraseOptions['pick'], other: boolean): string {
+  if (pick === 'one') {
+    if (other) {
+      return `another ${noun.replace(/^other\s+/, '')}`;
+    }
+    return `${indefinite(noun)} ${noun}`;
   }
-  if (filterArgs.excludeSelf) {
-    labels.push('(others)');
+  if (pick === 'random') {
+    if (other) {
+      return `another random ${noun.replace(/^other\s+/, '')}`;
+    }
+    return `a random ${noun}`;
   }
-  return labels.length > 0 ? `Range: ${labels.join(' ')}.` : '';
+  if (typeof pick === 'number') {
+    if (other) {
+      return `${pick} other random ${noun.replace(/^other\s+/, '')}`;
+    }
+    return `${pick} random ${noun}`;
+  }
+  return `each ${noun}`;
+}
+
+function includeReference(
+  phrase: string,
+  filter: UnitFilterArgs,
+  options: UnitPhraseOptions
+): string {
+  const alreadyIncluded =
+    !filter.excludeSelf &&
+    !filter.adjacent &&
+    !filter.ennemies &&
+    !filter.inFrontOf &&
+    (filter.all || filter.allies || !hasNarrowing(filter));
+  if (alreadyIncluded) {
+    return phrase;
+  }
+  const glue = options.includeSelf === 'or' ? 'or' : 'and';
+  const ref = options.anchor ?? 'this unit';
+  const rest = options.anchor ? phrase.split(options.anchor).join('it') : phrase;
+  return `${ref} ${glue} ${rest}`;
+}
+
+/** Noun phrase for the units a filter selects, e.g. "each adjacent allied beast". */
+export function describeUnits(
+  filter: UnitFilterArgs,
+  options: UnitPhraseOptions = {}
+): string {
+  if (filter.self) {
+    return 'this unit';
+  }
+  if (filter.addSelf) {
+    return includeReference(describeUnits({ ...filter, addSelf: false }, options), filter, options);
+  }
+
+  const pick = options.pick ?? 'each';
+  const anchor = options.anchor;
+  const trait = traitPhrase(filter);
+  const plural = typeof pick === 'number';
+
+  if (filter.inFrontOf && !filter.adjacent && !filter.sameRow && !filter.sameColumn) {
+    const type = filter.unitType ? String(filter.unitType).toLowerCase() : '';
+    const kind = type ? `enemy ${type}` : 'enemy';
+    const of = anchor ? ` of ${anchor}` : '';
+    const phrase = `the closest ${kind} in front${of}`;
+    return trait ? `${phrase} ${trait}` : phrase;
+  }
+
+  if (!hasNarrowing(filter)) {
+    const noun = plural ? 'units' : 'unit';
+    const described = filter.excludeSelf ? `other ${noun}` : noun;
+    return quantify(described, pick, !!filter.excludeSelf && !plural);
+  }
+
+  const side = filter.allies ? 'allied' : filter.ennemies ? 'enemy' : '';
+  const type = filter.unitType ? String(filter.unitType).toLowerCase() : '';
+  const head = type || (side === 'enemy' ? 'enemy' : 'unit');
+  const sideWord = side === 'enemy' && head === 'enemy' ? '' : side;
+  const adjectives = [
+    filter.excludeSelf ? 'other' : '',
+    filter.adjacent && !anchor ? 'adjacent' : '',
+    sideWord,
+  ].filter((part) => part.length > 0);
+  const noun = [...adjectives, plural ? pluralize(head) : head].join(' ');
+  const place = placePhrase(filter, anchor);
+  const described = [quantify(noun, pick, !!filter.excludeSelf && !plural), trait, place]
+    .filter((part) => part.length > 0)
+    .join(' ');
+  return described;
+}
+
+/**
+ * A sentence for when an ability's trigger range is narrower than the trigger name.
+ * Self ranges stay empty: "On Death" already means this unit.
+ */
+export function getRangeLabel(filterArgs: UnitFilterArgs, triggerType?: string): string {
+  if (!filterArgs || filterArgs.self) {
+    return '';
+  }
+  const who = describeUnits(filterArgs, { pick: 'one', includeSelf: 'or' });
+  const event = triggerEvent(triggerType);
+  if (!event) {
+    return `When ${who} causes this.`;
+  }
+  return `When ${who} ${event}.`;
+}
+
+function triggerEvent(triggerType: string | undefined): string | undefined {
+  const key = (triggerType ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const events: Record<string, string> = {
+    'on death': 'dies',
+    'on deploy': 'is deployed',
+    'after moving': 'moves',
+    'before moving': 'is about to move',
+    'after combat': 'attacks',
+    'before damage': 'is about to take damage',
+    'on reach': 'reaches the opposing side',
+    'on turn start': 'starts a turn',
+    'on card drawn': 'draws a card',
+    'on land destroyed': 'is destroyed',
+    static: 'is on the board',
+    activated: 'is activated',
+  };
+  return events[key];
 }
 
 // helper function to loop units.

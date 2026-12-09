@@ -2,6 +2,7 @@
   import { getAssetPath, getCardImagePath } from '@lib/_utils/asset-paths';
   import { CardColor, CardType, UnitType } from '../../_model/enums-battle';
   import type { CardTemplate, Land, SpellCard } from '../../_model/model-battle';
+  import { getRangeLabel } from '../../battle/effects';
   import { DataEffectTemplates } from '../../battle/effects/effect-templates';
   import { KEYWORD_TOOLTIPS } from '../_helpers/keywordTooltips';
   import { TRIGGER_ICONS } from '../_helpers/triggerIcons';
@@ -75,7 +76,10 @@
 
   // Get full ability text
   function getAbilityText(ability: any) {
-    let label = ability.trigger.type + ': ';
+    const rangeLabel = ability.trigger?.range
+      ? getRangeLabel(ability.trigger.range, ability.trigger.type)
+      : '';
+    let label = rangeLabel ? `${rangeLabel} ` : '';
     ability.actions.forEach((action: any) => {
       label +=
         DataEffectTemplates[action.effect.name](action.effect.args).label(action.targets || []) +

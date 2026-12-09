@@ -176,21 +176,19 @@ export const DataEffectTemplates: Record<
       const dealt = described.number !== undefined ? String(described.number) : amount;
       if (affected.self) {
         if (described.equalTo) {
-          return sentence(`Takes damage ${described.equalTo}`, affected.range);
+          return sentence(`This unit takes damage ${described.equalTo}`);
         }
-        return sentence(`Takes ${dealt} damage`, affected.range);
+        return sentence(`This unit takes ${dealt} damage`);
       }
       if (described.equalTo) {
         return sentence(
           affected.phrase
             ? `Deal damage ${described.equalTo} to ${affected.phrase}`
-            : `Deal damage ${described.equalTo}`,
-          affected.range
+            : `Deal damage ${described.equalTo}`
         );
       }
       return sentence(
-        affected.phrase ? `Deal ${dealt} damage to ${affected.phrase}` : `Deal ${dealt} damage`,
-        affected.range
+        affected.phrase ? `Deal ${dealt} damage to ${affected.phrase}` : `Deal ${dealt} damage`
       );
     },
   }),
@@ -213,11 +211,10 @@ export const DataEffectTemplates: Record<
       const affected = affectedPhrase(targets, { range });
       const healthText = described.equalTo ? `health ${described.equalTo}` : `${amount} health`;
       if (affected.self) {
-        return sentence(`Restore ${healthText}`, affected.range);
+        return sentence(`Restore ${healthText} to this unit`);
       }
       return sentence(
-        affected.phrase ? `Restore ${healthText} to ${affected.phrase}` : `Restore ${healthText}`,
-        affected.range
+        affected.phrase ? `Restore ${healthText} to ${affected.phrase}` : `Restore ${healthText}`
       );
     },
   }),
@@ -262,7 +259,7 @@ export const DataEffectTemplates: Record<
           : affected.phrase
             ? `Multiply ${counter}s on ${affected.phrase} by ${factor}`
             : `Multiply ${counter}s by ${factor}`;
-        return sentence(body, affected.range);
+        return sentence(body);
       }
       const plural = described.equalTo || described.number !== 1;
       const counters = `${counter}${plural ? 's' : ''}`;
@@ -270,11 +267,10 @@ export const DataEffectTemplates: Record<
         ? `${counters} ${described.equalTo}`
         : `${described.number ?? counterValue} ${counters}`;
       if (affected.self) {
-        return sentence(`Gets ${amount}`, affected.range);
+        return sentence(`This unit gets ${amount}`);
       }
       return sentence(
-        affected.phrase ? `Add ${amount} to ${affected.phrase}` : `Add ${amount}`,
-        affected.range
+        affected.phrase ? `Add ${amount} to ${affected.phrase}` : `Add ${amount}`
       );
     },
   }),
@@ -323,7 +319,7 @@ export const DataEffectTemplates: Record<
         statFragment('retaliate', retaliate, dynamicValue),
       ].filter((part): part is string => !!part);
       const change = parts.length > 0 ? joinList(parts) : 'no stats';
-      return sentence(getsClause(affected.phrase, change, affected.self), affected.range);
+      return sentence(getsClause(affected.phrase, change, affected.self));
     },
   }),
   staticKeyword: ({
@@ -357,15 +353,15 @@ export const DataEffectTemplates: Record<
     label: (targets: TargetDefinition[]) => {
       const affected = affectedPhrase(targets, { fromTriggerParam, range });
       const name = words(keyword);
-      const value =
-        typeof keyWordValue === 'number' ? ` ${keyWordValue > 0 ? '+' : ''}${keyWordValue}` : '';
-      const keywordText = `${name}${value}`;
+      const keywordText =
+        typeof keyWordValue === 'number'
+          ? `${keyWordValue > 0 ? '+' : ''}${keyWordValue} ${name}`
+          : name;
       if (affected.self) {
-        return sentence(`Gets ${keywordText}`, affected.range);
+        return sentence(`This unit gets ${keywordText}`);
       }
       return sentence(
-        affected.phrase ? `Give ${keywordText} to ${affected.phrase}` : `Give ${keywordText}`,
-        affected.range
+        affected.phrase ? `Give ${keywordText} to ${affected.phrase}` : `Give ${keywordText}`
       );
     },
   }),
@@ -400,10 +396,7 @@ export const DataEffectTemplates: Record<
     label: (targets: TargetDefinition[]) => {
       const affected = affectedPhrase(targets, { range });
       const bonus = describeTemporaryBonus(effect, dynamicValue, dynamicEffectType);
-      return sentence(
-        `${getsClause(affected.phrase, bonus, affected.self)} until end of turn`,
-        affected.range
-      );
+      return sentence(`${getsClause(affected.phrase, bonus, affected.self)} until end of turn`);
     },
   }),
   untapPlayer: () => ({
@@ -444,13 +437,12 @@ export const DataEffectTemplates: Record<
       const affected = affectedPhrase(targets, { fromTriggerParam, range });
       const turns = `${duration} turn${Number(duration) === 1 ? '' : 's'}`;
       if (affected.self) {
-        return sentence(`Apply ${statusType} for ${turns}`, affected.range);
+        return sentence(`Apply ${statusType} to this unit for ${turns}`);
       }
       return sentence(
         affected.phrase
           ? `Apply ${statusType} to ${affected.phrase} for ${turns}`
-          : `Apply ${statusType} for ${turns}`,
-        affected.range
+          : `Apply ${statusType} for ${turns}`
       );
     },
   }),
@@ -568,10 +560,9 @@ export const DataEffectTemplates: Record<
     },
     label: (targets: TargetDefinition[]) => {
       const affected = affectedPhrase(targets, { range });
-      const where = affected.self ? 'this unit' : (affected.phrase ?? 'units in range');
+      const where = affected.self ? 'this unit' : (affected.phrase ?? 'each unit');
       return sentence(
-        `Convert all ${fromCounterType} counters on ${where} into ${toCounterType} counters`,
-        affected.range
+        `Convert all ${fromCounterType} counters on ${where} into ${toCounterType} counters`
       );
     },
   }),
@@ -599,12 +590,9 @@ export const DataEffectTemplates: Record<
     label: (targets: TargetDefinition[]) => {
       const affected = affectedPhrase(targets, { range });
       if (affected.self) {
-        return sentence('Destroy this unit', affected.range);
+        return sentence('Destroy this unit');
       }
-      return sentence(
-        affected.phrase ? `Destroy ${affected.phrase}` : 'Destroy units in range',
-        affected.range
-      );
+      return sentence(affected.phrase ? `Destroy ${affected.phrase}` : 'Destroy each unit');
     },
   }),
   bounceUnit: ({ range }: { range?: UnitFilterArgs }) => ({
@@ -625,10 +613,10 @@ export const DataEffectTemplates: Record<
     label: (targets: TargetDefinition[]) => {
       const affected = affectedPhrase(targets, { range });
       if (affected.self) {
-        return sentence("Return this unit to its owner's hand", affected.range);
+        return sentence("Return this unit to its owner's hand");
       }
       const owners = isPluralTarget(affected.phrase) ? "their owners' hands" : "its owner's hand";
-      return sentence(`Return ${affected.phrase ?? 'units in range'} to ${owners}`, affected.range);
+      return sentence(`Return ${affected.phrase ?? 'each unit'} to ${owners}`);
     },
   }),
   fortifyLand: ({ amount }: { amount: number }) => ({
@@ -663,12 +651,9 @@ export const DataEffectTemplates: Record<
     label: (targets: TargetDefinition[]) => {
       const affected = affectedPhrase(targets, { range });
       if (affected.self) {
-        return sentence('Refresh this unit', affected.range);
+        return sentence('Refresh this unit');
       }
-      return sentence(
-        affected.phrase ? `Refresh ${affected.phrase}` : 'Refresh units in range',
-        affected.range
-      );
+      return sentence(affected.phrase ? `Refresh ${affected.phrase}` : 'Refresh each unit');
     },
   }),
   forceMoveUnit: () => ({

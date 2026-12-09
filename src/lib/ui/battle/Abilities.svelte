@@ -27,7 +27,10 @@
   function getAbilityText(ability: Ability) {
     let label = ability.trigger.type + ': ';
     if (ability.trigger.range) {
-      label += getRangeLabel(ability.trigger.range) + ' ';
+      const rangeLabel = getRangeLabel(ability.trigger.range, ability.trigger.type);
+      if (rangeLabel) {
+        label += rangeLabel + ' ';
+      }
     }
     ability.actions.forEach((action) => {
       label +=

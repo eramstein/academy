@@ -86,7 +86,7 @@
     if (ability.exhausts) trigger += ' ↻';
     const parts = [
       trigger,
-      ability.trigger.range ? getRangeLabel(ability.trigger.range) : '',
+      ability.trigger.range ? getRangeLabel(ability.trigger.range, ability.trigger.type) : '',
       ...ability.actions.map((action) => actionLabel(action)),
     ].filter((part) => part.trim().length > 0);
     return parts.join(' · ');

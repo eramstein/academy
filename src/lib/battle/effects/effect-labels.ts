@@ -1,6 +1,6 @@
 import type { TargetDefinition, UnitEndOfTurnEffects } from '@/lib/_model/model-battle';
 import { getTargetLabel } from '../target';
-import { getRangeLabel, type UnitFilterArgs } from './unit-filters';
+import { describeUnits, type UnitFilterArgs } from './unit-filters';
 
 export type Amount = number | string | undefined;
 
@@ -18,11 +18,9 @@ export function joinList(parts: string[]): string {
   return `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}`;
 }
 
-export function sentence(text: string, range?: UnitFilterArgs): string {
+export function sentence(text: string): string {
   const body = text.trim().replace(/\s+/g, ' ');
-  const ended = /[.!?]$/.test(body) ? body : `${body}.`;
-  const rangeLabel = range ? getRangeLabel(range) : '';
-  return rangeLabel ? `${ended} ${rangeLabel}` : ended;
+  return /[.!?]$/.test(body) ? body : `${body}.`;
 }
 
 export function targetNoun(target: TargetDefinition | undefined): string {
@@ -58,19 +56,63 @@ export function countedCards(count: number | string | undefined): string {
   return n === 1 ? '1 card' : `${n} cards`;
 }
 
-function dynamicValueLabel(dynamicValue: unknown): string | undefined {
-  if (typeof dynamicValue === 'string' && dynamicValue) {
-    return dynamicValue;
+function scaleDynamicLabel(label: string, multiplier: number): string {
+  if (!multiplier || multiplier === 1) {
+    return label;
   }
-  if (
+  if (multiplier === 2) {
+    return `twice ${label}`;
+  }
+  return `${multiplier} times ${label}`;
+}
+
+function pluralType(type: string): string {
+  const lower = type.toLowerCase();
+  if (lower === 'elf') return 'elves';
+  if (lower === 'dwarf') return 'dwarves';
+  if (lower === 'undead') return 'undead';
+  if (lower.endsWith('s')) return lower;
+  return `${lower}s`;
+}
+
+function dynamicValueLabel(dynamicValue: unknown): string | undefined {
+  let value: string | undefined;
+  let unitType: string | undefined;
+  if (typeof dynamicValue === 'string' && dynamicValue) {
+    value = dynamicValue;
+  } else if (
     dynamicValue &&
     typeof dynamicValue === 'object' &&
     'value' in dynamicValue &&
     typeof (dynamicValue as { value: unknown }).value === 'string'
   ) {
-    return (dynamicValue as { value: string }).value;
+    value = (dynamicValue as { value: string }).value;
+    const args = (dynamicValue as { args?: { unitType?: unknown } }).args;
+    if (typeof args?.unitType === 'string' && args.unitType) {
+      unitType = args.unitType;
+    }
   }
-  return undefined;
+  if (!value) {
+    return undefined;
+  }
+  value = value.replaceAll('ennemies', 'enemies').replaceAll('ennemy', 'enemy');
+  if (value === 'max health' || value === 'retaliate') {
+    return `its ${value}`;
+  }
+  let counted = value;
+  if (unitType) {
+    const type = pluralType(unitType);
+    if (value === 'allied units') {
+      counted = `allied ${type}`;
+    } else if (value === 'enemy units' || value === 'enemies') {
+      counted = `enemy ${type}`;
+    } else if (value === 'units') {
+      counted = type;
+    } else {
+      counted = `${value} that are ${type}`;
+    }
+  }
+  return `the number of ${counted}`;
 }
 
 /** Numeric args are sometimes replaced with phrases like "equal to its energy" by effect primers. */
@@ -95,8 +137,7 @@ export function describeAmount(
     const dynamicLabel = dynamicKey
       .replaceAll('ennemies', 'enemies')
       .replaceAll('ennemy', 'enemy');
-    const value =
-      !multiplier || multiplier === 1 ? dynamicLabel : `${dynamicLabel} × ${multiplier}`;
+    const value = scaleDynamicLabel(dynamicLabel, multiplier);
     return { equalTo: `equal to ${value}` };
   }
   if (typeof amount === 'number') {
@@ -112,35 +153,41 @@ export function affectedPhrase(
     range?: UnitFilterArgs;
     randomTargets?: number;
   } = {}
-): { self: boolean; phrase?: string; range?: UnitFilterArgs } {
+): { self: boolean; phrase?: string } {
   const range = options.fromTriggerParam ? undefined : options.range;
+  const anchor = targets[0] && range && !range.self ? targetNoun(targets[0]) : undefined;
   if (options.randomTargets) {
     const n = options.randomTargets;
-    const who = n === 1 ? 'a random unit' : `${n} random units`;
-    if (targets[0] && range && !range.self) {
-      return { self: false, phrase: `${who} in range of ${targetNoun(targets[0])}`, range };
+    if (range && !range.self) {
+      return {
+        self: false,
+        phrase: describeUnits(range, {
+          anchor,
+          pick: n === 1 ? 'random' : n,
+          includeSelf: 'and',
+        }),
+      };
     }
     if (targets[0]) {
       const noun = targetNoun({ ...targets[0], count: n }).replace(/\btarget\b/g, 'random');
       const phrase = /^\d/.test(noun) || noun.startsWith('a ') ? noun : `a ${noun}`;
-      return { self: false, phrase, range };
+      return { self: false, phrase };
     }
-    return { self: false, phrase: who, range };
+    return { self: false, phrase: n === 1 ? 'a random unit' : `${n} random units` };
   }
   if (options.fromTriggerParam) {
     return { self: false, phrase: triggerUnitName(options.fromTriggerParam) };
   }
-  if (targets[0]) {
-    const noun = targetNoun(targets[0]);
-    if (range && !range.self) {
-      return { self: false, phrase: `units in range of ${noun}`, range };
-    }
-    return { self: false, phrase: noun, range };
-  }
   if (!range || range.self) {
-    return { self: true, range };
+    if (targets[0]) {
+      return { self: false, phrase: targetNoun(targets[0]) };
+    }
+    return { self: true };
   }
-  return { self: false, phrase: 'units in range', range };
+  return {
+    self: false,
+    phrase: describeUnits(range, { anchor, includeSelf: 'and' }),
+  };
 }
 
 export function cap(text: string): string {
@@ -151,14 +198,26 @@ export function isPluralTarget(phrase: string | undefined): boolean {
   if (!phrase) {
     return false;
   }
-  return /^\d+\s/.test(phrase) || /\b(units|allies|enemies|cards|lands|cells)\b/.test(phrase);
+  if (/\band\b/.test(phrase)) {
+    return true;
+  }
+  const counted = phrase.match(/^(\d+)\s/);
+  if (counted) {
+    return Number(counted[1]) !== 1;
+  }
+  if (/^(each|another|a|an|the|this)\b/.test(phrase)) {
+    return false;
+  }
+  return /\b(units|allies|enemies|beasts|buildings|humans|plants|constructs|elves|dwarves|spirits|cards|lands|cells)\b/.test(
+    phrase
+  );
 }
 
 export function getsClause(phrase: string | undefined, change: string, self: boolean): string {
   if (self) {
-    return `Gets ${change}`;
+    return `This unit gets ${change}`;
   }
-  const subject = cap(phrase ?? 'units');
+  const subject = cap(phrase ?? 'each unit');
   const verb = isPluralTarget(phrase) ? 'get' : 'gets';
   return `${subject} ${verb} ${change}`;
 }
@@ -350,7 +409,7 @@ export function combineEffectLabels(labels: string[]): string {
 
   let body: string;
   if (sharedKey === '__self__') {
-    body = `Gets ${joinList(pieces.map((piece) => piece.benefit))}`;
+    body = `This unit gets ${joinList(pieces.map((piece) => piece.benefit))}`;
   } else if (allGrantOrGets || sameVerb) {
     const lead =
       pieces.find((piece) => GRANT_VERBS.has(piece.verb.toLowerCase())) ?? pieces[0];
