@@ -8,18 +8,49 @@
     type ScheduledActivity,
   } from '@/lib/_model';
   import { gs } from '@/lib/_state/main.svelte';
-  import { getAssetPath, getUiIconPath } from '@/lib/_utils/asset-paths';
-  import CharacterPortrait from '../characters/CharacterPortrait.svelte';
+  import { getUiIconPath } from '@/lib/_utils/asset-paths';
   import { titleWord } from '../labels';
   import { placeName } from '../names';
   import { periodIconPath } from '../period-icon';
-  import League from './League.svelte';
 
   const dayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   const periods = [DayPeriod.Morning, DayPeriod.Afternoon, DayPeriod.Evening];
-  const maxPortraits = 3;
 
-  const flourishPath = getAssetPath('images/ui/decorations/page-flourish.svg');
+  type SlotWhen = 'past' | 'now' | 'future';
+  type ActivityTone =
+    | 'artificery'
+    | 'enchanting'
+    | 'social'
+    | 'date'
+    | 'study'
+    | 'work'
+    | 'training'
+    | 'ceremony'
+    | 'event';
+
+  const TONE_ORDER: ActivityTone[] = [
+    'artificery',
+    'enchanting',
+    'social',
+    'date',
+    'study',
+    'work',
+    'training',
+    'ceremony',
+    'event',
+  ];
+
+  const TONE_LABEL: Record<ActivityTone, string> = {
+    artificery: 'Artificery',
+    enchanting: 'Enchanting',
+    social: 'Social',
+    date: 'Date',
+    study: 'Study',
+    work: 'Work',
+    training: 'Training',
+    ceremony: 'Ceremony',
+    event: 'Event',
+  };
 
   /** Weeks relative to the current game week's Monday. */
   let weekOffset = $state(0);
@@ -28,6 +59,26 @@
   function mondayOfWeek(day: number): number {
     const dow = ((day % 7) + 7) % 7; // 0=Sun, 1=Mon, … 6=Sat
     return dow === 0 ? day - 6 : day - (dow - 1);
+  }
+
+  function roman(value: number): string {
+    if (value < 1 || value > 40) return String(value);
+    const digits: [number, string][] = [
+      [10, 'X'],
+      [9, 'IX'],
+      [5, 'V'],
+      [4, 'IV'],
+      [1, 'I'],
+    ];
+    let rest = value;
+    let out = '';
+    for (const [amount, glyph] of digits) {
+      while (rest >= amount) {
+        out += glyph;
+        rest -= amount;
+      }
+    }
+    return out;
   }
 
   function activityTitle(activity: ScheduledActivity): string {
@@ -66,15 +117,47 @@
     }
   }
 
-  /** Drop a leading class name so "Artificery" / "Artificery Class Room" reads as a room line. */
+  function activityTone(activity: ScheduledActivity): ActivityTone {
+    if (isClassActivity(activity)) {
+      return activity.classType === ClassType.Enchanting ? 'enchanting' : 'artificery';
+    }
+    switch (activity.type) {
+      case ActivityType.Social:
+      case ActivityType.Hangout:
+        return 'social';
+      case ActivityType.Date:
+        return 'date';
+      case ActivityType.Study:
+      case ActivityType.Exam:
+        return 'study';
+      case ActivityType.Work:
+        return 'work';
+      case ActivityType.Training:
+      case ActivityType.Sports:
+      case ActivityType.Adventure:
+        return 'training';
+      case ActivityType.Tournament:
+      case ActivityType.LeagueCeremony:
+        return 'ceremony';
+      default:
+        return 'event';
+    }
+  }
+
+  /** Gatherings read richer than a routine class or chore. */
+  function isSpecial(activity: ScheduledActivity): boolean {
+    const tone = activityTone(activity);
+    return tone === 'social' || tone === 'date' || tone === 'ceremony' || tone === 'event';
+  }
+
+  /** Drop a leading class name so "Artificery Classroom" reads as a room line. */
   function placeLabel(activity: ScheduledActivity): string {
     const place = placeName(activity.placeKey);
     const title = activityTitle(activity);
-    if (place.toLowerCase().startsWith(title.toLowerCase())) {
-      const rest = place.slice(title.length).trim();
-      if (rest) return rest;
-    }
-    return place;
+    const label = place.toLowerCase().startsWith(title.toLowerCase())
+      ? place.slice(title.length).trim() || place
+      : place;
+    return label.replace(/class room/i, 'Classroom');
   }
 
   function participantsOf(activity: ScheduledActivity): Character[] {
@@ -85,6 +168,22 @@
       if (character) people.push(character);
     }
     return people;
+  }
+
+  function companyLabel(people: Character[]): string {
+    if (people.length === 0) return '';
+    if (people.length === 1) return people[0].name;
+    if (people.length === 2) return `${people[0].name} & ${people[1].name}`;
+    return `${people.length} NPCs`;
+  }
+
+  function slotWhen(day: number, period: DayPeriod): SlotWhen {
+    if (day < gs.time.day) return 'past';
+    if (day > gs.time.day) return 'future';
+    const delta = periods.indexOf(period) - periods.indexOf(gs.time.period);
+    if (delta < 0) return 'past';
+    if (delta > 0) return 'future';
+    return 'now';
   }
 
   const weekStart = $derived(mondayOfWeek(gs.time.day) + weekOffset * 7);
@@ -102,39 +201,39 @@
       )
     )
   );
+
+  const legend = $derived.by(() => {
+    const present = new Set<ActivityTone>();
+    for (const activity of gs.scheduledActivities) {
+      if (activity.day < weekStart || activity.day > weekEnd) continue;
+      present.add(activityTone(activity));
+    }
+    return TONE_ORDER.filter((tone) => present.has(tone));
+  });
 </script>
 
-<div class="schedule" style="--flourish: url('{flourishPath}')">
+<div class="schedule">
   <header class="mast">
-    {#if canGoPrev}
-      <button
-        type="button"
-        class="nav-btn nav-back"
-        aria-label="Previous week"
-        onclick={() => weekOffset--}
-      >
-        ←
-      </button>
-    {:else}
-      <span class="nav-spacer" aria-hidden="true"></span>
-    {/if}
-
     <div class="title-block">
-      <h2 class="title">
-        <span class="flourish" aria-hidden="true"></span>
-        Academy Schedule
-        <span class="flourish right" aria-hidden="true"></span>
-      </h2>
-      <p class="week-label">
-        <span class="rule" aria-hidden="true"></span>
-        <span>Week {weekNumber} · Days {weekStart}–{weekEnd}</span>
-        <span class="rule right" aria-hidden="true"></span>
-      </p>
+      <h2 class="title">Academy Schedule</h2>
+      <p class="week-label">Week {roman(weekNumber)} · Days {weekStart}–{weekEnd}</p>
     </div>
 
-    <button type="button" class="nav-btn nav-next" onclick={() => weekOffset++}>
-      Next Week →
-    </button>
+    <div class="nav">
+      {#if canGoPrev}
+        <button
+          type="button"
+          class="nav-btn nav-back"
+          aria-label="Previous week"
+          onclick={() => weekOffset--}
+        >
+          ‹
+        </button>
+      {/if}
+      <button type="button" class="nav-btn" onclick={() => weekOffset++}>
+        Next week <span aria-hidden="true">›</span>
+      </button>
+    </div>
   </header>
 
   <div class="board">
@@ -149,70 +248,91 @@
 
     {#each weekDays as day, di (day)}
       {@const isToday = day === gs.time.day}
-      <section class="day" class:today={isToday} aria-current={isToday ? 'date' : undefined}>
+      <section
+        class="day"
+        class:today={isToday}
+        class:past={day < gs.time.day}
+        aria-current={isToday ? 'date' : undefined}
+      >
         <header class="day-head">
           <span class="dow">{dayLabels[di]}</span>
           <span class="num">{day}</span>
           {#if isToday}
-            <span class="day-rule" aria-hidden="true"><i></i></span>
-            <span class="today-ribbon">Today</span>
+            <span class="today-mark">Today</span>
           {/if}
         </header>
 
         {#each periods as period, pi (period)}
           {@const activities = activityGrid[pi][di]}
-          <div class="cell" class:now={isToday && period === gs.time.period}>
-            {#each activities as activity, ai (`${day}-${period}-${ai}`)}
-              {@const people = participantsOf(activity)}
-              <article
-                class="card"
-                class:with-faces={people.length > 0}
-                title="{activityTitle(activity)} — {placeName(activity.placeKey)}"
-              >
-                <div class="card-main">
+          {@const when = slotWhen(day, period)}
+          <div class="cell" class:past={when === 'past'} class:now={when === 'now'}>
+            {#if activities.length === 0}
+              {#if when === 'past'}
+                <span class="dash" aria-label="Nothing scheduled">—</span>
+              {:else}
+                <span class="free">Free time</span>
+              {/if}
+            {:else}
+              {#each activities as activity, ai (`${day}-${period}-${ai}`)}
+                {@const people = participantsOf(activity)}
+                {@const company = companyLabel(people)}
+                {@const special = isSpecial(activity)}
+                <article
+                  class="slot"
+                  class:special
+                  class:past={when === 'past'}
+                  class:now={when === 'now'}
+                  data-tone={activityTone(activity)}
+                  aria-current={when === 'now' ? 'true' : undefined}
+                  title="{activityTitle(activity)} — {placeName(activity.placeKey)}{company
+                    ? ` · ${company}`
+                    : ''}"
+                >
                   <img
-                    class="card-icon"
+                    class="slot-icon"
                     src={getUiIconPath(activityIconName(activity))}
                     alt=""
                     draggable="false"
                   />
-                  <div class="card-copy">
-                    <div class="card-name">{activityTitle(activity)}</div>
-                    <div class="card-place">{placeLabel(activity)}</div>
+                  <div class="slot-copy">
+                    <div class="slot-name">{activityTitle(activity)}</div>
+                    <div class="slot-meta">
+                      {#if when === 'now'}
+                        <span class="now-flag">Now</span>
+                      {/if}
+                      <span class="place">{placeLabel(activity)}</span>
+                      {#if company}
+                        <span class="company">{company}</span>
+                      {/if}
+                    </div>
                   </div>
-                </div>
-                {#if people.length > 0}
-                  <div class="faces" title={people.map((person) => person.name).join(', ')}>
-                    {#each people.slice(0, maxPortraits) as character, fi (character.key)}
-                      <span class="face" style="z-index: {maxPortraits - fi}">
-                        <CharacterPortrait {character} zoom={1.5} />
-                      </span>
-                    {/each}
-                    {#if people.length > maxPortraits}
-                      <span class="face more">+{people.length - maxPortraits}</span>
-                    {/if}
-                  </div>
-                {/if}
-              </article>
-            {:else}
-              <span class="empty-mark" aria-hidden="true"></span>
-            {/each}
+                </article>
+              {/each}
+            {/if}
           </div>
         {/each}
       </section>
     {/each}
   </div>
 
-  <League />
+  {#if legend.length > 0}
+    <ul class="legend">
+      {#each legend as tone (tone)}
+        <li class="legend-item" data-tone={tone}>
+          <i aria-hidden="true"></i>
+          <span>{TONE_LABEL[tone]}</span>
+        </li>
+      {/each}
+    </ul>
+  {/if}
 </div>
 
 <style>
   .schedule {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.35rem;
     width: 100%;
-    max-width: 800px;
     min-width: 0;
     color: var(--color-cream);
     font-family: var(--font-narrative);
@@ -222,61 +342,72 @@
   .schedule,
   .nav-btn,
   .day,
-  .day-head,
   .cell,
-  .card,
-  .period,
-  .face {
+  .slot,
+  .period {
     box-sizing: border-box;
   }
 
   .mast {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    display: flex;
     align-items: center;
-    gap: 0.65rem;
-    margin-top: 0.15rem;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 1rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-brass) 55%, transparent);
   }
 
-  .mast > :first-child {
-    justify-self: start;
+  .title-block {
+    min-width: 0;
   }
 
-  .mast > :last-child {
-    justify-self: end;
+  .title {
+    margin: 0;
+    color: var(--color-golden);
+    font-size: clamp(1.05rem, 4.2cqi, 1.28rem);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
   }
 
-  .nav-spacer {
-    width: 2.3rem;
-    height: 1.85rem;
+  .week-label {
+    margin: 0.18rem 0 0;
+    color: var(--color-muted-label);
+    font-size: 0.84rem;
+    letter-spacing: 0.01em;
+  }
+
+  .nav {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.4rem;
   }
 
   .nav-btn {
-    height: 1.85rem;
+    height: 2rem;
     padding: 0 0.8rem;
-    border: 1px solid var(--color-brass);
-    border-radius: 4px;
-    background: var(--color-data-active);
+    border: 1px solid color-mix(in srgb, var(--color-brass) 85%, var(--color-golden));
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--color-data-active) 80%, transparent);
     color: var(--color-cream);
     font-family: inherit;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
-    box-shadow:
-      inset 0 1px 0 rgba(240, 220, 170, 0.14),
-      0 1px 2px rgba(0, 0, 0, 0.4);
   }
 
   .nav-back {
-    width: 2.3rem;
+    width: 2rem;
     padding: 0;
-    font-size: 1rem;
+    font-size: 1.15rem;
   }
 
   .nav-btn:hover {
-    background: var(--color-data-hover);
     border-color: var(--color-golden);
+    background: var(--color-data-hover);
   }
 
   .nav-btn:focus-visible {
@@ -284,117 +415,53 @@
     outline-offset: 2px;
   }
 
-  .title-block {
-    min-width: 0;
-    text-align: center;
-  }
-
-  .title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    margin: 0;
-    color: var(--color-golden);
-    font-size: clamp(1.05rem, 4.8cqi, 1.5rem);
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    line-height: 1.1;
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
-  }
-
-  .flourish {
-    width: 1.65rem;
-    height: 1.3rem;
-    flex: 0 0 auto;
-    background: var(--color-brass);
-    opacity: 0.92;
-    mask: var(--flourish) center / contain no-repeat;
-    -webkit-mask: var(--flourish) center / contain no-repeat;
-  }
-
-  .flourish.right {
-    transform: scaleX(-1);
-  }
-
-  .week-label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    margin: 0.28rem 0 0;
-    color: var(--color-muted-label);
-    font-size: 0.88rem;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-  }
-
-  .rule {
-    width: 2.8rem;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-brass) 40%, var(--color-brass));
-    opacity: 0.85;
-  }
-
-  .rule.right {
-    background: linear-gradient(90deg, var(--color-brass), var(--color-brass) 60%, transparent);
-  }
-
   .board {
     display: grid;
-    grid-template-columns: 5.25rem repeat(3, minmax(0, 1fr));
-    column-gap: 0.4rem;
-    row-gap: 0.4rem;
+    grid-template-columns: 3.35rem repeat(3, minmax(0, 1fr));
+    column-gap: 0.38rem;
     width: 100%;
-    max-width: 800px;
     min-width: 0;
+  }
+
+  .period {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.62rem 0.2rem 0.35rem;
+  }
+
+  .period-icon {
+    width: 1.05rem;
+    height: 1.05rem;
+    background: var(--icon) center / contain no-repeat;
+  }
+
+  .period-name {
+    color: var(--color-cream);
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    text-transform: capitalize;
+    white-space: nowrap;
   }
 
   .day {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
-    align-items: stretch;
-    min-width: 0;
-  }
-
-  .period {
-    display: flex;
-    flex-direction: row;
     align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    padding: 0.4rem 0.5rem;
-    border: 1px solid color-mix(in srgb, var(--color-brass) 72%, transparent);
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--color-data-active) 72%, transparent);
-  }
-
-  .period-icon {
-    width: 1.7rem;
-    height: 1.7rem;
-    background: var(--icon) center / contain no-repeat;
-  }
-
-  .period-name {
-    color: var(--color-cream);
-    font-size: 0.9rem;
-    letter-spacing: 0.04em;
-    text-transform: capitalize;
-    white-space: nowrap;
+    min-width: 0;
+    padding: 0.48rem 0.15rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-brass) 28%, transparent);
   }
 
   .day.today {
-    z-index: 1;
-    border-radius: 5px;
-    background: color-mix(in srgb, var(--color-golden) 8%, transparent);
-    box-shadow: inset 0 0 0 1px var(--color-golden);
-  }
-
-  .day-head,
-  .cell {
-    position: relative;
-    min-width: 0;
+    margin: 0.16rem 0;
+    padding-right: 0.35rem;
+    padding-left: 0.15rem;
+    border-bottom-color: transparent;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--color-golden) 11%, transparent);
   }
 
   .day-head {
@@ -402,31 +469,14 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.04rem;
-    padding: 0.42rem 0.2rem 0.38rem;
-    border: 1px solid color-mix(in srgb, var(--color-brass) 75%, transparent);
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--color-data-active) 78%, transparent);
+    gap: 0.02rem;
+    min-width: 0;
     text-align: center;
-    box-shadow: inset 0 0 0 1px rgba(175, 142, 103, 0.1);
-  }
-
-  .day:not(.today) .day-head::before,
-  .day:not(.today) .cell::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    z-index: 1;
-    width: 5px;
-    height: 5px;
-    background: var(--color-brass);
-    transform: translate(-50%, -50%) rotate(45deg);
   }
 
   .dow {
     color: var(--color-cream);
-    font-size: 0.76rem;
+    font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     line-height: 1.1;
@@ -434,242 +484,270 @@
   }
 
   .num {
-    color: var(--color-golden);
-    font-size: 1.3rem;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-  }
-
-  .day-rule {
-    display: flex;
-    align-items: center;
-    width: 58%;
-    margin-top: 0.16rem;
-    color: var(--color-brass);
-  }
-
-  .day-rule::before,
-  .day-rule::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.75;
-  }
-
-  .day-rule i {
-    width: 4px;
-    height: 4px;
-    margin: 0 0.18rem;
-    background: currentColor;
-    transform: rotate(45deg);
-  }
-
-  .day.today .day-head {
-    border: none;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .day.today .dow {
-    color: var(--color-golden);
-  }
-
-  .day.today .num {
     color: var(--color-cream);
-    font-size: 1.4rem;
+    font-size: 1.28rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
   }
 
-  .day.today .day-rule {
+  .today-mark {
+    margin-top: 0.08rem;
     color: var(--color-golden);
-  }
-
-  .today-ribbon {
-    margin-top: 0.22rem;
-    padding: 0.12rem 0.78rem 0.14rem;
-    background: var(--color-ink);
-    color: var(--color-golden);
-    font-size: 0.64rem;
+    font-size: 0.58rem;
     font-weight: 700;
     letter-spacing: 0.14em;
-    line-height: 1.35;
+    line-height: 1.2;
     text-transform: uppercase;
-    clip-path: polygon(7% 0, 93% 0, 100% 50%, 93% 100%, 7% 100%, 0 50%);
+  }
+
+  .day.today .dow,
+  .day.today .num {
+    color: var(--color-golden);
+  }
+
+  .day.past .dow,
+  .day.past .num {
+    color: color-mix(in srgb, var(--color-cream) 46%, transparent);
   }
 
   .cell {
     display: flex;
-    min-height: 6.4rem;
+    min-width: 0;
+    min-height: 2.55rem;
     flex-direction: column;
     align-items: stretch;
     justify-content: center;
-    gap: 0.28rem;
-    padding: 0.3rem;
-    border: 1px solid color-mix(in srgb, var(--color-brass) 72%, transparent);
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--color-data-active) 70%, transparent);
-    box-shadow: inset 0 0 0 1px rgba(175, 142, 103, 0.08);
+    gap: 0.32rem;
   }
 
-  .cell:has(.card) {
-    padding: 0;
-    border: none;
-    background: transparent;
-    box-shadow: none;
+  .free,
+  .dash {
+    display: block;
+    text-align: center;
   }
 
-  .cell:has(.card)::before {
-    content: none;
+  .free {
+    color: var(--color-muted-label);
+    font-size: 0.82rem;
+    font-style: italic;
   }
 
-  .cell.now::after {
-    content: '';
-    position: absolute;
-    top: 0.45rem;
-    bottom: 0.45rem;
-    left: 0.12rem;
-    width: 2px;
-    border-radius: 1px;
-    background: var(--color-golden);
+  .dash {
+    color: color-mix(in srgb, var(--color-muted-label) 55%, transparent);
+    font-size: 0.95rem;
   }
 
-  .empty-mark {
-    align-self: center;
-    width: 9px;
-    height: 9px;
-    border: 1px solid var(--color-brass);
-    transform: rotate(45deg);
+  .cell.past .dash {
     opacity: 0.8;
   }
 
-  .card {
-    position: relative;
+  [data-tone='artificery'] {
+    --panel: color-mix(in srgb, var(--color-wood-mid) 58%, var(--color-brass));
+    --swatch: var(--color-brass);
+  }
+
+  [data-tone='enchanting'] {
+    --panel: color-mix(in srgb, var(--color-blue) 22%, var(--color-data-hover));
+    --swatch: color-mix(in srgb, var(--color-blue) 62%, var(--color-cream));
+  }
+
+  [data-tone='social'] {
+    --panel: #453246;
+    --swatch: #b08aaa;
+  }
+
+  [data-tone='date'] {
+    --panel: color-mix(in srgb, var(--color-red) 24%, var(--color-ink));
+    --swatch: color-mix(in srgb, var(--color-red) 58%, var(--color-cream));
+  }
+
+  [data-tone='study'] {
+    --panel: color-mix(in srgb, var(--color-navy) 72%, var(--color-data-hover));
+    --swatch: var(--color-muted-label);
+  }
+
+  [data-tone='work'] {
+    --panel: color-mix(in srgb, var(--color-brass) 22%, var(--color-data-active));
+    --swatch: var(--color-brass);
+  }
+
+  [data-tone='training'] {
+    --panel: color-mix(in srgb, var(--color-green) 18%, var(--color-data-active));
+    --swatch: color-mix(in srgb, var(--color-green) 68%, var(--color-cream));
+  }
+
+  [data-tone='ceremony'] {
+    --panel: color-mix(in srgb, var(--color-golden) 24%, var(--color-ink));
+    --swatch: var(--color-golden);
+  }
+
+  [data-tone='event'] {
+    --panel: #3a3048;
+    --swatch: #9a8ab8;
+  }
+
+  .slot {
     display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    width: 100%;
-    max-width: 100%;
+    gap: 0.42rem;
     min-width: 0;
-    height: 100%;
-    padding: 0.55rem 0.55rem 0.5rem;
-    border: 1px solid color-mix(in srgb, var(--color-brass) 82%, #5a4630);
-    border-radius: 4px;
-    background: var(--color-data-active);
+    min-height: 2.55rem;
+    padding: 0.38rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--color-cream) 8%, transparent);
+    border-radius: 5px;
+    background: var(--panel);
   }
 
-  .card.with-faces {
-    justify-content: space-evenly;
-    gap: 0.28rem;
+  .slot.special {
+    min-height: 2.85rem;
+    padding: 0.46rem 0.6rem 0.46rem 0.7rem;
+    border-color: color-mix(in srgb, var(--swatch) 42%, transparent);
+    box-shadow: inset 3px 0 0 var(--swatch);
   }
 
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    z-index: 1;
-    width: 5px;
-    height: 5px;
-    background: var(--color-brass);
-    transform: translate(-50%, -50%) rotate(45deg);
+  .slot.now {
+    border-color: var(--color-golden);
+    background: color-mix(in srgb, var(--color-golden) 18%, var(--panel));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-golden) 50%, transparent);
   }
 
-  .card-main {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    width: 100%;
-    min-width: 0;
+  .slot.now.special {
+    box-shadow:
+      inset 3px 0 0 var(--color-golden),
+      0 0 0 1px color-mix(in srgb, var(--color-golden) 50%, transparent);
   }
 
-  .card-icon {
-    width: 2.7rem;
-    height: 2.7rem;
+  .slot.past {
+    opacity: 0.5;
+    filter: saturate(0.55);
+  }
+
+  .slot-icon {
+    width: 0.95rem;
+    height: 0.95rem;
     flex: 0 0 auto;
     object-fit: contain;
   }
 
-  .card-copy {
-    min-width: 0;
-    max-width: 100%;
-    text-align: left;
+  .slot.special .slot-icon {
+    width: 1.15rem;
+    height: 1.15rem;
   }
 
-  .card-name {
-    display: -webkit-box;
+  .slot-copy {
+    min-width: 0;
+  }
+
+  .slot-name {
     overflow: hidden;
     color: var(--color-cream);
-    font-size: 1.05rem;
+    font-size: 0.9rem;
     font-weight: 600;
     line-height: 1.15;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  .card-place {
-    display: -webkit-box;
-    overflow: hidden;
-    margin-top: 0.1rem;
-    color: color-mix(in srgb, var(--color-cream) 68%, var(--color-brass));
-    font-size: 0.84rem;
-    font-style: italic;
-    line-height: 1.15;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  .faces {
+  .slot-meta {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: flex-start;
     min-width: 0;
-  }
-
-  .face {
-    position: relative;
-    width: 2.24rem;
-    height: 2.24rem;
-    flex: 0 0 auto;
-    overflow: hidden;
-    border: 1px solid var(--color-brass);
-    border-radius: 50%;
-    background: var(--color-data-active);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-  }
-
-  .face + .face {
-    margin-left: -0.55rem;
-  }
-
-  .face :global(.character-portrait) {
-    border-radius: 0;
-  }
-
-  .face.more {
-    display: grid;
-    place-items: center;
-    color: var(--color-cream);
+    margin-top: 0.05rem;
+    color: color-mix(in srgb, var(--color-cream) 62%, var(--color-muted-label));
     font-size: 0.7rem;
-    line-height: 1;
+    font-style: italic;
+    line-height: 1.2;
   }
 
-  @container (max-width: 760px) {
-    .flourish {
-      width: 1.2rem;
-      height: 1rem;
+  .place,
+  .company {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .slot.now .place,
+  .slot.now .now-flag {
+    color: var(--color-golden);
+    font-style: normal;
+  }
+
+  .now-flag {
+    font-size: 0.62rem;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .company {
+    font-style: normal;
+    color: var(--color-cream);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 1rem;
+    margin: 0.55rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--color-muted-label);
+    font-size: 0.72rem;
+  }
+
+  .legend-item i {
+    width: 0.42rem;
+    height: 0.42rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--swatch);
+  }
+
+  @container (max-width: 560px) {
+    .board {
+      column-gap: 0.28rem;
     }
 
-    .rule {
-      width: 1.4rem;
+    .period-name {
+      font-size: 0.78rem;
     }
 
-    .week-label {
-      gap: 0.35rem;
-      font-size: 0.7rem;
+    .period-icon {
+      width: 0.85rem;
+      height: 0.85rem;
+    }
+
+    .num {
+      font-size: 1.05rem;
+    }
+
+    .slot {
+      gap: 0.28rem;
+      padding: 0.32rem 0.38rem;
+    }
+
+    .slot-name {
+      font-size: 0.78rem;
+    }
+
+    .slot-meta {
+      font-size: 0.66rem;
+    }
+
+    .nav-btn {
+      padding: 0 0.55rem;
+      font-size: 0.76rem;
     }
   }
 </style>

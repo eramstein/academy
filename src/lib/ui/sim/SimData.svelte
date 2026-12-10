@@ -8,6 +8,7 @@
   import Characters from './sim-data/Characters.svelte';
   import Collection from './sim-data/Collection.svelte';
   import Decks from './sim-data/Decks.svelte';
+  import League from './sim-data/League.svelte';
   import { placePickSession } from './place-pick-session.svelte';
   import Player from './sim-data/Player.svelte';
   import SceneData from './sim-data/SceneData.svelte';
@@ -20,6 +21,7 @@
     { id: 'player', label: 'Player', icon: 'person' },
     { id: 'characters', label: 'NPCs', icon: 'people' },
     { id: 'schedule', label: 'Events', icon: 'calendar' },
+    { id: 'league', label: 'League', icon: 'trophy' },
     { id: 'places', label: 'Places', icon: 'pin' },
     { id: 'collection', label: 'Cards', icon: 'book' },
     { id: 'decks', label: 'Decks', icon: 'cards' },
@@ -124,6 +126,8 @@
         <Characters />
       {:else if selected === 'schedule'}
         <Schedule />
+      {:else if selected === 'league'}
+        <League />
       {:else if selected === 'places'}
         <WorldMap />
       {:else if selected === 'collection'}

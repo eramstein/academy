@@ -16,6 +16,7 @@ export type SimDataTab =
   | 'player'
   | 'characters'
   | 'schedule'
+  | 'league'
   | 'places'
   | 'collection'
   | 'decks';
