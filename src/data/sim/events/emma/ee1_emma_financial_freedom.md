@@ -89,6 +89,7 @@ Her expression softens.
 ## Effects
 
 - Add to Emma's known traits: **Financial independence:** Emma has finally secured her place at the Academy and overcome her immediate financial difficulties. Her growing success as an artificer has given her the freedom to enjoy some of the rewards of her hard work.
+- Add chat topic `emma_memory_peaceful_accounts` (memory; known by emma): "No violent crimes against accountants," Emma says, with evident relief. "The bank is satisfied, the tuition is secure, and I can look at a ledger without planning a felony." You congratulate her. "Thank you. I intend to celebrate by spending money on purpose. A novel experience."
 
 ## Options
 
@@ -116,6 +117,7 @@ She looks immensely pleased with herself as you accept the money.
 
 - Give Antonio 200 gold.
 - Add story tag `emma_financial_reward_gold`.
+- Add chat topic `emma_memory_wealthy_dividend` (memory; known by emma): "Two hundred gold," Emma says, as if the sum still amuses her. "A dividend on your investment in Emma Delamain." You call it generous. "It was practical. I also enjoyed being the wealthy one for a change." She considers you. "Do spend it on something I can criticize. I should hate to waste the privilege."
 
 ### Option B: Choose one of her cards
 
@@ -150,6 +152,7 @@ You make your selection.
 - Present 3 randomly selected cards from the `emma` and `base` card pools.
 - Antonio chooses one and receives it as a gift.
 - Add story tag `emma_financial_reward_card`.
+- Add chat topic `emma_memory_her_card` (memory; known by emma): "Don't lose to me with it," Emma says. "The card I gave you. I would find that embarrassing for both of us." You mention she would have chosen differently. "Naturally. Taste is not a committee."
 
 ### Option C: Let her surprise you
 

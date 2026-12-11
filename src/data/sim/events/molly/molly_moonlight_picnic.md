@@ -35,6 +35,15 @@ She settles beside you, considerably closer than before.
 {{confession}}
 
 For once, Molly doesn't fill the ensuing silence with nervous chatter. She simply looks at you, waiting.
+
+Effects
+
+- Add chat topic `molly_memory_picnic_rabbit` (memory; known by molly): "A rabbit stole a strawberry," Molly says, still indignant on the strawberry's behalf. "Right in the middle of my elegant picnic. I shouted that it was for you, and I chased it for three steps." She laughs. "Then I remembered I was supposed to be romantic, and I sat down again. The rabbit did not return the strawberry. I have made my peace with the rabbit. Mostly."
+
+When: Molly does not have the relation tag MollyJustForFun
+
+- Add chat topic `molly_memory_not_mysterious` (memory; known by molly): "Emma helped me choose that dress," Molly admits. "She made me promise not to tell you why. I told you in the very next breath." She covers her face, smiling. "I'm really not good at mysterious. Emma should have known. I get excited, and then everybody knows everything."
+
 Conditional passages
 seduction
 When: Molly has the relation tag MollyJustForFun.
@@ -149,3 +158,4 @@ Outcomes:
 - Add story tag molly_romance_declined.
 - Existing relation tags remain unchanged.
 - No relationship penalty.
+- Add chat topic `molly_memory_too_much_food` (memory; known by molly): "I made far too much food for that picnic," Molly says. "I wasn't going to carry it all back, so we ate it. Pastries included." She is quiet for a moment, then smiles. "Thank you for telling me the truth. I'd rather know. And I'd rather still be able to laugh with you afterward. We managed both."

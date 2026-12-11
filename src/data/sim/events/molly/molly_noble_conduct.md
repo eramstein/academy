@@ -48,6 +48,7 @@ Elsa looks between them, evidently dismayed that her lecture has produced the ex
 - Known trait — Molly: Criticism can hurt her deeply, even bringing her to tears, but she does not abandon a conviction simply because it is painful to defend. She respects the Academy's workers and volunteers alongside them.
 - Known trait — Elsa: Elsa believes noble status carries public obligations, including maintaining visible distinctions between those who give orders and those who serve. She worries that disregarding such conventions weakens a family's authority.
 - Add story tag `molly_noble_conduct_seen`.
+- Add chat topic `academy_lore_thursday_rags` (lore; exclude molly; use once): "Molly Moreno was scrubbing ink off a corridor floor with the cleaners," your companion says. "Someone told her a duke's daughter ought not to. She cried. Then she asked whether they still needed her on Thursday." A small pause. "They said yes. She wrote it down while she was still crying. I found that difficult to argue with."
 
 ## Options
 

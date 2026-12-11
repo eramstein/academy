@@ -54,6 +54,7 @@ The return journey takes considerably less time, once you discover the proper tr
 
 - Gain 20 mithril.
 - Ousmane friendship +1.
+- Add chat topic `ousmane_memory_reconnaissance` (memory; known by ousmane): "Reconnaissance," Ousmane says firmly. "An entirely different matter from being lost. We saw that rock three times because I was being thorough." You mention the trail home was rather more direct. "I knew where it was all along." He grins. "Twenty pieces of mithril, and nobody fell off anything important. A disciplined retreat."
 
 ### Option B: Follow the silver trail
 
@@ -85,3 +86,4 @@ On the way back, Ousmane insists upon calling the discovery the _Tempeli-Fibonac
 - Ousmane friendship +1.
 - Ousmane respect +1.
 - Add memory `ousmane_memory_mithril_discovery`, known by Ousmane: Ousmane greets you with a conspiratorial grin. "Antonio! My trusted expedition companion! Remember our little mountain adventure? I've been telling people how we discovered that mithril mine." You ask whether his version still includes getting lost. "Lost? My dear boy, a great explorer never gets lost. He merely discovers places he wasn't looking for."
+- Add chat topic `academy_lore_tempeli_fibonacci` (lore; exclude ousmane; use once): "The Tempeli-Fibonacci Expedition has found a mithril vein in the Gray Mountains," your companion says. "Tempeli is very clear that they were not lost." A grin. "They were conducting reconnaissance. One rock was inspected three times. A great explorer, he says, merely discovers places he was not looking for."

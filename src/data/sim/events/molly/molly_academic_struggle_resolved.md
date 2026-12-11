@@ -28,6 +28,7 @@ Then she brightens again.
 
 - Mark Molly's academic struggle plot as resolved (set story tag `molly_plot_academic_struggle_resolved`).
 - Add known trait for Molly: `molly_academic_confidence` — Molly has passed her examinations and is beginning to believe she belongs at the Academy.
+- Add chat topic `academy_lore_molly_passed` (lore; exclude molly; use once): "Molly Moreno passed her artificery examination," your companion says. "Not by much. She has been very clear about that. She checked the notice five times, in case the word Pass was playing a trick." A small smile. "It wasn't. She looked as if the Academy had finally made room."
 
 ## Options
 
@@ -51,6 +52,7 @@ She produces a small collection of playing cards, looking delighted at the prosp
 
 - Molly respect +1.
 - Offer Antonio a choice of one card from three randomly selected cards in the `molly,base` collection.
+- Add chat topic `molly_memory_another_excuse` (memory; known by molly): "Don't think you've escaped dinner," Molly says, pleased with herself. "I offered, after I passed, and you said seeing me manage was enough. That was sweet." She taps your arm. "I'll find another excuse. I have already started a list. Most of them involve pudding."
 
 ### Option B: Accept Molly's invitation
 

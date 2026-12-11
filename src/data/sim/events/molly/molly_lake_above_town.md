@@ -29,6 +29,10 @@ She sets aside her walking clothes, revealing simple, opaque linen underclothes:
 
 An inviting lake, a beautiful day, and Molly smiling at you over her shoulder. There are worse ways to spend a weekend.
 
+## Effects
+
+- Add chat topic `molly_memory_disappointing_fox` (memory; known by molly): "I once spent three days trying to befriend a fox," Molly tells you. "On the way to the lake, I think I mentioned it. The fox remained very committed to being a fox." She sighs, not unhappily. "I still leave a little food out, sometimes. Just in case it changes its mind. Foxes are allowed to take their time."
+
 ## Options
 
 ### Option A: Race her into the lake

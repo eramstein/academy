@@ -25,6 +25,11 @@ Ousmane stares at the empty space.
 
 "An enemy raid! Our left flank has collapsed!"
 
+## Effects
+
+- Add chat topic `ousmane_memory_left_flank` (memory; known by ousmane): "An enemy raid," Ousmane says, still offended. "Our left flank, Antonio. A perfectly organized bread roll, taken without a declaration of war." You suggest the student was hungry. "Hunger is not a recognized military doctrine. Next time I shall post sentries. Possibly spoons."
+- Add chat topic `academy_lore_left_flank` (lore; exclude ousmane; use once): "Tempeli was conducting a campaign in the cafeteria," your companion says. "Bread rolls for infantry. Cheese in reserve. A student took one roll, and the left flank collapsed." A grin. "He called it an enemy raid. The student called it dinner."
+
 ## Options
 
 ### Option A: Challenge his tactical theory
@@ -45,6 +50,7 @@ You spend the next quarter-hour arguing over tactics, occasionally moving the ch
 
 - Ousmane Respect +1.
 - Intelligence check (medium): on success, +1 Erudition.
+- Add chat topic `ousmane_memory_argues_with_superior` (memory; known by ousmane): "A commander who argues with his superior," Ousmane says, looking pleased. "Dangerous. But promising." You mention the cheese he was using as cavalry. "I have been reconsidering the cheese. It lacks mobility." He lowers his voice. "Do not repeat that where the cafeteria can hear. They are already suspicious of my formations."
 
 ### Option B: Embrace the absurdity
 

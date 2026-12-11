@@ -47,6 +47,7 @@ Molly looks at you helplessly as Emma retreats toward lunch, her good deed appar
 
 - Add story tag `molly_kitchen_volunteers_seen`.
 - Add to Molly's known traits: **Eager but inexperienced:** Molly readily volunteers for practical work, but enthusiasm sometimes outruns her knowledge. She can admit mistakes and is keen to learn rather than leave the work to others.
+- Add chat topic `molly_memory_times_four` (memory; known by molly): "I multiplied the recipe by four," Molly says, wincing and smiling at once. "We were short-handed, and I wanted enough for everyone. Including the salt. And perhaps the pepper." She lowers her voice. "The cook has asked me to taste things now. Before they become a committee."
 
 ## Options
 
@@ -74,6 +75,7 @@ Molly takes your hand in both of hers. "Next time, perhaps I can cook something 
 - Molly friendship +2.
 - Add story tag `molly_kitchen_learned_recipe`.
 - Add memory `molly_memory_kitchen_recipe`, known by molly: Molly beams when you mention cooking. "I've been practicing the stew you taught me! I even remembered to taste it before adding salt." She lowers her voice conspiratorially. "The cook says that's the first principle of not poisoning an entire dining hall."
+- Add chat topic `molly_memory_onions_mind` (memory; known by molly): "Do onions mind being browned?" Molly asks, and then covers her mouth. "I'm sorry. That's what I asked you in the kitchen, right after the sensible question. Everyone had to think about it." She looks genuinely curious again. "I still don't know. They smell happier, at least. I hope that counts."
 
 ### Option B: Bring order to the chaos
 

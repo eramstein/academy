@@ -57,6 +57,7 @@ Ousmane sighs, then turns to you with a smile. "Here, Antonio. Take the pattern.
 - Ousmane respect +1.
 - Ousmane friendship +1.
 - Add memory `ousmane_memory_muse`, known by ousmane: Ousmane greets you with a broad grin. "Ah, my fellow champion of artistic genius! Have you made good use of our magnificent invention?" You mention that Frank's contribution was rather important too. "Naturally. Every masterpiece needs someone to ensure it doesn't fall apart when you pick it up."
+- Add chat topic `frank_memory_extraordinary_book` (memory; known by frank_artifact_master): "It's a book," Frank says. "An extraordinary book, if you ask the other one. I asked whether it had a sturdy binding." He wipes his hands on his apron. "It does. I checked, after he pretended my suggestion had been his idea." A rumbling laugh. "When it breaks in twelve places, you know where the hammer is."
 
 ### Option B: Support Frank's practical approach
 
@@ -91,6 +92,7 @@ Ousmane laughs and opens a small case containing several of his handmade Hordes 
 - Choose 1 of 3 cards from the pool `ousmane,base`.
 - Ousmane friendship +1.
 - Add memory `ousmane_memory_hammers`, known by ousmane: Ousmane folds his arms in mock indignation. "Tell me, Antonio, have you come to admire my latest creation or to inspect whether Frank considers it sufficiently hammer-proof?" You suggest that perhaps both qualities have merit. "Diplomacy! Very good. A pity you didn't discover it before betraying me in the workshop."
+- Add chat topic `frank_memory_hammer_proof` (memory; known by frank_artifact_master): "Nothing broke," Frank says, satisfied. "I hit it. That is the test." You mention Ousmane asked where the poetry was. "In the fact I will not have to fix it tomorrow." He snorts, fondly. "He looked wounded. He'll recover. He always does. Usually by talking."
 
 ## Ending
 
@@ -107,3 +109,8 @@ Ousmane considers this for a moment, then bursts into laughter.
 "Ah, Frank. One day you will appreciate my genius."
 
 "One day," Frank replies, reaching for his hammer, "you'll learn to tighten a bolt properly."
+
+**On enter:**
+
+- Add chat topic `frank_memory_one_loud_one` (memory; known by frank_artifact_master): "Two brilliant minds," Frank says, "and one very loud one." You mention Ousmane took the correction rather well. "He laughed. Then he told me that one day I would appreciate his genius." Frank reaches, out of habit, for a hammer that is not there. "One day he'll tighten a bolt properly. I am a patient man. The bolts are less so."
+- Add chat topic `ousmane_memory_one_loud_one` (memory; known by ousmane): "Two brilliant minds, and one very loud one," Ousmane repeats, delighted. "Frank's review of our collaboration. I have decided to take it as praise." You ask about the bolt. "A slander. My bolts are perfectly tight." He considers this. "Most of them. The important ones. Frank may inspect the others, if it makes him happy."

@@ -126,6 +126,7 @@ She smiles warmly.
 - Spend 1 `magic_dust`.
 - Emma friendship +1.
 - Antonio chooses and receives one card from three choices in pools `emma`, `base`.
+- Add chat topic `emma_memory_dust_interest` (memory; known by emma): "I prefer to repay my debts before they collect interest," Emma says. "You gave me magic dust before class, then tried to refuse a card." You say the enchantment was the point. "It was. Defeating you with a properly supplied deck will be the interest."
 
 ### Option B: "I think I see a way to improve that."
 
@@ -195,6 +196,7 @@ A pause.
 
 - Emma respect +1.
 - Antonio chooses and receives one card from three choices in pools `emma`, `base`.
+- Add chat topic `emma_memory_unqualified_praise` (memory; known by emma): "Do not become accustomed to it," Emma says. "I called your binding clever, and you looked as if I had awarded you a degree." You remind her it was the first time she had not immediately improved on you. "Then I shall have to ration the experience. Unqualified praise is a limited resource." A small smile. "The solution was still ours."
 
 **On failure:**
 
@@ -250,6 +252,7 @@ She selects three cards from her collection and lays them on the table.
 
 - No relationship change.
 - Antonio chooses and receives one card from three choices in pools `emma`, `base`.
+- Add chat topic `emma_memory_desk_fire` (memory; known by emma): "You were testing me," Emma says, perfectly grave. "The examination consisted of moving the binding that keeps an enchantment from setting fire to the desk." You maintain that the question was subtle. "It was. I passed with distinction." She looks pleased. "Your teaching aid remains available, should you wish to study a card that does not explode."
 
 ### Option C: "Surely you can do better than that."
 
@@ -327,6 +330,7 @@ Emma's smile becomes positively dangerous.
 
 - Emma respect +1.
 - Antonio chooses and receives one card from three choices in pools `emma`, `base`.
+- Add chat topic `emma_memory_infallible` (memory; known by emma): "I have never claimed to be infallible," Emma says. "You merely behave as though the possibility of being wrong has never occurred to you." You protest that you caught a real flaw. "You did. I gave you a better card so I would not have to hear the excuses when I beat you." Her smile turns dangerous. "I have been looking forward to the rematch ever since."
 
 **On failure:**
 
@@ -404,6 +408,7 @@ She smiles sweetly.
 
 - No relationship change.
 - Antonio chooses and receives one card from three choices in pools `emma`, `base`.
+- Add chat topic `emma_memory_impressive_frown` (memory; known by emma): "An impressive frown is not an argument," Emma says. "I am still waiting for you to arrive with a genuine flaw." You mention the card she gave you anyway. "Remedial education. I have a selfish motive." She smiles, all sweetness. "I should hate for our rivalry to become one-sided."
 
 ---
 

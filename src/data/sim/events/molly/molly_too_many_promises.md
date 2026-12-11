@@ -42,6 +42,7 @@ You inform her that you never wish to see another potato.
 Outcomes:
 
 - Gain 200 gold.
+- Add chat topic `molly_memory_no_more_potatoes` (memory; known by molly): "You never wish to see another potato," Molly says, delighted. "That's what you told me, after the banquet. Mrs. Mathilda had you peeling them while I taught the children." She tries to look repentant, and fails. "I did say you could keep the money. Potatoes are extra. I'm sorry. A little."
   Option B: Help her organize her commitments
   Skill check: Intelligence — Medium.
 
@@ -65,6 +66,7 @@ Success outcomes:
 
 - Respect +3.
 - Add memory molly_memory_impossible_schedule, known by molly: "I've started writing down my promises before making new ones," Molly tells you proudly. "Of course, now I occasionally need a second piece of paper. But it's progress!"
+- Add chat topic `molly_memory_dont_tell_emma` (memory; known by molly): "You didn't tell Emma, did you?" Molly asks, lowering her voice. "I said that when she does something clever, I sometimes think she's showing off. And that you make cleverness look useful." She winces. "That sounds dreadful, said twice. Please still don't tell her. I like Emma very much. I would just rather she didn't hear that particular sentence."
   Failure text:
 
 After twenty minutes of rearranging notes, you have produced an elaborate schedule involving two trips across town, a remarkably optimistic estimate of walking speeds, and no provision whatsoever for lunch.
@@ -78,6 +80,7 @@ She starts giggling. You eventually abandon the enterprise and help her write ap
 Failure outcomes:
 
 - Respect +1.
+- Add chat topic `molly_memory_before_the_library` (memory; known by molly): "We scheduled me to be at the inn before I left the library," Molly says, and starts giggling. "Your timetable was very confident. It did not include lunch, or the time it takes to walk across town." She squeezes your arm. "We wrote apologies instead. The students were kind. I think they were relieved not to attempt your route."
   Option C: Tell her that she is allowed to say no
   Text:
 

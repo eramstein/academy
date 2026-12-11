@@ -62,7 +62,8 @@ Outcomes:
 - Gain 200 gold.
 - Ousmane friendship +1.
 - Story tag ousmane_accepted_commission.
-- Add memory chat topic for Ousmane about the commission and the importance of earning a living.
+- Add chat topic `ousmane_memory_accepted_commission` (memory; known by ousmane): Ousmane greets you with a knowing smile. "Antonio! Still advising me on matters of commerce, I hope? That commission from Monsieur Valcourt has been paying for dinners all week." He pats his coat. "Ambition is magnificent, but so is a full stomach."
+- Add chat topic `ousmane_memory_accepted_commission` (memory; known by ousmane; text key `ousmane_memory_accepted_commission_signature`): "I signed it Ousmane Tempeli," he says. "Monsieur Valcourt wanted my grandfather's hand. I explained that Grandfather has been dead for some years, and that his handwriting has likely deteriorated." He looks delighted. "The gentleman chuckled. Uncertainly. I have decided to consider that agreement."
   Option B: Something worthy of the Tempeli name
   Suggest presenting the patron with Ousmane's improved design instead.
 
@@ -102,7 +103,8 @@ Outcomes:
 - Ousmane respect +1.
 - Ousmane friendship +1.
 - Story tag ousmane_original_commission.
-- Add memory chat topic for Ousmane about convincing a patron to commission his own design.
+- Add chat topic `ousmane_memory_original_commission` (memory; known by ousmane): Ousmane beams when he sees you. "Antonio! Remember how we convinced that patron to commission my design instead of a mere copy?" He chuckles. "I've been working on it ever since. Progress is excellent. Completion is... approaching."
+- Add chat topic `ousmane_memory_original_commission` (memory; known by ousmane; text key `ousmane_memory_original_commission_unfinished`): "I sold an invention I had not entirely finished," Ousmane admits. "You asked whether the next Tempeli might be worth seeing, and Monsieur Valcourt agreed before I had drawn the last gear." He grins. "No design is ever beyond improvement. Grandfather taught that. Patrons learn it more slowly. They do pay in mithril."
   Option C: Let the gentleman negotiate
   Try to turn the discussion into a more advantageous deal.
 
@@ -133,6 +135,7 @@ Outcomes:
 - Gain 200 gold.
 - Ousmane respect +1.
 - Story tag ousmane_negotiated_commission.
+- Add chat topic `ousmane_memory_created_a_monster` (memory; known by ousmane): "I have created a monster," Ousmane says, and he sounds proud. "You made Monsieur Valcourt pay extra for the privilege of listening to my ideas." You remind him whose lessons those were. "Mine. That is the danger of a good education. The pupil begins using it on men with walking sticks and money."
   On failure:
 
 You begin an ambitious explanation of how Monsieur Valcourt could benefit from commissioning both designs, with a price reflecting the exceptional prestige of the Tempeli name.
@@ -161,4 +164,4 @@ Outcomes:
 
 - Ousmane friendship +1.
 - Story tag ousmane_failed_negotiation.
-- Add memory chat topic for Ousmane teasing Antonio about his negotiation skills.
+- Add chat topic `ousmane_memory_failed_negotiation` (memory; known by ousmane): Ousmane greets you with barely concealed amusement. "Ah, Antonio! Have you negotiated any more customers into a panicked retreat lately?" He laughs. "Truly, that was a masterpiece. I should have you teach a course."

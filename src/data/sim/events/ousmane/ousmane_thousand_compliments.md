@@ -41,6 +41,8 @@ From across the room, Ousmane raises his hands in theatrical surrender.
 **Outcomes:**
 
 - Receive 1 random card from `ousmane,base` (choice of 3).
+- Add chat topic `molly_memory_puppy_contest` (memory; known by molly): "That was very sweet of you," Molly says, smiling all over again. "In the cafeteria. Ousmane said choosing me was like challenging a puppy to a friendliness contest." She laughs. "I don't mind. Puppies are excellent at friendliness. I hope I won."
+- Add chat topic `ousmane_memory_puppy_contest` (memory; known by ousmane): "Choosing Molly," Ousmane says, "is rather like challenging a puppy to a friendliness contest." You point out that she smiled. "Of course she smiled. The exercise was supposed to be difficult." He sighs, delighted anyway. "Next time I shall hide the easy victories."
 
 **Failure:**
 
@@ -59,6 +61,8 @@ He turns to you with a triumphant grin. "Observe, my young apprentice. Simplicit
 **Outcomes:**
 
 - Ousmane friendship +1.
+- Add chat topic `molly_memory_misers_coin` (memory; known by molly): "Your smile could convince a miser to give away his last coin," Molly says, delighted. "That's what Ousmane told me, after your compliment got a little tangled." She squeezes your arm. "I was worried you weren't all right. Then he arrived, and I was laughing, so I suppose I was."
+- Add chat topic `ousmane_memory_impeccable_timing` (memory; known by ousmane): "Simplicity. Confidence. And above all, impeccable timing," Ousmane says, with a small flourish. "Molly was concerned for your health. I was concerned for your education." He looks pleased. "A miser, his last coin, and her smile. You may borrow the line. I will know."
 
 ### Option B: Approach Emma
 
@@ -84,6 +88,8 @@ From his table, Ousmane applauds silently, looking thoroughly impressed.
 
 - Receive 1 random card from `ousmane,base` (choice of 3).
 - Emma respect +1.
+- Add chat topic `emma_memory_miracles_happen` (memory; known by emma): "Miracles do happen," Emma says. "I told you the observation was almost intelligent. Do not expect me to make a habit of it." You mention Ousmane applauded. "He called your brain an unconventional weapon." She almost smiles. "He is not entirely wrong. Do not let it go to your head."
+- Add chat topic `ousmane_memory_unconventional_weapon` (memory; known by ousmane): "You used your brain," Ousmane says, still impressed. "An unconventional weapon in the art of seduction, but a formidable one. Emma smiled. Reluctantly, which is how she consents to anything pleasant." He claps your shoulder. "I shall have to revise the curriculum."
 
 **Failure:**
 
@@ -110,6 +116,8 @@ She smiles broadly. Ousmane bows, accepting the defeat with considerable dignity
 **Outcomes:**
 
 - Ousmane friendship +1.
+- Add chat topic `emma_memory_ask_for_a_refund` (memory; known by emma): "I suggested he ask for a refund," Emma says. "You were midway through a joke, and the point had not yet arrived." You ask whether the smile counted. "It counted for him. He bowed." A pause. "It was a gallant attempt to praise my intelligence. Next time, perhaps, finish the sentence before I do."
+- Add chat topic `ousmane_memory_ask_for_a_refund` (memory; known by ousmane): "She suggested you ask for a refund," Ousmane says, and has to stop laughing. "My own pupil, examined in public, and the smile was awarded to me." He bows, faintly. "Study the joke before you tell it, little brother. Emma listens faster than most people speak."
 
 ### Option C: Approach Elsa
 
@@ -139,6 +147,8 @@ He hands you your reward with genuine admiration.
 
 - Receive 1 random card from `ousmane,base` (choice of 3).
 - Elsa respect +1.
+- Add chat topic `elsa_memory_unexpectedly_perceptive` (memory; known by elsa): "How unexpectedly perceptive," Elsa says, as if the phrase still surprises her. "You managed a compliment that did not make me feel like a provincial attraction." A very small pause. "Ousmane looked as though he had watched a man survive a battle. Do not tell him I noticed. He will try to take the credit."
+- Add chat topic `ousmane_memory_less_impressive_odds` (memory; known by ousmane): "I have witnessed men survive battles with less impressive odds," Ousmane says, quietly, which is how you know he means it. "Elsa smiled. Briefly. I had prepared a short speech for your funeral." He pretends to pin a medal on you. "Do not explain how you did it. Some victories should not be inspected."
 
 **Failure:**
 
@@ -171,3 +181,5 @@ Ousmane retreats triumphantly.
 **Outcomes:**
 
 - Ousmane friendship +1.
+- Add chat topic `elsa_memory_recover_from_the_shock` (memory; known by elsa): "I shall endeavor to recover from the shock," Elsa says. "Ousmane complimented my elegance in the middle of dinner. I told him he had his smile, and that I intended to finish eating." She glances at you. "Your introduction was quieter. His was merely louder. I have not decided which I resent less."
+- Add chat topic `ousmane_memory_iciest_fortress` (memory; known by ousmane): "Even the iciest fortress has a weakness," Ousmane says. "Elsa's is dinner. I complimented her elegance, she told me to recover from the shock on my own time, and for one instant her mouth considered a smile." He lays a hand over his heart. "Cruelty, from such a beautiful lady. A complete success."

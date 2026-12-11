@@ -1,0 +1,229 @@
+[
+  {
+    "topicKey": "ousmane_lore_african-background",
+    "text": "\"Ousmane Tempeli comes from an empire far to the south, in Africa,\" your companion tells you. \"It puts my own journey to the Academy into perspective. I was complaining about the state of the road before I had even left my province.\""
+  },
+  {
+    "topicKey": "ousmane_lore_former-soldier",
+    "text": "\"Did you know Ousmane used to be a soldier?\" your companion asks. \"Twenty-nine years old, and already embarking on a second profession. It makes choosing an elective seem a rather modest career dilemma.\""
+  },
+  {
+    "topicKey": "ousmane_lore_grandfather-omar",
+    "text": "\"Does the name Omar Tempeli mean anything to you?\" your companion asks. \"A celebrated maker of artifacts. Ousmane is his grandson. Anyone who knows the family name through the trade rather than the Academy probably thinks of Omar first.\""
+  },
+  {
+    "topicKey": "ousmane_lore_artifact-talent",
+    "text": "\"If you ever need advice on an artifact, try Ousmane,\" your companion suggests. \"He has a remarkably good understanding of how the pieces work together. Better still, he can explain it without making you regret having asked.\""
+  },
+  {
+    "topicKey": "ousmane_lore_artifact-talent",
+    "text": "Emma gives an appreciative nod. \"Ousmane has an excellent grasp of artifact construction. I would happily trust his judgment on a difficult design. And if he offers to explain something, do listen. Beneath the rather elaborate entertainment lies a perfectly sound education.\"",
+    "npcKey": "emma"
+  },
+  {
+    "topicKey": "ousmane_lore_good-humor",
+    "text": "\"Ousmane seems to have enough enthusiasm for three students,\" your companion remarks. \"It is rather difficult to maintain a dignified state of misery in his company. Not impossible, I suppose, but it takes dedication.\""
+  },
+  {
+    "topicKey": "ousmane_lore_flirtatious",
+    "text": "\"Have you noticed how easily Ousmane talks to women?\" your companion asks. \"He seems to approach a compliment as though it were a little present, rather than a request for something in return. There is a distinction worth learning.\""
+  },
+  {
+    "topicKey": "ousmane_lore_flirtatious",
+    "text": "\"Ousmane is quite a charmer,\" Emma observes. \"What I appreciate is that he appears to survive perfectly well when a compliment earns him nothing but a smile. A surprisingly advanced social skill, judging by some of our fellow students.\"",
+    "npcKey": "emma"
+  },
+  {
+    "topicKey": "ousmane_lore_approachable",
+    "text": "\"Some of our more talented students are rather intimidating,\" your companion says. \"Ousmane is a pleasant exception. With him, admitting that you don't understand something seems less like a confession and more like the beginning of a conversation.\""
+  },
+  {
+    "topicKey": "ousmane_lore_maturity",
+    "text": "\"There is something reassuring about Ousmane,\" your companion reflects. \"He can be the most ridiculous man in a conversation and, a moment later, the one whose judgment you would most readily trust. An unusual combination.\""
+  },
+  {
+    "topicKey": "ousmane_lore_crafting-partner",
+    "text": "\"Ousmane would make a fine partner for a difficult artifact project,\" your companion suggests. \"He has the technical skill, certainly, but also the temperament. I would rather spend an afternoon solving problems with someone who enjoys the business of solving them.\""
+  },
+  {
+    "topicKey": "ousmane_lore_scholarly-focus",
+    "text": "\"For all his sociability, Ousmane seems quite serious about his education,\" your companion says. \"It is easy to mistake a cheerful disposition for a lack of ambition. I wouldn't make that mistake with him.\""
+  },
+  {
+    "topicKey": "ousmane_lore_homeland_private",
+    "text": "\"It is a long way from my home to this Academy, little brother,\" Ousmane says. \"But that is part of the attraction. I want to learn things I could not learn at home, and one day have something worth bringing back. Otherwise I might as well have saved myself the journey.\"",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_new-career_private",
+    "text": "\"I was a soldier before I came here,\" Ousmane tells you. \"Now I spend my days trying to persuade little pieces of metal to behave themselves. A very different sort of work, though not entirely free of insubordination.\"",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_grandfather_private",
+    "text": "\"My grandfather Omar was a great artificer,\" Ousmane says, his face lighting up. \"I love hearing people talk about his work. Of course, having a grandfather like that is a wonderful encouragement to an apprentice. Until the apprentice has to produce something of his own!\"",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_family-legacy_private",
+    "text": "\"You know what I would like, Antonio?\" Ousmane asks. \"For someone to hear the name Tempeli and have to ask which of us they mean. My grandfather or me.\" He smiles, but there is nothing particularly joking about the wish.",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_expectations_private",
+    "text": "\"The trouble with a famous grandfather is that you cannot quite tell whether people are impressed by your work or relieved that you have not disgraced the family,\" Ousmane admits. \"I would like to make something one day that leaves no room for doubt.\"",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_war_private",
+    "text": "Ousmane grows quiet for a moment. \"There are things about being a soldier that I would rather have learned from a book, Antonio. A book you can close when you have had enough.\" He leaves the matter there.",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_making-things_private",
+    "text": "\"I like making things that are useful,\" Ousmane says. \"There is a particular satisfaction in putting something into the world that wasn't there before, and knowing somebody will be glad of it.\" His smile is unusually gentle.",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_flirting_private",
+    "text": "\"A pretty woman deserves a pleasant conversation as much as anyone else,\" Ousmane says. \"The trick is to remember that she owes you absolutely nothing for providing one. Once you understand that, my friend, the whole business becomes much more enjoyable.\"",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_romantic-priorities_private",
+    "text": "\"A sweetheart? No, no, Antonio. I am very happily occupied with my studies.\" Ousmane laughs. \"An artifact already demands my time, my money and a good deal of patience. I would prefer not to offer a woman what little remains of all three.\"",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_confidence_private",
+    "text": "\"You need not be the most charming man in the room,\" Ousmane tells you. \"You need only give people the opportunity to discover what is charming about you.\" He grins. \"Leave being the most charming man in the room to me. I have invested considerably in the position.\"",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_conversation_private",
+    "text": "\"If you ever find yourself at a loss for words with a woman, ask her something you actually want to know,\" Ousmane advises. \"Then listen. It is a much neglected technique. Some men spend so long preparing their next brilliant remark that they miss the entire conversation.\"",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_little-brother_private",
+    "text": "\"You know, Antonio, I have a weakness for giving advice where none has been requested,\" Ousmane admits. \"Consider it an elder brother's privilege. You are under no obligation to follow it, of course. Though I reserve the right to look unbearably pleased if you do and it works.\"",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_emma-advice_private",
+    "text": "\"If you want to impress Emma, I advise an interesting thought,\" Ousmane says. \"Preferably one of your own. A borrowed one is a dangerous investment with that woman. She might ask you to explain it.\" He gives you a delighted grin.",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_asking-for-help_private",
+    "text": "\"Ask when you don't know, little brother,\" Ousmane says. \"There is no shame in being a beginner. It is staying a beginner because you were too proud to ask that strikes me as a rather expensive sort of vanity.\"",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_artifact-philosophy_private",
+    "text": "\"A clever artifact is not necessarily a complicated one,\" Ousmane explains. \"If I can accomplish with three pieces what you accomplish with twelve, I have saved nine pieces and nine opportunities for something to go wrong. Also nine opportunities to spend money, which I find particularly objectionable.\"",
+    "npcKey": "ousmane"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-study-small-mistake_private",
+    "text": "Ousmane looks over a calculation and breaks into a grin. \"Ah! A mistake. A beautiful little mistake, Antonio. It has had the decency to reveal itself while it is still made of ink and not expensive materials.\" He sets about correcting it.",
+    "npcKey": "ousmane",
+    "activityType": "study"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-study-explanation_private",
+    "text": "\"Let me explain it another way,\" Ousmane says. He begins again, this time from the simplest principle. \"If you don't understand me, that is not necessarily a defect in you. It may be a defect in my explanation. And I am much too proud to leave a defective piece of work lying about.\"",
+    "npcKey": "ousmane",
+    "activityType": "study"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-study-ambition_private",
+    "text": "Ousmane grows absorbed in a particularly awkward design. For once, the stream of cheerful commentary dries up. When he finally looks up, he laughs at himself. \"Forgive me, Antonio. Sometimes I forget that the rest of the world has not agreed to wait until I solve a problem.\"",
+    "npcKey": "ousmane",
+    "activityType": "study"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-study-cost_private",
+    "text": "\"Every magnificent design has an enemy,\" Ousmane declares, considering the required materials. \"Arithmetic.\" He sighs theatrically. \"The world would be full of wonders if we could persuade merchants to accept enthusiasm in place of gold.\"",
+    "npcKey": "ousmane",
+    "activityType": "study"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-study-disagreement_private",
+    "text": "Ousmane considers an alternative to his design. \"Now that is interesting. Let us see what happens if we follow the idea all the way through.\" He looks positively delighted at the prospect of discovering a flaw in his own reasoning. \"Better to find it ourselves, eh?\"",
+    "npcKey": "ousmane",
+    "activityType": "study"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-sports-pace_private",
+    "text": "\"Easy, Antonio. We are exercising, not fleeing the collapse of civilization,\" Ousmane says, settling into a comfortable pace. \"The idea is to arrive at the end in better condition than we started. A surprisingly controversial theory among enthusiastic young men.\"",
+    "npcKey": "ousmane",
+    "activityType": "sports"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-sports-discipline_private",
+    "text": "\"The hardest part of exercise is not the first heroic effort,\" Ousmane tells you. \"It is doing it again when nobody is watching and you would much rather be having breakfast.\" He laughs. \"Especially the breakfast part.\"",
+    "npcKey": "ousmane",
+    "activityType": "sports"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-sports-rest_private",
+    "text": "Ousmane stretches his shoulders and exhales contentedly. \"There. A little work for the body, a little peace for the head. We spend so much time worrying about what is inside our heads that we forget the poor things have to be carried everywhere.\"",
+    "npcKey": "ousmane",
+    "activityType": "sports"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-sports-showing-off_private",
+    "text": "\"There is nothing wrong with wanting to look impressive,\" Ousmane says with a broad grin. \"But try to arrange your impressive feats so that you can still walk afterward. Being carried home does rather spoil the effect.\"",
+    "npcKey": "ousmane",
+    "activityType": "sports"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-training-patience_private",
+    "text": "Ousmane studies the Hordes board. \"A tempting attack, eh? The question is not only what you gain by making it, but what you leave behind.\" He rubs his chin. \"A little patience can save a great deal of courage.\"",
+    "npcKey": "ousmane",
+    "activityType": "training"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-training-card-battle_private",
+    "text": "\"What a marvelous invention this game is,\" Ousmane says, surveying the board. \"We can make dreadful tactical mistakes, learn something from them, and still have dinner together afterward.\" He smiles, then returns his attention to the cards.",
+    "npcKey": "ousmane",
+    "activityType": "training"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-training-bluff_private",
+    "text": "Ousmane gives you a magnificent smile as he considers his cards. \"You must never let an opponent know how much trouble you are in, Antonio.\" A moment passes. \"Mind you, you must also never assume a man who tells you that is actually in trouble.\"",
+    "npcKey": "ousmane",
+    "activityType": "training"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-training-experiment_private",
+    "text": "\"Try the strange idea,\" Ousmane urges, gesturing toward the board. \"This is practice. If it fails, you learn why. If it works, you have something useful. And if it works by accident, we shall both pretend to be very distinguished researchers until we understand it.\"",
+    "npcKey": "ousmane",
+    "activityType": "training"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-training-composure_private",
+    "text": "\"Take your time, little brother,\" Ousmane says as you consider the board. \"The cards are not going anywhere until somebody plays them. There is no prize for making a poor decision with extraordinary speed.\"",
+    "npcKey": "ousmane",
+    "activityType": "training"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-hangout-company_private",
+    "text": "Ousmane seems quite content to let the conversation wander from artificery to the little absurdities of Academy life. \"A good conversation is like a good meal, Antonio. You needn't spend the whole thing discussing its nutritional merits.\" For a man with such serious ambitions, he has a considerable talent for enjoying an unremarkable moment.",
+    "npcKey": "ousmane",
+    "activityType": "hangout"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-hangout-advice_private",
+    "text": "\"Shall I offer you some unsolicited wisdom?\" Ousmane asks, looking delighted with the prospect. \"No? Excellent. You are already learning to resist bad investments.\" He laughs heartily. Whatever lesson he had in mind, it seems he is equally happy to spend the time simply keeping you company.",
+    "npcKey": "ousmane",
+    "activityType": "hangout"
+  },
+  {
+    "topicKey": "ousmane_lore_ambient-hangout-laughter_private",
+    "text": "Ousmane has a way of giving even the most ordinary conversation a festive air. A minor inconvenience becomes a grand misfortune, a small pleasure a triumph worthy of celebration. \"Life provides quite enough serious occasions of its own,\" he remarks. \"No need to manufacture extra ones in our leisure hours.\"",
+    "npcKey": "ousmane",
+    "activityType": "hangout"
+  }
+]

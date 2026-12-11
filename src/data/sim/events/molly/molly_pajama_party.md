@@ -37,6 +37,10 @@ Around you, several students are now listening with shameless attention. Molly g
 
 You are rapidly acquiring a reputation without having made a single decision. Which, admittedly, is an efficient way to acquire one.
 
+## Effects
+
+- Add chat topic `academy_lore_pajama_invitation` (lore; exclude molly, emma; use once): "Molly Moreno asked Fibonacci to spend the night," your companion says. "In the cafeteria. She mentioned chocolate, pillows, and something he could wear. Her room at the Royal Pigeon, she added, in case anyone had missed it." A pause. "Half the room stopped chewing. She did not seem to notice."
+
 ## Options
 
 ### Option A: Accept the invitation
@@ -103,6 +107,10 @@ There is absolutely no point arguing. Emma has found a new source of entertainme
 
 **Title:** Pillows and Chocolate  
 **Emotion:** happy
+
+**On enter:**
+
+- Add chat topic `molly_memory_two_rules` (memory; known by molly): "There are two rules at a pajama party," Molly says, counting them on her fingers. "Nobody has to be terribly grown-up. And we mustn't spill chocolate on Margaret's carpet. She was very particular." You ask about a third rule. "I only thought of two. Two seems like plenty, if everyone is having a nice time."
 
 The Royal Pigeon Inn has never looked more respectable. Its polished corridors, velvet carpets, and discreetly attentive staff seem designed to assure wealthy travelers that nothing undignified has ever happened within its walls.
 

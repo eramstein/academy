@@ -57,6 +57,8 @@ This one may require a different approach.
 Effects
 Move player and molly to cafeteria
 
+- Add chat topic `molly_memory_three_times` (memory; known by molly): "Mrs. Mathilda said she had told me a hundred times about Herbert," Molly says. She counts on her fingers, quite seriously. "It was three. I do think people should be accurate, even when they are furious about a rabbit." A small smile. "Herbert slept through most of the scolding. He has a gift for that."
+
 Options
 Option A: Perhaps Herbert would be happier in nature
 Text:

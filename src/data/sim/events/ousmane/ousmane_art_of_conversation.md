@@ -84,6 +84,8 @@ Ousmane sighs theatrically. "My finest student, and already he has surpassed his
 
 - Emma friendship +1.
 - Ousmane friendship +1.
+- Add chat topic `ousmane_memory_finest_student` (memory; known by ousmane): Ousmane sighs theatrically. "My finest student, and already he has surpassed his teacher." You mention that he has only the one. "An impressive selection process. Emma's words, and she was disappointed." He shakes his head. "You asked about her cards. Appallingly effective. I had hoped for a catastrophe."
+- Add chat topic `emma_memory_finest_student` (memory; known by emma): "An impressive selection process," Emma says. "One student, and he has already surpassed the instructor." You mention you only asked about her deck. "Which was the surprise. I had prepared myself for a compliment." A small smile. "Do not tell him that early-game consistency works. He will only assign it."
 
 ### Option B: Attempt a dazzling compliment
 
@@ -117,6 +119,8 @@ She gives you a mischievous look.
 
 - Emma rivalry +1.
 - Ousmane respect +1.
+- Add chat topic `ousmane_memory_dangerous_person` (memory; known by ousmane): "A natural," Ousmane declares. "You called Emma the most dangerous person at the Academy, and she asked why only half the students were surrendering." He laughs. "A compliment, a little humor, and she admitted you have potential. I may have to retire."
+- Add chat topic `emma_memory_only_half` (memory; known by emma): "Only half," Emma says. "You told me half the Academy was planning to surrender, and I said I was not working hard enough." You ask whether the campaign has improved. "Marginally." She considers you. "Ousmane called you a natural. I have not gone that far. Potential, with a sufficiently patient teacher."
 
 **On failure:**
 

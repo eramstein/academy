@@ -38,3 +38,5 @@ Effects
 gift card happy_little_accident
 
 storyTag added: happy_little_accident
+
+- Add chat topic `academy_lore_happy_little_accident` (lore; exclude emma; use once): "Fibonacci's latest card began as an elbow," your companion says. "Two jars, a flash of blue, and the smell of burnt cinnamon. When the smoke cleared, the enchantment was perfect." A pause. "The professor asked him to write down the procedure. The notes were still smoking."

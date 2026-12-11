@@ -72,3 +72,4 @@ You glance at the book in your satchel. It really is a remarkable find. The diag
 **Outcomes:**
 
 - Give player artifact `artificery_for_dummies`.
+- Add chat topic `molly_memory_lucky_notebook` (memory; known by molly): "You found such a good notebook under that desk," Molly says. "I was a little jealous. Then I went back to my textbook, and the textbook went back to winning." She laughs. "If it ever surrenders, I'll let you know. Until then, lucky you."

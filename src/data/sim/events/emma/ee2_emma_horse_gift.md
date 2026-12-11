@@ -28,3 +28,5 @@ Gift card emma_horse to Antonio.
 Emma friendship +1.
 
 Add story tag emma_horse_gift_received.
+
+- Add chat topic `emma_memory_horse_townhouse` (memory; known by emma): "It is not a reward for falling off a horse," Emma says. "That would establish a very expensive precedent." She glances at the card, the animal looking pleased with itself. "He ate enough Schlupak honey to purchase a townhouse. I thought you deserved a souvenir of the disaster." A quieter smile. "I did enjoy the afternoon. Even the parts that were objectively disastrous."

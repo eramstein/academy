@@ -155,6 +155,7 @@ His smile is genuine this time, if a little weary.
 - Ousmane friendship +1.
 - Increase story tag `ousmane_military_trauma` by 1.
 - Add character discovery: Ousmane's military experience left him with reflexes and memories that sometimes intrude upon his peaceful life.
+- Add chat topic `ousmane_memory_mechanism_exploded` (memory; known by ousmane): "The mechanism appears to have exploded," Ousmane says, solemnly. "Your diagnosis. I have been quoting it to Frank. He was not amused." The smile reaches his eyes this time. "You also noticed I was behind cover first. Still faster than you, little brother. Some lessons stay in the legs."
 
 **Next node:** A Soldier's Gift
 
@@ -195,6 +196,8 @@ He gets to his feet, claps you on the shoulder, and marches bravely toward his f
 **On enter:**
 
 - Give Antonio the card the_rearguard.
+- Add chat topic `frank_memory_who_blew_up_the_workbench` (memory; known by frank_artifact_master): "Who blew up my workbench?" Frank asks, though the smoke has been gone for days. "Tempeli's stabilizer. The bench survived. His calculations did not." He snorts. "He tried to laugh, then he came and helped me fix the table. That's the part I care about. Tell him to bring a better sum next time."
+- Add chat topic `academy_lore_stabilizer_bang` (lore; exclude ousmane, frank_artifact_master; use once): "There was a bang in the workshop," your companion says. "Tempeli's stabilizer. He was behind a cabinet before anyone else had moved, and Frank wanted to know who blew up the workbench." A pause. "The workbench is mostly fine. The calculations, I am told, were thoroughly tested."
 - Add memory `ousmane_memory_sound_of_thunder`, known by Ousmane:
 
   "You know, Antonio," Ousmane remarks, "I've been thinking about that unfortunate stabilizer experiment." You ask whether he's finally discovered what went wrong. "Oh, certainly. I made the elementary mistake of trusting my own calculations." He smiles. "And thank you, by the way. For how you handled things afterward. I appreciated it."

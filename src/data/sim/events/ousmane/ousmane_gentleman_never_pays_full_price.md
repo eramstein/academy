@@ -46,6 +46,7 @@ You spend the walk back discussing his techniques. By the time you reach the Aca
 
 - Level up **Charisma** attribute by 1.
 - Ousmane friendship +1.
+- Add chat topic `ousmane_memory_feels_magnificent` (memory; known by ousmane): "The secret," Ousmane says, "is to make the other fellow feel he has won." You ask whether the merchant won. "Of course not. But he feels magnificent, and he has invited me to tea." He looks thoroughly satisfied. "A successful campaign. He is still telling people about his excellent price."
 
 ### Option B: Find a more profitable arrangement
 
@@ -69,6 +70,7 @@ He pauses thoughtfully.
 
 - Gain **200 gold**.
 - Ousmane respect +1.
+- Add chat topic `ousmane_memory_shopping_richer` (memory; known by ousmane): "I should bring you shopping more often," Ousmane says. "I went to the materials shop intending to spend money. We left richer." He counts an imaginary purse. "Two hundred gold, and the merchant thanked us. I am beginning to suspect you are a dangerous influence."
 
 ### Option C: Forget the price. Look at the merchandise!
 
@@ -94,3 +96,4 @@ You leave with five perfectly usable moxes.
 
 - Gain **5 moxes**.
 - Ousmane friendship +1.
+- Add chat topic `ousmane_memory_what_things_are_worth` (memory; known by ousmane): "A good negotiator knows the price of everything," Ousmane says. "A great negotiator knows what things are worth." You mention the basket of moxes. "Leftovers, according to the merchant. Treasure, according to anyone who has tried to enchant a card. Five of them, for the pleasure of our company." He grins. "I may visit him again, before he recovers his judgment."

@@ -24,6 +24,11 @@ You slowly withdraw behind a large oak. From there, Molly notices that a fallen 
 The sow lets out another rather intimidating grunt. You would appreciate it if her maternal devotion could be expressed a little less vigorously.
 
 "There's a forester's cottage not far from here," Molly says. "He might have something to help them. We could offer him what we've gathered in exchange."
+
+Effects
+
+- Add chat topic `molly_memory_dont_move` (memory; known by molly): "Don't move," Molly says, demonstrating with a very serious face. "That's what I told you, when the sow blocked the path. You followed the instruction perfectly." She smiles. "She was frightening. She was also only trying to look after three skinny babies. I was frightened and sorry for her at the same time. That happens to me rather a lot."
+
 Options
 Option A: Exchange your findings for help
 Text:
@@ -62,6 +67,7 @@ Outcomes:
 
 - Gain 3 schlupak_mushrooms.
 - Gain 3 schlupak_honey.
+- Add chat topic `molly_memory_boar_theory` (memory; known by molly): "Wild boars don't generally eat people," Molly repeats, as if reviewing a lesson. "You told me that, after we left the sow alone and took the long way." She looks relieved all over again. "I'm glad we didn't test it. The mushrooms survived. So did we. I count that as a very good afternoon."
   Option C: Find another way into the clearing
   Skill check: Intelligence — Medium.
 
@@ -84,6 +90,7 @@ Success outcomes:
 - Gift: choose 1 card among 3, from pools molly, base.
 - Add story tag molly_forest_family_helped.
 - Respect +1.
+- Add chat topic `molly_memory_muddy_baskets` (memory; known by molly): "We're much better at rescuing animals than collecting mushrooms," Molly says, laughing. "The baskets tipped over. Everything went down the muddy slope. The piglets got their acorns, though." She considers the trade. "I would do it again. Next time I'll hold the basket like it matters. The piglets already had a difficult day."
   Failure text:
 
 After a lengthy examination of the terrain, you conclude that there is no practical way to clear a passage with the equipment you have brought.
@@ -98,3 +105,4 @@ Failure outcomes:
 
 - Gain 3 schlupak_mushrooms.
 - Gain 3 schlupak_honey.
+- Add chat topic `molly_memory_forest_experts` (memory; known by molly): "I think we should leave forests to people who know about forests," Molly says. "We looked at that fallen tree for ages, and the passage stayed exactly where it was." You mention the forester. "Yes. He'll manage. We managed not to lose the honey, which is my kind of success." She grins. "Emma says the honey is excellent for artificery. I still think it's better on toast."

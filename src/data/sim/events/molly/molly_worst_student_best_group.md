@@ -39,6 +39,8 @@ Emma sets down her pen. The three of you have an evening, a pile of practice car
 
 - Add story tag `molly_study_group_attended`.
 - Add to Molly's known traits: **Academic insecurity:** Molly studies seriously but struggles with abstract artificery explanations and compares herself unfavorably to brilliant classmates. This does not reflect a lack of curiosity or practical intelligence.
+- Add chat topic `molly_memory_first_arrow` (memory; known by molly): "Could we go back to the first arrow?" Molly says, and giggles. "That's what I asked Emma. She had drawn so many. I meant the one before all the other arrows." She sobers a little. "I felt awful, making her start over. You didn't laugh at me. That helped more than the diagram."
+- Add chat topic `emma_memory_first_arrow` (memory; known by emma): "The one before all the other arrows," Emma says. She is not quite smiling. "Molly's request. I had, I admit, produced rather a lot of arrows." You mention she started again. "Of course I did. A diagram that only I can read is a private hobby, not a lesson." A pause. "She was right. That was the irritating part."
 
 ## Options
 

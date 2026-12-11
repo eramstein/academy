@@ -21,6 +21,11 @@ Her embarrassment gives way to a mischievous smile. "Actually, I think I could t
 You look at this cheerful young woman, considerably smaller than you, with her loose hair and innocent expression. One doesn't often receive such a generous invitation to make a fool of oneself.
 
 "Would you like to try?" she asks eagerly. "Just a friendly bout! First to pin the other's shoulders, and no rough stuff."
+
+Effects
+
+- Add chat topic `molly_memory_walnut_grip` (memory; known by molly): "Sometimes I do crack walnuts," Molly says, quite seriously. "You asked, after I shook your hand. It's rather messy, so I don't do it often." She looks at your fingers with sudden concern. "I didn't hurt you, did I? I forget how hard I hold on. The guards said I was too small. I had to prove them wrong."
+
 Options
 Option A: Accept the challenge
 Check: vitality hard
@@ -99,6 +104,7 @@ Outcomes:
 - Molly friendship +1.
 - Schedule a Social activity with Molly at royal-pigeon-inn on the next evening when both Antonio and Molly are free.
 - Add story tag molly_wrestling_dinner_social.
+- Add chat topic `molly_memory_chocolate_first` (memory; known by molly): "I've been thinking about the chocolate pudding," Molly says, with great seriousness. "After we wrestled, I said we might start dinner with it, and then I said that would be silly." She nods, as if settling a debate. "I still haven't decided. It depends how hungry we are. Roast potatoes are also very important."
   Option B: Make it a date
   Check: charisma hard
 
@@ -138,3 +144,4 @@ Outcomes:
 - Molly friendship +1.
 - Schedule a Social activity with Molly at royal-pigeon-inn on the next evening when both Antonio and Molly are free.
 - Add story tag molly_wrestling_dinner_social.
+- Add chat topic `molly_memory_roast_potatoes` (memory; known by molly): "I'm glad you still came to dinner," Molly says, a little shy. "I wasn't ready to call it a date. We hadn't known each other very long." She smiles. "But the roast potatoes didn't deserve to suffer for that. You agreed. I thought that was very fair."

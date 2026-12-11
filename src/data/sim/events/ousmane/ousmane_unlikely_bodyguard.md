@@ -29,6 +29,11 @@ Apparently, Ousmane has adopted another younger brother. At this rate, he may so
 
 "So!" He claps his hands. "Antonio, perfect timing. Perhaps you'd like to contribute to the young man's education?"
 
+## Effects
+
+- Add chat topic `ousmane_memory_smell_fear` (memory; known by ousmane): "Don't let him smell fear," Ousmane says, perfectly serious. "That is what I told the boy, before a negotiation over forty gold and a defective tool." You ask who the enemy was. "A merchant. There is always an army, Antonio. Sometimes it sells tongs." He grins. "Shoulders back. Eyes forward. And never apologize unless you have actually done something wrong."
+- Add chat topic `academy_lore_smell_fear` (lore; exclude ousmane; use once): "Tempeli was drilling a first-year in the town square," your companion says. "Shoulders back. Eyes forward. Do not let him smell fear." A pause. "The opponent was a merchant who would not refund a tool. The boy looked as if he were being marched to his own execution. Tempeli asked whether he had eaten."
+
 ## Options
 
 ### Option A: Let the boy fight his own battle
@@ -58,6 +63,7 @@ Ousmane watches him disappear down the street, smiling.
 - Ousmane friendship +1.
 - Ousmane respect +1.
 - Add known trait for Ousmane: _Ousmane takes younger students under his wing, helping them build confidence and stand up for themselves._
+- Add chat topic `ousmane_memory_confidence_muscle` (memory; known by ousmane): "Confidence is a muscle," Ousmane says. "The boy exercised it. He walked in, and he walked out holding forty gold as if the coins might escape." Real pleasure crosses his face. "Good lad. He'll be fine. I suspect it was the first time he has successfully complained about anything. A historic campaign."
 
 ### Option B: Show him how it's done
 
@@ -88,6 +94,7 @@ A fair point. Still, the discount voucher is rather nice.
 - Ousmane respect +1.
 - Gain 20 gold (a small reward offered by the grateful student, which Antonio can politely accept).
 - Add known trait for Ousmane: _Ousmane enjoys mentoring younger students and believes confidence is learned through experience._
+- Add chat topic `ousmane_memory_make_a_diplomat` (memory; known by ousmane): "I may yet make a diplomat of you," Ousmane says. "Firm, courteous, and effective. The merchant surrendered the gold and a discount." His smile turns wry. "You also did the boy's work for him. Forty gold saved, and a lesson postponed." He taps your shoulder. "Next time, perhaps, we let the student speak. You may keep the voucher."
 
 **On failure:**
 
@@ -170,6 +177,10 @@ He gives you a mischievous grin.
 
 "And if you're very fortunate, I might even teach you how to speak to a woman without looking as though you're negotiating a surrender."
 
+**On enter:**
+
+- Add chat topic `ousmane_memory_negotiating_surrender` (memory; known by ousmane): "Negotiating a surrender," Ousmane says, grinning. "That is the face you wear, according to me, when you speak to a woman. I offered to correct it on Wednesday evenings, along with the artificery." You ask whether the promise not to lecture still holds. "Unless you ask." He looks proud. "A generous loophole. I am very fond of it."
+
 ## Options
 
 ### Option A: Accept the invitation
@@ -218,3 +229,4 @@ He gives you a knowing look.
 - Ousmane friendship +1.
 - No recurring activity scheduled.
 - Add story tag `ousmane_study_offer_pending`, allowing a later event or conversation to accept the invitation.
+- Add chat topic `ousmane_memory_romantic_catastrophe` (memory; known by ousmane): "The offer stands," Ousmane says. "Wednesday evenings. Tools, curiosity, and a sense of humor, if you can spare one." You mention that your evenings are full. "Studies. Friends. The occasional romantic catastrophe." He does not look discouraged. "Come when you have an hour. I should be delighted to work beside you."

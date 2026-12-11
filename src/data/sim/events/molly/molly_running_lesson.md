@@ -20,6 +20,12 @@ Molly laughs. "Oh, you'll feel wonderful afterward! It's just a matter of findin
 
 Emma looks at you. It is a remarkable look: simultaneously a request for mercy and a warning not to enjoy this too much.
 
+Effects
+
+- Add chat topic `molly_memory_running_circles` (memory; known by molly): "Isn't running lovely?" Molly says, and then laughs at herself. "That's what I asked you, in the middle of the laps. Emma said lovely was an inspired word for running in circles." She considers this. "I think she was joking. I'm still not completely sure. She did look as if she needed a slower circle."
+- Add chat topic `emma_memory_running_circles` (memory; known by emma): "Lovely," Emma says, with dangerous calm. "An inspired word for running in circles. Molly used it while discussing a foal, and then went faster." You ask whether the afternoon improved. "My opinion of correspondence courses improved. My opinion of laps did not."
+- Add chat topic `academy_lore_running_circles` (lore; exclude molly, emma; use once): "Physical training was a garden stroll, if you ask Molly Moreno," your companion says. "She discussed a foal and the rain while running laps, and sped up without noticing. Emma Delamain followed. Correspondence courses were mentioned. I don't think they were a compliment."
+
 Options
 Option A: Challenge Molly to a race
 Check: vitality hard

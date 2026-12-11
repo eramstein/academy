@@ -53,6 +53,10 @@ Although, you have to admit, the flushed cheeks rather suit her.
 
 A fascinating discovery. Apparently, Emma Delamain is capable of losing her composure after all.
 
+## Effects
+
+- Add chat topic `emma_memory_cart_wife` (memory; known by emma): "My wife," Emma repeats, and the words are still an accusation. "You told a farmer I was perfectly capable of controlling my passions. Most of the time." You maintain that it got you both onto the cart. "It got you a debt. I am still calculating the interest."
+
 ## Options
 
 ### Option A: Offer to handle the crates
@@ -78,6 +82,7 @@ She retrieves the tournament documents while you set about discovering precisely
 **Outcomes:**
 
 - Emma respect +1.
+- Add chat topic `emma_memory_vegetable_management` (memory; known by emma): "A future in management," Emma says. "You took the vegetables and left me the tournament regulations. A sensible division of labor, I believe I called it." You ask whether the crates were as simple as they looked. "There were more of them than the regulations. I have decided not to hold that against you."
 
 ### Option B: Enlist your darling wife
 
@@ -100,6 +105,7 @@ Emma nearly drops a cabbage.
 **Outcomes:**
 
 - Emma friendship +1.
+- Add chat topic `emma_memory_young_love_cabbage` (memory; known by emma): "Young love," Emma says, in the farmer's voice, and has to stop. "He said it while we were loading cabbages, and I nearly dropped one on your foot." You remind her of the threats. "Those were sincere. The cabbage was an accident. I am still deciding which of the two I prefer to remember."
 
 ### Option C: Appeal to the farmer's sense of history
 
@@ -128,6 +134,7 @@ A little later, as you wrestle with a particularly stubborn sack of potatoes, Em
 **Outcomes:**
 
 - Emma friendship +1.
+- Add chat topic `emma_memory_root_vegetables` (memory; known by emma): "The heroes of Falkenheim," Emma says. "Defeated by root vegetables." You suggest history will remember the sacrifice. "History will be very selective. It generally is, when potatoes are involved."
 
 ---
 

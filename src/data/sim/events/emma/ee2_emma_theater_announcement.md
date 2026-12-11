@@ -58,4 +58,5 @@ Effects
 
 Schedule emma_theater_rehearsal for the next Sunday afternoon at academy_hall
 
-Add lore academy_peter_pan_production: Professor Lombard has conscripted students into a production of Peter Pan, with Antonio as Peter, Emma as Tinker Bell, Molly as the crocodile, and Farid as Captain Hook.
+- Add chat topic `academy_peter_pan_production` (lore; exclude emma; use once): "Professor Lombard is staging Peter Pan," your companion says. "Fibonacci is Peter. Delamain is Tinker Bell, which she took as an insult to her height. She asked whether the fairy is allowed to speak." A grin. "Molly is the crocodile. She demonstrated. Several of us have not put our feet back down. Farid is Hook, on account of the knives. He says there were three, and they were different."
+- Add chat topic `emma_memory_six_inch_fairy` (memory; known by emma): "Six inches," Emma says. "And a thimble for a bedroom. I have reviewed the working conditions. They remain unacceptable." You mention you took it up with management. "Did management grant the fairy the power of speech?" She waits, one eyebrow raised. "I thought not. I shall register my objections in whatever language fairies are permitted."

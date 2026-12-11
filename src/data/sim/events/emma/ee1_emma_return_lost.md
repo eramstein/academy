@@ -86,6 +86,7 @@ But she smiles again, and this time it lasts.
 **Outcomes:**
 
 - Emma respect +1.
+- Add chat topic `emma_memory_dont_fish` (memory; known by emma): "Don't fish for compliments, Fibonacci," Emma says. "It is undignified." You mention that reaching the late rounds at Falkenheim was rather effective. She almost smiles. "That was the compliment. You are not getting a second one for noticing it."
 
 ### Option B: Promise to do better next time
 
@@ -118,6 +119,7 @@ You stare at her.
 **Outcomes:**
 
 - Emma rivalry +1.
+- Add chat topic `emma_memory_preliminary_effort` (memory; known by emma): "An encouraging preliminary effort," Emma says, savoring it. "That is what I called several weeks of preparation, after we lost." You ask what a proper effort would look like. "Coming back, and making them regret the lesson." Her eyes are bright. "I have already started the list."
 
 ### Option C: Suggest that she deserves a break
 
@@ -148,6 +150,7 @@ A pause.
 **Outcomes:**
 
 - Emma friendship +1.
+- Add chat topic `emma_memory_worse_company` (memory; known by emma): "The company could be worse," Emma says, as if granting a concession. "I believe that was my review of the ride home." You call it high praise. "Don't let it go to your head." She glances aside, almost smiling. "The countryside was rather pretty. I am prepared to admit that much, and no more."
 
 ---
 

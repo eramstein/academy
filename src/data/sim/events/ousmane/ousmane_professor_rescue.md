@@ -46,6 +46,7 @@ He departs with a cheerful wave, apparently quite capable of rescuing the profes
 - Ousmane undertakes the rescue independently.
 - Story tag `ousmane_rescue_declined`.
 - Event ends.
+- Add chat topic `ousmane_memory_fond_of_pudding` (memory; known by ousmane): "You were to tell the cafeteria I died thinking fondly of their pudding," Ousmane says. "I see you were spared the errand." You ask after the professor. "Retrieved. The forest disagreed with my map, and the professor disagreed with coming down." He grins. "Next time, little brother, you carry the pack. Delegation was less entertaining than I hoped."
 
 ---
 
@@ -140,6 +141,7 @@ Ousmane looks at the ruined mechanism. "I would have preferred a less practical 
 - Ousmane friendship +1.
 - Ousmane respect +1.
 - Continue to node `rescue_reward`.
+- Add chat topic `ousmane_memory_less_practical` (memory; known by ousmane): "I would have preferred a less practical demonstration," Ousmane says. "The professor called the near-collapse an excellent study of load distribution, and began a note." He chuckles. "I was still holding the rope. Between us, I think we both did our jobs."
 
 ### Option B: Examine the mechanism and find a better solution.
 
@@ -163,6 +165,7 @@ Ousmane places a firm hand on his shoulder. "You shall be able to continue them 
 
 - Ousmane respect +2.
 - Continue to node `rescue_reward`.
+- Add chat topic `ousmane_memory_more_civilized` (memory; known by ousmane): "Your way was considerably more civilized," Ousmane says. "I was ready to solve it with a rope and a great deal of muscle. You lowered him on his own machine." He grins. "He wished to continue his observations. I wished him to continue them on the ground. He is on the ground. He has not stopped observing."
 
 **On failure:**
 
@@ -180,6 +183,7 @@ He secures the platform with his rope and guides the professor down.
 
 - Ousmane friendship +1.
 - Continue to node `rescue_reward`.
+- Add chat topic `ousmane_memory_which_part_not_to_touch` (memory; known by ousmane): "We now know which part not to touch," Ousmane says cheerfully. "The cog. It came away in your hand, and the platform took a sudden interest in the ditch." You wince. "A valuable contribution. The professor shouted fascinating with admirable conviction." He claps your shoulder. "I have heard battle cries with less feeling."
 
 ### Option C: Attempt a daring rescue.
 
@@ -204,6 +208,7 @@ You secure the professor, and Ousmane lowers you both to safety. Glützenbaum is
 - Ousmane friendship +1.
 - Ousmane respect +1.
 - Continue to node `rescue_reward`.
+- Add chat topic `ousmane_memory_brave_or_stupid` (memory; known by ousmane): "Very brave, or very stupid," Ousmane says. "You suggested it might be both. I told you most military decorations are awarded for precisely that combination." He looks you over, as if checking the count of limbs. "Next time we try something that does not shorten my life. I have plans, and they do not include watching you climb ruined towers."
 
 **On failure:**
 
@@ -219,6 +224,7 @@ He hauls you back to safety, secures the platform himself, and lowers Glützenba
 
 - Ousmane friendship +1.
 - Continue to node `rescue_reward`.
+- Add chat topic `ousmane_memory_join_the_professor` (memory; known by ousmane): "Traditionally," Ousmane says, enjoying himself, "the objective is to rescue the professor, not to join him." You mention the rope. "The rope did its duty. You dangled with great dignity, all things considered." He grins. "We shall call it a reconnaissance of the ditch. I would prefer not to repeat it."
 
 ---
 
@@ -302,3 +308,9 @@ Ousmane lowers his voice.
 "Next time, remind me to volunteer for a mission involving someone less talkative. A missing librarian, perhaps."
 
 You suspect the Academy has rarely seen a rescue operation in which the rescued party was quite so reluctant to stop discussing the circumstances of his rescue.
+
+**On enter:**
+
+- Add chat topic `ousmane_memory_missing_librarian` (memory; known by ousmane): "Next time," Ousmane says, "we volunteer for a missing librarian." You mention Professor Glützenbaum was grateful. "He was. He is also still talking." He lowers his voice. "The terrain disagreed with our intelligence. We were never lost. We were merely early."
+- Add chat topic `glutzenbaum_memory_lifting_mechanism` (memory; known by glutzenbaum): "A fascinating lifting mechanism," Professor Glützenbaum says, brightening. "Still operational! It had given rather more thought to going up than to coming down." You mention the creak. "Yes. I did ask not to be dropped. Young Tempeli said he would take it into consideration." He beams. "And he did. Mostly. I have notes enough for a paper."
+- Add chat topic `academy_lore_schlupak_rescue` (lore; exclude ousmane, glutzenbaum; use once): "Professor Glützenbaum was collected from a watchtower in the Forest of Schlupak," your companion says. "Tempeli commanded. Fibonacci carried the pack. The map was turned upside down at least once." A pause. "The professor has been explaining the mechanism ever since. Tempeli has asked that the next missing person be someone quieter."

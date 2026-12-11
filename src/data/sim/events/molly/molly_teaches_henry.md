@@ -24,6 +24,11 @@ Molly notices you and waves, looking simultaneously pleased and embarrassed.
 
 Molly beams at him, then looks at you expectantly.
 
+## Effects
+
+- Add chat topic `molly_memory_essence_wrestling` (memory; known by molly): "Green is how hard you can hold someone down," Molly explains, settling into the idea. "Blue is knowing where to put your hands. That's how I taught Henry about essence. He understood it at once." She looks pleased, then uncertain. "I hope that was allowed. The textbook uses many more words, and none of them are about wrestling."
+- Add chat topic `henry_memory_essence_wrestling` (memory; known by henry): "Molly explained essence with wrestling," Henry says, shy and pleased. "Green is the hold. Blue is where your hands go." He hesitates. "I understood that better than the chapter. I have not tried the demonstration. The library seems like the wrong place to be pinned."
+
 ## Options
 
 ### Option A: Help her become a better teacher

@@ -263,7 +263,7 @@
         "count": 2
       }
     ],
-    "poolKeys": ["ousamne", "base"],
+    "poolKeys": ["ousmane", "base"],
     "type": "unit",
     "power": 2,
     "maxHealth": 6,

@@ -41,6 +41,7 @@ A few minutes and a considerable amount of swearing later, you recover the teapo
 
 - Ousmane friendship +1.
 - Add memory `ousmane_memory_unbreakable_teapot`, known by ousmane: Ousmane greets you with a broad grin. "Antonio! I've been considering improvements to our famous teapot." You suggest reinforcing the workbench this time. "An excellent thought! Though I was considering making the teapot even stronger." You remind him that the teapot wasn't the problem. "Details, my friend. You mustn't let details stand in the way of progress."
+- Add chat topic `academy_lore_indestructible_teapot` (lore; exclude ousmane; use once): "Tempeli tested an indestructible teapot in the workshop," your companion says. "The teapot survived the hammer. The workbench did not. Neither, I am told, did the crockery in the room below." A pause. "He called the experiment a complete success. He had made no promises about the building."
 
 ## Options
 

@@ -256,6 +256,17 @@
             "knownByNpcKeys": ["molly"]
           }
         }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "molly_memory_it_gets_worse",
+            "type": "memory",
+            "text": "\"I was so relieved you were new too,\" Molly says. \"Not that being new is good. It's just nicer when you aren't the only one with no idea what the diagrams mean.\" She brightens. \"I still have spare parchment, if you need it. I bought extra. In case the first year really does get worse.\"",
+            "knownByNpcKeys": ["molly"]
+          }
+        }
       }
     ]
   },
@@ -479,6 +490,42 @@
         "triggerType": "period",
         "parameters": {
           "period": "afternoon"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "molly_memory_running_circles",
+            "type": "memory",
+            "text": "\"Isn't running lovely?\" Molly says, and then laughs at herself. \"That's what I asked you, in the middle of the laps. Emma said lovely was an inspired word for running in circles.\" She considers this. \"I think she was joking. I'm still not completely sure. She did look as if she needed a slower circle.\"",
+            "knownByNpcKeys": ["molly"]
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "emma_memory_running_circles",
+            "type": "memory",
+            "text": "\"Lovely,\" Emma says, with dangerous calm. \"An inspired word for running in circles. Molly used it while discussing a foal, and then went faster.\" You ask whether the afternoon improved. \"My opinion of correspondence courses improved. My opinion of laps did not.\"",
+            "knownByNpcKeys": ["emma"]
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "academy_lore_running_circles",
+            "type": "lore",
+            "text": "\"Physical training was a garden stroll, if you ask Molly Moreno,\" your companion says. \"She discussed a foal and the rain while running laps, and sped up without noticing. Emma Delamain followed. Correspondence courses were mentioned. I don't think they were a compliment.\"",
+            "useOnlyOnce": true,
+            "excludeNpcKeys": ["molly", "emma"]
+          }
         }
       }
     ],
@@ -731,6 +778,19 @@
         }
       }
     ],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "molly_memory_walnut_grip",
+            "type": "memory",
+            "text": "\"Sometimes I do crack walnuts,\" Molly says, quite seriously. \"You asked, after I shook your hand. It's rather messy, so I don't do it often.\" She looks at your fingers with sudden concern. \"I didn't hurt you, did I? I forget how hard I hold on. The guards said I was too small. I had to prove them wrong.\"",
+            "knownByNpcKeys": ["molly"]
+          }
+        }
+      }
+    ],
     "optionTemplates": [
       {
         "text": "Accept the challenge",
@@ -843,6 +903,15 @@
                 "parameters": {
                   "tag": "molly_wrestling_dinner_social"
                 }
+              },
+              {
+                "type": "add_chat_topic",
+                "parameters": {
+                  "key": "molly_memory_chocolate_first",
+                  "type": "memory",
+                  "text": "\"I've been thinking about the chocolate pudding,\" Molly says, with great seriousness. \"After we wrestled, I said we might start dinner with it, and then I said that would be silly.\" She nods, as if settling a debate. \"I still haven't decided. It depends how hungry we are. Roast potatoes are also very important.\"",
+                  "knownByNpcKeys": ["molly"]
+                }
               }
             ]
           },
@@ -934,6 +1003,15 @@
                   "parameters": {
                     "tag": "molly_wrestling_dinner_social"
                   }
+                },
+                {
+                  "type": "add_chat_topic",
+                  "parameters": {
+                    "key": "molly_memory_roast_potatoes",
+                    "type": "memory",
+                    "text": "\"I'm glad you still came to dinner,\" Molly says, a little shy. \"I wasn't ready to call it a date. We hadn't known each other very long.\" She smiles. \"But the roast potatoes didn't deserve to suffer for that. You agreed. I thought that was very fair.\"",
+                    "knownByNpcKeys": ["molly"]
+                  }
                 }
               ]
             }
@@ -966,6 +1044,20 @@
         "triggerType": "period",
         "parameters": {
           "periods": ["evening"]
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "academy_lore_pajama_invitation",
+            "type": "lore",
+            "text": "\"Molly Moreno asked Fibonacci to spend the night,\" your companion says. \"In the cafeteria. She mentioned chocolate, pillows, and something he could wear. Her room at the Royal Pigeon, she added, in case anyone had missed it.\" A pause. \"Half the room stopped chewing. She did not seem to notice.\"",
+            "useOnlyOnce": true,
+            "excludeNpcKeys": ["molly", "emma"]
+          }
         }
       }
     ],
@@ -1045,6 +1137,19 @@
     "nodes": {
       "the_party": {
         "text": "The Royal Pigeon Inn has never looked more respectable. Its polished corridors, velvet carpets, and discreetly attentive staff seem designed to assure wealthy travelers that nothing undignified has ever happened within its walls.\n\nOn the way upstairs, you remind yourself to be mature, considerate, and above all prepared for whatever Molly has in mind. _Naturally._ The fact that you have adjusted your collar three times is merely a coincidence.\n\nMolly opens the door with a brilliant smile. \"You're here! Come in, come in!\"\n\nHer room makes a brave attempt to challenge the inn's reputation.\n\nThe chairs have been pushed aside, cushions cover the carpet, and an impressive mountain of pillows occupies the middle of the room. A tray holds two steaming mugs of chocolate and enough biscuits to sustain a small military campaign. Molly is wearing a comfortable cream linen nightshirt and loose trousers, her short hair even more unruly than usual.\n\n_Pillows everywhere. A nightshirt. A private room._\n\nYour imagination rallies for one last, rather heroic effort.\n\n\"I made us a fort!\" Molly announces proudly, pointing at an arrangement of cushions and blankets. \"And I found my old favorite pajamas for you. I hope these fit. They're rather large on me, but you are rather large compared with me, so it should work out splendidly.\"\n\nOh.\n\n_Oh._\n\nThe truth arrives with the slow, terrible majesty of a collapsing cathedral. She means a pajama party. An actual pajama party. With pajamas.\n\nFor one brief, shameful moment, you contemplate the distance between the evening you imagined and the evening arranged before you. Then Molly holds up the spare trousers, looking so delighted by her preparations that the disappointment begins to seem rather foolish.\n\nThe trousers fit. The top is a little short in the sleeves. Molly considers you for a moment and nods with satisfaction.\n\n\"Perfect! Now, the first rule of pajama parties is that nobody has to be terribly grown-up. The second rule is that we mustn't spill chocolate on Margaret's carpet. She was _very_ particular about that.\"\n\n\"And the third rule?\" you ask.\n\n\"Oh, there isn't one. I only thought of two.\" She takes a mug, settles cross-legged among the cushions, and looks up at you expectantly.\n\nYou take a biscuit. The chocolate smells wonderful. Against all expectations—and perhaps against your better judgment—you find yourself smiling.",
+        "effects": [
+          {
+            "effect": {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "molly_memory_two_rules",
+                "type": "memory",
+                "text": "\"There are two rules at a pajama party,\" Molly says, counting them on her fingers. \"Nobody has to be terribly grown-up. And we mustn't spill chocolate on Margaret's carpet. She was very particular.\" You ask about a third rule. \"I only thought of two. Two seems like plenty, if everyone is having a nice time.\"",
+                "knownByNpcKeys": ["molly"]
+              }
+            }
+          }
+        ],
         "optionTemplates": [
           {
             "text": "Declare a pillow war",
@@ -1152,6 +1257,17 @@
         "triggerType": "period",
         "parameters": {
           "period": "morning"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "move",
+          "parameters": {
+            "placeKey": "gray_mountains",
+            "characterKeys": ["player", "molly"]
+          }
         }
       }
     ],
@@ -1265,17 +1381,6 @@
     "emotion": "happy",
     "image": "molly_lake_above_town.jpg",
     "imageSize": "large",
-    "effects": [
-      {
-        "effect": {
-          "type": "move",
-          "parameters": {
-            "placeKey": "gray_mountains",
-            "characterKeys": ["player", "molly"]
-          }
-        }
-      }
-    ],
     "nodes": {
       "molly_lake_fun": {
         "text": "Molly wades in enthusiastically, swims several yards, and turns to wave.\n\n\"Come on! Don't be shy!\"\n\nYou're beginning to suspect that Molly is considerably less shy than she sometimes appears. Well, there's only one thing for it. You leave your shirt and trousers on the bank, keeping your modest swimming underclothes, and try to ignore the enormous grin with which Molly observes your preparations.\n\nYou join her in the water. Almost immediately, a small complication presents itself. Molly's practical linen swimming top, perfectly modest on dry land, has become rather less discreet now that it's soaked. Apparently, the lake has very strong opinions about the laws of transparency.\n\nYou're doing your best to behave like a civilized scholar when Molly notices that the view has had a noticeable effect on your composure. Her eyes widen for a heartbeat. Then she breaks into a delighted, wicked little smile.\n\n\"Well, Antonio! It seems I'm not the only one who knows how to cast Giant Growth. And I thought you only used that card in _Hordes_!\"\n\nThere are moments when a rigorous education in magical theory is of absolutely no assistance whatsoever.\n\nMolly glides closer, still smiling. \"If you'd like,\" she adds, lowering her voice, \"I could try reversing the effect.\"\n\n_Gulp._",
@@ -1535,6 +1640,18 @@
           "type": "add_story_tag",
           "parameters": {
             "tag": "molly_noble_conduct_seen"
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "academy_lore_thursday_rags",
+            "type": "lore",
+            "text": "\"Molly Moreno was scrubbing ink off a corridor floor with the cleaners,\" your companion says. \"Someone told her a duke's daughter ought not to. She cried. Then she asked whether they still needed her on Thursday.\" A small pause. \"They said yes. She wrote it down while she was still crying. I found that difficult to argue with.\"",
+            "useOnlyOnce": true,
+            "excludeNpcKeys": ["molly"]
           }
         }
       }
@@ -1926,6 +2043,17 @@
             "description": "Molly readily volunteers for practical work, but enthusiasm sometimes outruns her knowledge. She can admit mistakes and is keen to learn rather than leave the work to others."
           }
         }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "molly_memory_times_four",
+            "type": "memory",
+            "text": "\"I multiplied the recipe by four,\" Molly says, wincing and smiling at once. \"We were short-handed, and I wanted enough for everyone. Including the salt. And perhaps the pepper.\" She lowers her voice. \"The cook has asked me to taste things now. Before they become a committee.\"",
+            "knownByNpcKeys": ["molly"]
+          }
+        }
       }
     ],
     "optionTemplates": [
@@ -1966,6 +2094,15 @@
               "key": "molly_memory_kitchen_recipe",
               "type": "memory",
               "text": "Molly beams when you mention cooking. \"I've been practicing the stew you taught me! I even remembered to taste it before adding salt.\" She lowers her voice conspiratorially. \"The cook says that's the first principle of not poisoning an entire dining hall.\"",
+              "knownByNpcKeys": ["molly"]
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "molly_memory_onions_mind",
+              "type": "memory",
+              "text": "\"Do onions mind being browned?\" Molly asks, and then covers her mouth. \"I'm sorry. That's what I asked you in the kitchen, right after the sensible question. Everyone had to think about it.\" She looks genuinely curious again. \"I still don't know. They smell happier, at least. I hope that counts.\"",
               "knownByNpcKeys": ["molly"]
             }
           }
@@ -2239,6 +2376,28 @@
             "description": "Molly studies seriously but struggles with abstract artificery explanations and compares herself unfavorably to brilliant classmates. This does not reflect a lack of curiosity or practical intelligence."
           }
         }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "molly_memory_first_arrow",
+            "type": "memory",
+            "text": "\"Could we go back to the first arrow?\" Molly says, and giggles. \"That's what I asked Emma. She had drawn so many. I meant the one before all the other arrows.\" She sobers a little. \"I felt awful, making her start over. You didn't laugh at me. That helped more than the diagram.\"",
+            "knownByNpcKeys": ["molly"]
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "emma_memory_first_arrow",
+            "type": "memory",
+            "text": "\"The one before all the other arrows,\" Emma says. She is not quite smiling. \"Molly's request. I had, I admit, produced rather a lot of arrows.\" You mention she started again. \"Of course I did. A diagram that only I can read is a private hobby, not a lesson.\" A pause. \"She was right. That was the irritating part.\"",
+            "knownByNpcKeys": ["emma"]
+          }
+        }
       }
     ]
   },
@@ -2257,6 +2416,17 @@
         "parameters": {
           "tag": "nimbelungen_follow_the_rabbit",
           "value": 1
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "move",
+          "parameters": {
+            "placeKey": "cafeteria",
+            "characterKeys": ["player", "molly"]
+          }
         }
       }
     ],
@@ -2308,17 +2478,6 @@
     "emotion": "sad",
     "image": "molly_herberts_new_home.jpg",
     "imageSize": "large",
-    "effects": [
-      {
-        "effect": {
-          "type": "move",
-          "parameters": {
-            "placeKey": "cafeteria",
-            "characterKeys": ["player", "molly"]
-          }
-        }
-      }
-    ],
     "nodes": {
       "molly_herberts_cloister": {
         "text": "You lead Molly through the Academy courtyard, past the ivy-covered fountain, and into the narrow passage concealed along the eastern wall.\n\nShe follows with growing curiosity.\n\n\"How did you find this place?\"\n\n\"Professor Nimbelungen told me about it.\"\n\n\"Oh! Is he the one who keeps challenging students to Hordes matches in the middle of lectures?\"\n\n\"The very same.\"\n\n\"And he told you about a secret garden?\"\n\n\"More or less. First I had to defeat the guardian.\"\n\nMolly stops.\n\n\"The guardian?\"\n\n\"An animated stone statue.\"\n\nHer eyes widen.\n\n\"You fought an animated statue?\"\n\n\"At Hordes.\"\n\nShe considers this.\n\n\"That does sound like Professor Nimbelungen.\"\n\nYou reach the entrance. The stone guardian remains motionless on its pedestal, looking every inch an ordinary piece of ancient Academy architecture.\n\nMolly eyes it suspiciously as you pass.\n\n\"I don't suppose it plays against rabbits?\"\n\n\"I sincerely hope not.\"\n\nBeyond the archway, the hidden cloister opens before you.\n\nThe evening light falls softly across weathered columns and ivy-covered walls. Wildflowers grow between the flagstones, and thick patches of clover cover the ground. The old fountain stands in the center, its basin collecting clear water from a little trickle that has somehow resumed flowing since your last visit.\n\nYou make a mental note to investigate that particular mystery another day.\n\nMolly stops, looking around in wonder.\n\n\"Oh, Antonio...\"\n\nShe walks slowly into the courtyard, Herbert held against her chest.\n\n\"It's beautiful!\"\n\nShe kneels beside a patch of clover and lowers the rabbit into the grass.\n\nHerbert sniffs cautiously. Takes two tentative hops.\n\nThen immediately begins eating.\n\n\"Look!\" Molly whispers excitedly. \"He likes it!\"\n\nYou inspect the surroundings together. The high walls offer shelter, the plants provide plenty of food, and the fountain supplies fresh water. There are quiet corners where a small rabbit could hide or sleep undisturbed.\n\nBest of all, the only regular visitor appears to be a stone statue whose principal interest is competitive card gaming.\n\n\"I can come and see him every day,\" Molly says, her face brightening. \"And bring him treats! And perhaps make him a little shelter for when it rains!\"\n\nShe turns to you, beaming.\n\n\"Antonio, this is perfect!\"\n\nThen, quite suddenly, she throws her arms around your neck.\n\n\"Oh, thank you!\"\n\n{{ cloisterAffection }}\n\nA little while later, Molly sits up and looks around.\n\n\"Antonio?\"\n\n\"Yes?\"\n\n\"Where's Herbert?\"\n\nYou both look toward the patch of clover.\n\nNo rabbit.\n\nYou check beneath a nearby bush.\n\nNothing.\n\nBehind the fountain.\n\nStill nothing.\n\nMolly's expression begins to change.\n\n\"Oh no. Oh, please, not again...\"\n\nYou stand, scanning the courtyard.\n\nSomewhere in the back of your mind, a certain professor's handwriting suddenly becomes very difficult to ignore.\n\nFollow the rabbit.\n\nYou decide not to mention this.\n\nExplaining that you suspect her beloved pet may be an instrument in a deranged professor's treasure hunt would probably sound rather silly.\n\nEven by Academy standards.\n\n\"Don't worry,\" you tell her. \"He can't have gone far.\"\n\nYou begin searching the cloister together.\n\nThen you hear something.\n\nCrunch. Crunch. Crunch.\n\nMolly freezes.\n\n\"Herbert?\"\n\nCrunch.\n\nYou follow the sound toward a shadowy corner, where ivy tumbles over the base of an old stone bench.\n\nAnd there he is.\n\nHerbert sits triumphantly beside a small parcel wrapped in brown paper, enthusiastically devouring an enormous carrot.\n\nThe parcel has been thoroughly investigated by rabbit teeth.\n\nMolly scoops him up.\n\n\"Herbert! You naughty little thing! You frightened me!\"\n\nHerbert continues chewing, entirely unrepentant.\n\nYou pick up the parcel.\n\nInside, beneath the remains of the carrot, are two green Hordes cards.\n\nOne depicts a tiny, harmless-looking rabbit that grows to monstrous proportions when threatened.\n\nThe other depicts a peaceful stone cloister, its ancient walls sheltering wounded creatures.\n\nYou stare at them.\n\nOf course.\n\nOf course.\n\nProfessor Nimbelungen.\n\nSomewhere in the Academy, a mad genius is probably laughing himself sick.\n\nMolly peers over your shoulder.\n\n\"Oh! Those are lovely!\"\n\nYou explain that the parcel appears to be part of a treasure hunt arranged by Professor Nimbelungen. Apparently, Herbert has just solved a mystery that defeated your considerable intellectual abilities.\n\nMolly looks delighted.\n\n\"Herbert found treasure?\"\n\n\"Apparently.\"\n\nShe lifts the rabbit to eye level.\n\n\"Who's a clever little boy? You are! Yes, you are!\"\n\nHerbert accepts this praise with the modest dignity of someone who has just eaten most of the evidence.\n\nMolly studies the cards.\n\n\"Well, there are two of them. We should each take one!\"\n\nShe looks at you with a warm smile.\n\n\"You found the place, Antonio. You choose first.\"",
@@ -2579,6 +2738,15 @@
             "parameters": {
               "patternKey": "artificery_for_dummies"
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "molly_memory_lucky_notebook",
+              "type": "memory",
+              "text": "\"You found such a good notebook under that desk,\" Molly says. \"I was a little jealous. Then I went back to my textbook, and the textbook went back to winning.\" She laughs. \"If it ever surrenders, I'll let you know. Until then, lucky you.\"",
+              "knownByNpcKeys": ["molly"]
+            }
           }
         ]
       }
@@ -2605,6 +2773,30 @@
         "triggerType": "place",
         "parameters": {
           "placeKey": "library"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "molly_memory_essence_wrestling",
+            "type": "memory",
+            "text": "\"Green is how hard you can hold someone down,\" Molly explains, settling into the idea. \"Blue is knowing where to put your hands. That's how I taught Henry about essence. He understood it at once.\" She looks pleased, then uncertain. \"I hope that was allowed. The textbook uses many more words, and none of them are about wrestling.\"",
+            "knownByNpcKeys": ["molly"]
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "henry_memory_essence_wrestling",
+            "type": "memory",
+            "text": "\"Molly explained essence with wrestling,\" Henry says, shy and pleased. \"Green is the hold. Blue is where your hands go.\" He hesitates. \"I understood that better than the chapter. I have not tried the demonstration. The library seems like the wrong place to be pinned.\"",
+            "knownByNpcKeys": ["henry"]
+          }
         }
       }
     ],
@@ -2811,6 +3003,16 @@
               "text": "Molly grins when she sees you. \"Watch yourself, Antonio. I've been practicing my throwing technique.\" She pauses, looking entirely too pleased with herself. \"The leaves are nearly gone, but I'm sure I can find something suitable.\"",
               "knownByNpcKeys": ["molly"]
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "academy_lore_leaf_battle",
+              "type": "lore",
+              "text": "\"Fibonacci and Moreno were seen in the courtyard, under a great many leaves,\" your companion says. \"It began with a handful. Moreno answered by throwing herself into the largest pile. I am told the textbooks survived. The students required a moment.\"",
+              "useOnlyOnce": true,
+              "excludeNpcKeys": ["molly"]
+            }
           }
         ]
       }
@@ -2860,6 +3062,18 @@
             "description": "Molly has passed her examinations and is beginning to believe she belongs at the Academy."
           }
         }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "academy_lore_molly_passed",
+            "type": "lore",
+            "text": "\"Molly Moreno passed her artificery examination,\" your companion says. \"Not by much. She has been very clear about that. She checked the notice five times, in case the word Pass was playing a trick.\" A small smile. \"It wasn't. She looked as if the Academy had finally made room.\"",
+            "useOnlyOnce": true,
+            "excludeNpcKeys": ["molly"]
+          }
+        }
       }
     ],
     "optionTemplates": [
@@ -2885,6 +3099,15 @@
             "parameters": {
               "count": 3,
               "poolKeys": ["molly", "base"]
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "molly_memory_another_excuse",
+              "type": "memory",
+              "text": "\"Don't think you've escaped dinner,\" Molly says, pleased with herself. \"I offered, after I passed, and you said seeing me manage was enough. That was sweet.\" She taps your arm. \"I'll find another excuse. I have already started a list. Most of them involve pudding.\"",
+              "knownByNpcKeys": ["molly"]
             }
           }
         ]
@@ -3020,6 +3243,19 @@
         }
       }
     ],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "molly_memory_dont_move",
+            "type": "memory",
+            "text": "\"Don't move,\" Molly says, demonstrating with a very serious face. \"That's what I told you, when the sow blocked the path. You followed the instruction perfectly.\" She smiles. \"She was frightening. She was also only trying to look after three skinny babies. I was frightened and sorry for her at the same time. That happens to me rather a lot.\"",
+            "knownByNpcKeys": ["molly"]
+          }
+        }
+      }
+    ],
     "optionTemplates": [
       {
         "text": "Exchange your findings for help",
@@ -3076,6 +3312,15 @@
               "resourceType": "schlupak_honey",
               "amount": 3
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "molly_memory_boar_theory",
+              "type": "memory",
+              "text": "\"Wild boars don't generally eat people,\" Molly repeats, as if reviewing a lesson. \"You told me that, after we left the sow alone and took the long way.\" She looks relieved all over again. \"I'm glad we didn't test it. The mushrooms survived. So did we. I count that as a very good afternoon.\"",
+              "knownByNpcKeys": ["molly"]
+            }
           }
         ]
       },
@@ -3111,6 +3356,15 @@
                 "relationParameter": "respect",
                 "amount": 1
               }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "molly_memory_muddy_baskets",
+                "type": "memory",
+                "text": "\"We're much better at rescuing animals than collecting mushrooms,\" Molly says, laughing. \"The baskets tipped over. Everything went down the muddy slope. The piglets got their acorns, though.\" She considers the trade. \"I would do it again. Next time I'll hold the basket like it matters. The piglets already had a difficult day.\"",
+                "knownByNpcKeys": ["molly"]
+              }
             }
           ],
           "failureEffects": [
@@ -3132,6 +3386,15 @@
               "parameters": {
                 "resourceType": "schlupak_honey",
                 "amount": 3
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "molly_memory_forest_experts",
+                "type": "memory",
+                "text": "\"I think we should leave forests to people who know about forests,\" Molly says. \"We looked at that fallen tree for ages, and the passage stayed exactly where it was.\" You mention the forester. \"Yes. He'll manage. We managed not to lose the honey, which is my kind of success.\" She grins. \"Emma says the honey is excellent for artificery. I still think it's better on toast.\"",
+                "knownByNpcKeys": ["molly"]
               }
             }
           ]
@@ -3191,6 +3454,15 @@
             "parameters": {
               "amount": 200
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "molly_memory_no_more_potatoes",
+              "type": "memory",
+              "text": "\"You never wish to see another potato,\" Molly says, delighted. \"That's what you told me, after the banquet. Mrs. Mathilda had you peeling them while I taught the children.\" She tries to look repentant, and fails. \"I did say you could keep the money. Potatoes are extra. I'm sorry. A little.\"",
+              "knownByNpcKeys": ["molly"]
+            }
           }
         ]
       },
@@ -3222,6 +3494,15 @@
                 "text": "\"I've started writing down my promises before making new ones,\" Molly tells you proudly. \"Of course, now I occasionally need a second piece of paper. But it's progress!\"",
                 "knownByNpcKeys": ["molly"]
               }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "molly_memory_dont_tell_emma",
+                "type": "memory",
+                "text": "\"You didn't tell Emma, did you?\" Molly asks, lowering her voice. \"I said that when she does something clever, I sometimes think she's showing off. And that you make cleverness look useful.\" She winces. \"That sounds dreadful, said twice. Please still don't tell her. I like Emma very much. I would just rather she didn't hear that particular sentence.\"",
+                "knownByNpcKeys": ["molly"]
+              }
             }
           ],
           "failureEffects": [
@@ -3237,6 +3518,15 @@
                 "characterKey": "molly",
                 "relationParameter": "respect",
                 "amount": 1
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "molly_memory_before_the_library",
+                "type": "memory",
+                "text": "\"We scheduled me to be at the inn before I left the library,\" Molly says, and starts giggling. \"Your timetable was very confident. It did not include lunch, or the time it takes to walk across town.\" She squeezes your arm. \"We wrote apologies instead. The students were kind. I think they were relieved not to attempt your route.\"",
+                "knownByNpcKeys": ["molly"]
               }
             }
           ]
@@ -3363,6 +3653,40 @@
         }
       }
     ],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "molly_memory_picnic_rabbit",
+            "type": "memory",
+            "text": "\"A rabbit stole a strawberry,\" Molly says, still indignant on the strawberry's behalf. \"Right in the middle of my elegant picnic. I shouted that it was for you, and I chased it for three steps.\" She laughs. \"Then I remembered I was supposed to be romantic, and I sat down again. The rabbit did not return the strawberry. I have made my peace with the rabbit. Mostly.\"",
+            "knownByNpcKeys": ["molly"]
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "molly_memory_not_mysterious",
+            "type": "memory",
+            "text": "\"Emma helped me choose that dress,\" Molly admits. \"She made me promise not to tell you why. I told you in the very next breath.\" She covers her face, smiling. \"I'm really not good at mysterious. Emma should have known. I get excited, and then everybody knows everything.\"",
+            "knownByNpcKeys": ["molly"]
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "relation_tag",
+            "parameters": {
+              "characterKey": "molly",
+              "relationTag": "Molly is not as shy as you thought",
+              "value": -1
+            }
+          }
+        ]
+      }
+    ],
     "optionTemplates": [
       {
         "text": "Kiss her",
@@ -3411,6 +3735,15 @@
             "type": "add_story_tag",
             "parameters": {
               "tag": "molly_romance_declined"
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "molly_memory_too_much_food",
+              "type": "memory",
+              "text": "\"I made far too much food for that picnic,\" Molly says. \"I wasn't going to carry it all back, so we ate it. Pastries included.\" She is quiet for a moment, then smiles. \"Thank you for telling me the truth. I'd rather know. And I'd rather still be able to laugh with you afterward. We managed both.\"",
+              "knownByNpcKeys": ["molly"]
             }
           }
         ]
@@ -6535,6 +6868,15 @@
               "relationParameter": "respect",
               "amount": 1
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "emma_memory_vegetable_management",
+              "type": "memory",
+              "text": "\"A future in management,\" Emma says. \"You took the vegetables and left me the tournament regulations. A sensible division of labor, I believe I called it.\" You ask whether the crates were as simple as they looked. \"There were more of them than the regulations. I have decided not to hold that against you.\"",
+              "knownByNpcKeys": ["emma"]
+            }
           }
         ]
       },
@@ -6555,6 +6897,15 @@
               "relationParameter": "friendship",
               "amount": 1
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "emma_memory_young_love_cabbage",
+              "type": "memory",
+              "text": "\"Young love,\" Emma says, in the farmer's voice, and has to stop. \"He said it while we were loading cabbages, and I nearly dropped one on your foot.\" You remind her of the threats. \"Those were sincere. The cabbage was an accident. I am still deciding which of the two I prefer to remember.\"",
+              "knownByNpcKeys": ["emma"]
+            }
           }
         ]
       },
@@ -6574,6 +6925,15 @@
               "characterKey": "emma",
               "relationParameter": "friendship",
               "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "emma_memory_root_vegetables",
+              "type": "memory",
+              "text": "\"The heroes of Falkenheim,\" Emma says. \"Defeated by root vegetables.\" You suggest history will remember the sacrifice. \"History will be very selective. It generally is, when potatoes are involved.\"",
+              "knownByNpcKeys": ["emma"]
             }
           }
         ]
@@ -6843,6 +7203,17 @@
             "useOnlyOnce": true
           }
         }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "emma_memory_cart_wife",
+            "type": "memory",
+            "text": "\"My wife,\" Emma repeats, and the words are still an accusation. \"You told a farmer I was perfectly capable of controlling my passions. Most of the time.\" You maintain that it got you both onto the cart. \"It got you a debt. I am still calculating the interest.\"",
+            "knownByNpcKeys": ["emma"]
+          }
+        }
       }
     ]
   },
@@ -6870,6 +7241,15 @@
               "relationParameter": "respect",
               "amount": 1
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "emma_memory_dont_fish",
+              "type": "memory",
+              "text": "\"Don't fish for compliments, Fibonacci,\" Emma says. \"It is undignified.\" You mention that reaching the late rounds at Falkenheim was rather effective. She almost smiles. \"That was the compliment. You are not getting a second one for noticing it.\"",
+              "knownByNpcKeys": ["emma"]
+            }
           }
         ]
       },
@@ -6890,6 +7270,15 @@
               "relationParameter": "rivalry",
               "amount": 1
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "emma_memory_preliminary_effort",
+              "type": "memory",
+              "text": "\"An encouraging preliminary effort,\" Emma says, savoring it. \"That is what I called several weeks of preparation, after we lost.\" You ask what a proper effort would look like. \"Coming back, and making them regret the lesson.\" Her eyes are bright. \"I have already started the list.\"",
+              "knownByNpcKeys": ["emma"]
+            }
           }
         ]
       },
@@ -6909,6 +7298,15 @@
               "characterKey": "emma",
               "relationParameter": "friendship",
               "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "emma_memory_worse_company",
+              "type": "memory",
+              "text": "\"The company could be worse,\" Emma says, as if granting a concession. \"I believe that was my review of the ride home.\" You call it high praise. \"Don't let it go to your head.\" She glances aside, almost smiling. \"The countryside was rather pretty. I am prepared to admit that much, and no more.\"",
+              "knownByNpcKeys": ["emma"]
             }
           }
         ]
@@ -10118,6 +10516,60 @@
     }
   },
   {
+    "key": "emma_horse_gift",
+    "title": "A Gift from a Horse",
+    "text": "Emma catches up with you in the evening, carrying a card wrapped in a square of clean linen.\n\n\"I brought you something,\" she says. \"Before you protest, it isn't a reward for falling off a horse. That would establish a very expensive precedent.\"\n\nShe unfolds the cloth. Inside is a freshly crafted card depicting a sturdy, bright-eyed horse, its mane caught in an enchanted breeze. A little golden glimmer dances at the edge of the illustration.\n\n\"I made it this afternoon,\" she explains. \"You were kind to that ridiculous animal when he needed it. I thought you deserved something to remember him by.\"\n\nYou glance at the horse's expression. \"He looks rather pleased with himself.\"\n\n\"He ate enough Schlupak honey to purchase a respectable townhouse. He has every reason to be.\"\n\nShe places the card in your hand. Her smile is quieter now. \"Thank you for coming with me, Antonio. I enjoyed our afternoon. Even the parts that were objectively disastrous.\"",
+    "triggers": [
+      {
+        "triggerType": "scheduled_activity",
+        "parameters": {}
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "offer_card_gifts",
+          "parameters": {
+            "count": 1,
+            "specificCardKeys": ["emma_horse"]
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "change_relation",
+          "parameters": {
+            "characterKey": "emma",
+            "relationParameter": "friendship",
+            "amount": 1
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_story_tag",
+          "parameters": {
+            "tag": "emma_horse_gift_received"
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "emma_memory_horse_townhouse",
+            "type": "memory",
+            "text": "\"It is not a reward for falling off a horse,\" Emma says. \"That would establish a very expensive precedent.\" She glances at the card, the animal looking pleased with itself. \"He ate enough Schlupak honey to purchase a townhouse. I thought you deserved a souvenir of the disaster.\" A quieter smile. \"I did enjoy the afternoon. Even the parts that were objectively disastrous.\"",
+            "knownByNpcKeys": ["emma"]
+          }
+        }
+      }
+    ],
+    "optionTemplates": [],
+    "characterArc": "emma",
+    "emotion": "happy"
+  },
+  {
     "key": "emma_theater_announcement",
     "text": "Professor Lombard arrives at the lectern carrying a stack of scripts, a rolled-up poster, and the expression of a woman about to make her problem everyone else's.\n\n\"Students! In the interest of culture, cooperation, and demonstrating that this Academy produces more than people who can set a laboratory on fire, we shall stage a theatrical production of Peter Pan.\"\n\nA silence falls. Even the apparatus at the back of the room seems to stop rattling.\n\n\"Participation is mandatory. Rehearsal will take place next Sunday afternoon at the Academy theater. I have assigned the roles myself.\"\n\nShe consults her list.\n\n\"Antonio Fibonacci: Peter Pan. Emma Delamain: Tinker Bell.\"\n\nEmma slowly looks up from her notes. \"A fairy?\"\n\n\"A very important fairy,\" Lombard replies.\n\n\"One who is approximately six inches tall and communicates by jingling?\"\n\n\"I'm confident you'll rise to the challenge, Miss Delamain.\"\n\n\"I was rather hoping to rise above six inches.\"\n\nMolly's hand shoots into the air. \"Professor! Could I be the crocodile? Please? I can make the noise!\"\n\nBefore anyone can stop her, she demonstrates a terrifyingly enthusiastic ticking sound, complete with snapping jaws. Several students instinctively pull their feet under their chairs.\n\n\"The crocodile is yours, Miss Molly,\" Lombard says, hurriedly.\n\nFarid examines the cast list over his neighbor's shoulder. \"Captain Hook. Of course I'm the pirate guy. One time I bring a knife to class, and suddenly it's my whole personality.\"\n\n\"You brought three,\" Emma observes.\n\n\"They were different knives.\"\n\nProfessor Lombard claps sharply. \"Wonderful! Such enthusiasm. Costumes will be provided. Please learn your lines before Sunday.\"\n\nEmma leans toward you as the lesson resumes.\n\n\"Well, Peter. If you expect me to save you from pirates, I shall require considerably better working conditions than a thimble for a bedroom.\"\n\n\"I'll take it up with management.\"\n\n\"Do. And ask them whether the fairy is allowed to speak.\"",
     "triggers": [
@@ -10173,7 +10625,20 @@
           "parameters": {
             "key": "academy_peter_pan_production",
             "type": "lore",
-            "text": "Professor Lombard has conscripted students into a production of Peter Pan, with Antonio as Peter, Emma as Tinker Bell, Molly as the crocodile, and Farid as Captain Hook."
+            "text": "\"Professor Lombard is staging Peter Pan,\" your companion says. \"Fibonacci is Peter. Delamain is Tinker Bell, which she took as an insult to her height. She asked whether the fairy is allowed to speak.\" A grin. \"Molly is the crocodile. She demonstrated. Several of us have not put our feet back down. Farid is Hook, on account of the knives. He says there were three, and they were different.\"",
+            "useOnlyOnce": true,
+            "excludeNpcKeys": ["emma"]
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "emma_memory_six_inch_fairy",
+            "type": "memory",
+            "text": "\"Six inches,\" Emma says. \"And a thimble for a bedroom. I have reviewed the working conditions. They remain unacceptable.\" You mention you took it up with management. \"Did management grant the fairy the power of speech?\" She waits, one eyebrow raised. \"I thought not. I shall register my objections in whatever language fairies are permitted.\"",
+            "knownByNpcKeys": ["emma"]
           }
         }
       }
@@ -11228,6 +11693,15 @@
               "count": 3,
               "poolKeys": ["emma", "base"]
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "emma_memory_dust_interest",
+              "type": "memory",
+              "text": "\"I prefer to repay my debts before they collect interest,\" Emma says. \"You gave me magic dust before class, then tried to refuse a card.\" You say the enchantment was the point. \"It was. Defeating you with a properly supplied deck will be the interest.\"",
+              "knownByNpcKeys": ["emma"]
+            }
           }
         ],
         "nextNode": "closing"
@@ -11258,6 +11732,15 @@
                 "count": 3,
                 "poolKeys": ["emma", "base"]
               }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "emma_memory_unqualified_praise",
+                "type": "memory",
+                "text": "\"Do not become accustomed to it,\" Emma says. \"I called your binding clever, and you looked as if I had awarded you a degree.\" You remind her it was the first time she had not immediately improved on you. \"Then I shall have to ration the experience. Unqualified praise is a limited resource.\" A small smile. \"The solution was still ours.\"",
+                "knownByNpcKeys": ["emma"]
+              }
             }
           ],
           "failureEffects": [
@@ -11272,6 +11755,15 @@
               "parameters": {
                 "count": 3,
                 "poolKeys": ["emma", "base"]
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "emma_memory_desk_fire",
+                "type": "memory",
+                "text": "\"You were testing me,\" Emma says, perfectly grave. \"The examination consisted of moving the binding that keeps an enchantment from setting fire to the desk.\" You maintain that the question was subtle. \"It was. I passed with distinction.\" She looks pleased. \"Your teaching aid remains available, should you wish to study a card that does not explode.\"",
+                "knownByNpcKeys": ["emma"]
               }
             }
           ]
@@ -11304,6 +11796,15 @@
                 "count": 3,
                 "poolKeys": ["emma", "base"]
               }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "emma_memory_infallible",
+                "type": "memory",
+                "text": "\"I have never claimed to be infallible,\" Emma says. \"You merely behave as though the possibility of being wrong has never occurred to you.\" You protest that you caught a real flaw. \"You did. I gave you a better card so I would not have to hear the excuses when I beat you.\" Her smile turns dangerous. \"I have been looking forward to the rematch ever since.\"",
+                "knownByNpcKeys": ["emma"]
+              }
             }
           ],
           "failureEffects": [
@@ -11318,6 +11819,15 @@
               "parameters": {
                 "count": 3,
                 "poolKeys": ["emma", "base"]
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "emma_memory_impressive_frown",
+                "type": "memory",
+                "text": "\"An impressive frown is not an argument,\" Emma says. \"I am still waiting for you to arrive with a genuine flaw.\" You mention the card she gave you anyway. \"Remedial education. I have a selfish motive.\" She smiles, all sweetness. \"I should hate for our rivalry to become one-sided.\"",
+                "knownByNpcKeys": ["emma"]
               }
             }
           ]
@@ -11380,6 +11890,15 @@
             "parameters": {
               "tag": "emma_financial_reward_gold"
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "emma_memory_wealthy_dividend",
+              "type": "memory",
+              "text": "\"Two hundred gold,\" Emma says, as if the sum still amuses her. \"A dividend on your investment in Emma Delamain.\" You call it generous. \"It was practical. I also enjoyed being the wealthy one for a change.\" She considers you. \"Do spend it on something I can criticize. I should hate to waste the privilege.\"",
+              "knownByNpcKeys": ["emma"]
+            }
           }
         ]
       },
@@ -11403,6 +11922,15 @@
             "type": "add_story_tag",
             "parameters": {
               "tag": "emma_financial_reward_card"
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "emma_memory_her_card",
+              "type": "memory",
+              "text": "\"Don't lose to me with it,\" Emma says. \"The card I gave you. I would find that embarrassing for both of us.\" You mention she would have chosen differently. \"Naturally. Taste is not a committee.\"",
+              "knownByNpcKeys": ["emma"]
             }
           }
         ]
@@ -11438,6 +11966,17 @@
             "characterKey": "emma",
             "title": "Financial independence",
             "description": "Emma has finally secured her place at the Academy and overcome her immediate financial difficulties. Her growing success as an artificer has given her the freedom to enjoy some of the rewards of her hard work."
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "emma_memory_peaceful_accounts",
+            "type": "memory",
+            "text": "\"No violent crimes against accountants,\" Emma says, with evident relief. \"The bank is satisfied, the tuition is secure, and I can look at a ledger without planning a felony.\" You congratulate her. \"Thank you. I intend to celebrate by spending money on purpose. A novel experience.\"",
+            "knownByNpcKeys": ["emma"]
           }
         }
       }
@@ -11667,6 +12206,18 @@
           "parameters": {
             "count": 1,
             "specificCardKeys": ["happy_little_accident"]
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "academy_lore_happy_little_accident",
+            "type": "lore",
+            "text": "\"Fibonacci's latest card began as an elbow,\" your companion says. \"Two jars, a flash of blue, and the smell of burnt cinnamon. When the smoke cleared, the enchantment was perfect.\" A pause. \"The professor asked him to write down the procedure. The notes were still smoking.\"",
+            "useOnlyOnce": true,
+            "excludeNpcKeys": ["emma"]
           }
         }
       }
@@ -12259,6 +12810,24 @@
               "relationParameter": "friendship",
               "amount": 1
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "ousmane_memory_finest_student",
+              "type": "memory",
+              "text": "Ousmane sighs theatrically. \"My finest student, and already he has surpassed his teacher.\" You mention that he has only the one. \"An impressive selection process. Emma's words, and she was disappointed.\" He shakes his head. \"You asked about her cards. Appallingly effective. I had hoped for a catastrophe.\"",
+              "knownByNpcKeys": ["ousmane"]
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "emma_memory_finest_student",
+              "type": "memory",
+              "text": "\"An impressive selection process,\" Emma says. \"One student, and he has already surpassed the instructor.\" You mention you only asked about her deck. \"Which was the surprise. I had prepared myself for a compliment.\" A small smile. \"Do not tell him that early-game consistency works. He will only assign it.\"",
+              "knownByNpcKeys": ["emma"]
+            }
           }
         ]
       },
@@ -12288,6 +12857,24 @@
                 "characterKey": "ousmane",
                 "relationParameter": "respect",
                 "amount": 1
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_dangerous_person",
+                "type": "memory",
+                "text": "\"A natural,\" Ousmane declares. \"You called Emma the most dangerous person at the Academy, and she asked why only half the students were surrendering.\" He laughs. \"A compliment, a little humor, and she admitted you have potential. I may have to retire.\"",
+                "knownByNpcKeys": ["ousmane"]
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "emma_memory_only_half",
+                "type": "memory",
+                "text": "\"Only half,\" Emma says. \"You told me half the Academy was planning to surrender, and I said I was not working hard enough.\" You ask whether the campaign has improved. \"Marginally.\" She considers you. \"Ousmane called you a natural. I have not gone that far. Potential, with a sufficiently patient teacher.\"",
+                "knownByNpcKeys": ["emma"]
               }
             }
           ],
@@ -12428,6 +13015,15 @@
               "relationParameter": "friendship",
               "amount": 1
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "ousmane_memory_feels_magnificent",
+              "type": "memory",
+              "text": "\"The secret,\" Ousmane says, \"is to make the other fellow feel he has won.\" You ask whether the merchant won. \"Of course not. But he feels magnificent, and he has invited me to tea.\" He looks thoroughly satisfied. \"A successful campaign. He is still telling people about his excellent price.\"",
+              "knownByNpcKeys": ["ousmane"]
+            }
           }
         ]
       },
@@ -12452,6 +13048,15 @@
               "characterKey": "ousmane",
               "relationParameter": "respect",
               "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "ousmane_memory_shopping_richer",
+              "type": "memory",
+              "text": "\"I should bring you shopping more often,\" Ousmane says. \"I went to the materials shop intending to spend money. We left richer.\" He counts an imaginary purse. \"Two hundred gold, and the merchant thanked us. I am beginning to suspect you are a dangerous influence.\"",
+              "knownByNpcKeys": ["ousmane"]
             }
           }
         ]
@@ -12478,6 +13083,15 @@
               "characterKey": "ousmane",
               "relationParameter": "friendship",
               "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "ousmane_memory_what_things_are_worth",
+              "type": "memory",
+              "text": "\"A good negotiator knows the price of everything,\" Ousmane says. \"A great negotiator knows what things are worth.\" You mention the basket of moxes. \"Leftovers, according to the merchant. Treasure, according to anyone who has tried to enchant a card. Five of them, for the pleasure of our company.\" He grins. \"I may visit him again, before he recovers his judgment.\"",
+              "knownByNpcKeys": ["ousmane"]
             }
           }
         ]
@@ -12590,6 +13204,18 @@
             "knownByNpcKeys": ["ousmane"]
           }
         }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "academy_lore_indestructible_teapot",
+            "type": "lore",
+            "text": "\"Tempeli tested an indestructible teapot in the workshop,\" your companion says. \"The teapot survived the hammer. The workbench did not. Neither, I am told, did the crockery in the room below.\" A pause. \"He called the experiment a complete success. He had made no promises about the building.\"",
+            "excludeNpcKeys": ["ousmane"],
+            "useOnlyOnce": true
+          }
+        }
       }
     ]
   },
@@ -12637,6 +13263,15 @@
                 "skill": "erudition",
                 "amount": 1
               }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_argues_with_superior",
+                "type": "memory",
+                "text": "\"A commander who argues with his superior,\" Ousmane says, looking pleased. \"Dangerous. But promising.\" You mention the cheese he was using as cavalry. \"I have been reconsidering the cheese. It lacks mobility.\" He lowers his voice. \"Do not repeat that where the cafeteria can hear. They are already suspicious of my formations.\"",
+                "knownByNpcKeys": ["ousmane"]
+              }
             }
           ],
           "failureEffects": [
@@ -12652,6 +13287,15 @@
                 "characterKey": "ousmane",
                 "relationParameter": "respect",
                 "amount": 1
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_argues_with_superior",
+                "type": "memory",
+                "text": "\"A commander who argues with his superior,\" Ousmane says, looking pleased. \"Dangerous. But promising.\" You mention the cheese he was using as cavalry. \"I have been reconsidering the cheese. It lacks mobility.\" He lowers his voice. \"Do not repeat that where the cafeteria can hear. They are already suspicious of my formations.\"",
+                "knownByNpcKeys": ["ousmane"]
               }
             }
           ]
@@ -12844,7 +13488,32 @@
           }
         }
       }
-    }
+    },
+    "effects": [
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "ousmane_memory_left_flank",
+            "type": "memory",
+            "text": "\"An enemy raid,\" Ousmane says, still offended. \"Our left flank, Antonio. A perfectly organized bread roll, taken without a declaration of war.\" You suggest the student was hungry. \"Hunger is not a recognized military doctrine. Next time I shall post sentries. Possibly spoons.\"",
+            "knownByNpcKeys": ["ousmane"]
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "academy_lore_left_flank",
+            "type": "lore",
+            "text": "\"Tempeli was conducting a campaign in the cafeteria,\" your companion says. \"Bread rolls for infantry. Cheese in reserve. A student took one roll, and the left flank collapsed.\" A grin. \"He called it an enemy raid. The student called it dinner.\"",
+            "excludeNpcKeys": ["ousmane"],
+            "useOnlyOnce": true
+          }
+        }
+      }
+    ]
   },
   {
     "key": "ousmane_wingman",
@@ -13256,6 +13925,15 @@
               "relationParameter": "friendship",
               "amount": 1
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "ousmane_memory_reconnaissance",
+              "type": "memory",
+              "text": "\"Reconnaissance,\" Ousmane says firmly. \"An entirely different matter from being lost. We saw that rock three times because I was being thorough.\" You mention the trail home was rather more direct. \"I knew where it was all along.\" He grins. \"Twenty pieces of mithril, and nobody fell off anything important. A disciplined retreat.\"",
+              "knownByNpcKeys": ["ousmane"]
+            }
           }
         ]
       },
@@ -13298,6 +13976,16 @@
               "text": "Ousmane greets you with a conspiratorial grin. \"Antonio! My trusted expedition companion! Remember our little mountain adventure? I've been telling people how we discovered that mithril mine.\" You ask whether his version still includes getting lost. \"Lost? My dear boy, a great explorer never gets lost. He merely discovers places he wasn't looking for.\"",
               "knownByNpcKeys": ["ousmane"]
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "academy_lore_tempeli_fibonacci",
+              "type": "lore",
+              "text": "\"The Tempeli-Fibonacci Expedition has found a mithril vein in the Gray Mountains,\" your companion says. \"Tempeli is very clear that they were not lost.\" A grin. \"They were conducting reconnaissance. One rock was inspected three times. A great explorer, he says, merely discovers places he was not looking for.\"",
+              "excludeNpcKeys": ["ousmane"],
+              "useOnlyOnce": true
+            }
           }
         ]
       }
@@ -13337,6 +14025,24 @@
                 "count": 3,
                 "poolKeys": ["ousmane", "base"]
               }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "molly_memory_puppy_contest",
+                "type": "memory",
+                "text": "\"That was very sweet of you,\" Molly says, smiling all over again. \"In the cafeteria. Ousmane said choosing me was like challenging a puppy to a friendliness contest.\" She laughs. \"I don't mind. Puppies are excellent at friendliness. I hope I won.\"",
+                "knownByNpcKeys": ["molly"]
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_puppy_contest",
+                "type": "memory",
+                "text": "\"Choosing Molly,\" Ousmane says, \"is rather like challenging a puppy to a friendliness contest.\" You point out that she smiled. \"Of course she smiled. The exercise was supposed to be difficult.\" He sighs, delighted anyway. \"Next time I shall hide the easy victories.\"",
+                "knownByNpcKeys": ["ousmane"]
+              }
             }
           ],
           "failureEffects": [
@@ -13352,6 +14058,24 @@
                 "characterKey": "ousmane",
                 "relationParameter": "friendship",
                 "amount": 1
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "molly_memory_misers_coin",
+                "type": "memory",
+                "text": "\"Your smile could convince a miser to give away his last coin,\" Molly says, delighted. \"That's what Ousmane told me, after your compliment got a little tangled.\" She squeezes your arm. \"I was worried you weren't all right. Then he arrived, and I was laughing, so I suppose I was.\"",
+                "knownByNpcKeys": ["molly"]
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_impeccable_timing",
+                "type": "memory",
+                "text": "\"Simplicity. Confidence. And above all, impeccable timing,\" Ousmane says, with a small flourish. \"Molly was concerned for your health. I was concerned for your education.\" He looks pleased. \"A miser, his last coin, and her smile. You may borrow the line. I will know.\"",
+                "knownByNpcKeys": ["ousmane"]
               }
             }
           ]
@@ -13383,6 +14107,24 @@
                 "relationParameter": "respect",
                 "amount": 1
               }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "emma_memory_miracles_happen",
+                "type": "memory",
+                "text": "\"Miracles do happen,\" Emma says. \"I told you the observation was almost intelligent. Do not expect me to make a habit of it.\" You mention Ousmane applauded. \"He called your brain an unconventional weapon.\" She almost smiles. \"He is not entirely wrong. Do not let it go to your head.\"",
+                "knownByNpcKeys": ["emma"]
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_unconventional_weapon",
+                "type": "memory",
+                "text": "\"You used your brain,\" Ousmane says, still impressed. \"An unconventional weapon in the art of seduction, but a formidable one. Emma smiled. Reluctantly, which is how she consents to anything pleasant.\" He claps your shoulder. \"I shall have to revise the curriculum.\"",
+                "knownByNpcKeys": ["ousmane"]
+              }
             }
           ],
           "failureEffects": [
@@ -13398,6 +14140,24 @@
                 "characterKey": "ousmane",
                 "relationParameter": "friendship",
                 "amount": 1
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "emma_memory_ask_for_a_refund",
+                "type": "memory",
+                "text": "\"I suggested he ask for a refund,\" Emma says. \"You were midway through a joke, and the point had not yet arrived.\" You ask whether the smile counted. \"It counted for him. He bowed.\" A pause. \"It was a gallant attempt to praise my intelligence. Next time, perhaps, finish the sentence before I do.\"",
+                "knownByNpcKeys": ["emma"]
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_ask_for_a_refund",
+                "type": "memory",
+                "text": "\"She suggested you ask for a refund,\" Ousmane says, and has to stop laughing. \"My own pupil, examined in public, and the smile was awarded to me.\" He bows, faintly. \"Study the joke before you tell it, little brother. Emma listens faster than most people speak.\"",
+                "knownByNpcKeys": ["ousmane"]
               }
             }
           ]
@@ -13429,6 +14189,24 @@
                 "relationParameter": "respect",
                 "amount": 1
               }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "elsa_memory_unexpectedly_perceptive",
+                "type": "memory",
+                "text": "\"How unexpectedly perceptive,\" Elsa says, as if the phrase still surprises her. \"You managed a compliment that did not make me feel like a provincial attraction.\" A very small pause. \"Ousmane looked as though he had watched a man survive a battle. Do not tell him I noticed. He will try to take the credit.\"",
+                "knownByNpcKeys": ["elsa"]
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_less_impressive_odds",
+                "type": "memory",
+                "text": "\"I have witnessed men survive battles with less impressive odds,\" Ousmane says, quietly, which is how you know he means it. \"Elsa smiled. Briefly. I had prepared a short speech for your funeral.\" He pretends to pin a medal on you. \"Do not explain how you did it. Some victories should not be inspected.\"",
+                "knownByNpcKeys": ["ousmane"]
+              }
             }
           ],
           "failureEffects": [
@@ -13444,6 +14222,24 @@
                 "characterKey": "ousmane",
                 "relationParameter": "friendship",
                 "amount": 1
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "elsa_memory_recover_from_the_shock",
+                "type": "memory",
+                "text": "\"I shall endeavor to recover from the shock,\" Elsa says. \"Ousmane complimented my elegance in the middle of dinner. I told him he had his smile, and that I intended to finish eating.\" She glances at you. \"Your introduction was quieter. His was merely louder. I have not decided which I resent less.\"",
+                "knownByNpcKeys": ["elsa"]
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_iciest_fortress",
+                "type": "memory",
+                "text": "\"Even the iciest fortress has a weakness,\" Ousmane says. \"Elsa's is dinner. I complimented her elegance, she told me to recover from the shock on my own time, and for one instant her mouth considered a smile.\" He lays a hand over his heart. \"Cruelty, from such a beautiful lady. A complete success.\"",
+                "knownByNpcKeys": ["ousmane"]
               }
             }
           ]
@@ -13520,6 +14316,15 @@
               "text": "Ousmane greets you with a broad grin. \"Ah, my fellow champion of artistic genius! Have you made good use of our magnificent invention?\" You mention that Frank's contribution was rather important too. \"Naturally. Every masterpiece needs someone to ensure it doesn't fall apart when you pick it up.\"",
               "knownByNpcKeys": ["ousmane"]
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "frank_memory_extraordinary_book",
+              "type": "memory",
+              "text": "\"It's a book,\" Frank says. \"An extraordinary book, if you ask the other one. I asked whether it had a sturdy binding.\" He wipes his hands on his apron. \"It does. I checked, after he pretended my suggestion had been his idea.\" A rumbling laugh. \"When it breaks in twelve places, you know where the hammer is.\"",
+              "knownByNpcKeys": ["frank_artifact_master"]
+            }
           }
         ]
       },
@@ -13556,6 +14361,15 @@
               "text": "Ousmane folds his arms in mock indignation. \"Tell me, Antonio, have you come to admire my latest creation or to inspect whether Frank considers it sufficiently hammer-proof?\" You suggest that perhaps both qualities have merit. \"Diplomacy! Very good. A pity you didn't discover it before betraying me in the workshop.\"",
               "knownByNpcKeys": ["ousmane"]
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "frank_memory_hammer_proof",
+              "type": "memory",
+              "text": "\"Nothing broke,\" Frank says, satisfied. \"I hit it. That is the test.\" You mention Ousmane asked where the poetry was. \"In the fact I will not have to fix it tomorrow.\" He snorts, fondly. \"He looked wounded. He'll recover. He always does. Usually by talking.\"",
+              "knownByNpcKeys": ["frank_artifact_master"]
+            }
           }
         ]
       }
@@ -13569,7 +14383,31 @@
     "nodes": {
       "ending": {
         "text": "The workshop is considerably messier than when you arrived, but both craftsmen seem delighted with the afternoon's work.\n\n\"Not a bad collaboration,\" Frank admits, examining the finished device.\n\n\"Indeed!\" Ousmane says. \"Three brilliant minds working in harmony.\"\n\n\"Two brilliant minds,\" Frank corrects. \"And one very loud one.\"\n\nOusmane considers this for a moment, then bursts into laughter.\n\n\"Ah, Frank. One day you will appreciate my genius.\"\n\n\"One day,\" Frank replies, reaching for his hammer, \"you'll learn to tighten a bolt properly.\"",
-        "optionTemplates": []
+        "optionTemplates": [],
+        "effects": [
+          {
+            "effect": {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "frank_memory_one_loud_one",
+                "type": "memory",
+                "text": "\"Two brilliant minds,\" Frank says, \"and one very loud one.\" You mention Ousmane took the correction rather well. \"He laughed. Then he told me that one day I would appreciate his genius.\" Frank reaches, out of habit, for a hammer that is not there. \"One day he'll tighten a bolt properly. I am a patient man. The bolts are less so.\"",
+                "knownByNpcKeys": ["frank_artifact_master"]
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_one_loud_one",
+                "type": "memory",
+                "text": "\"Two brilliant minds, and one very loud one,\" Ousmane repeats, delighted. \"Frank's review of our collaboration. I have decided to take it as praise.\" You ask about the bolt. \"A slander. My bolts are perfectly tight.\" He considers this. \"Most of them. The important ones. Frank may inspect the others, if it makes him happy.\"",
+                "knownByNpcKeys": ["ousmane"]
+              }
+            }
+          }
+        ]
       }
     }
   },
@@ -13715,6 +14553,15 @@
               "title": "Old habits",
               "description": "Ousmane's military experience left him with reflexes and memories that sometimes intrude upon his peaceful life."
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "ousmane_memory_mechanism_exploded",
+              "type": "memory",
+              "text": "\"The mechanism appears to have exploded,\" Ousmane says, solemnly. \"Your diagnosis. I have been quoting it to Frank. He was not amused.\" The smile reaches his eyes this time. \"You also noticed I was behind cover first. Still faster than you, little brother. Some lessons stay in the legs.\"",
+              "knownByNpcKeys": ["ousmane"]
+            }
           }
         ]
       }
@@ -13740,6 +14587,29 @@
                 "type": "memory",
                 "text": "\"You know, Antonio,\" Ousmane remarks, \"I've been thinking about that unfortunate stabilizer experiment.\" You ask whether he's finally discovered what went wrong. \"Oh, certainly. I made the elementary mistake of trusting my own calculations.\" He smiles. \"And thank you, by the way. For how you handled things afterward. I appreciated it.\"",
                 "knownByNpcKeys": ["ousmane"]
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "frank_memory_who_blew_up_the_workbench",
+                "type": "memory",
+                "text": "\"Who blew up my workbench?\" Frank asks, though the smoke has been gone for days. \"Tempeli's stabilizer. The bench survived. His calculations did not.\" He snorts. \"He tried to laugh, then he came and helped me fix the table. That's the part I care about. Tell him to bring a better sum next time.\"",
+                "knownByNpcKeys": ["frank_artifact_master"]
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "academy_lore_stabilizer_bang",
+                "type": "lore",
+                "text": "\"There was a bang in the workshop,\" your companion says. \"Tempeli's stabilizer. He was behind a cabinet before anyone else had moved, and Frank wanted to know who blew up the workbench.\" A pause. \"The workbench is mostly fine. The calculations, I am told, were thoroughly tested.\"",
+                "excludeNpcKeys": ["ousmane", "frank_artifact_master"],
+                "useOnlyOnce": true
               }
             }
           }
@@ -13810,6 +14680,15 @@
             "parameters": {
               "tag": "ousmane_rescue_declined"
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "ousmane_memory_fond_of_pudding",
+              "type": "memory",
+              "text": "\"You were to tell the cafeteria I died thinking fondly of their pudding,\" Ousmane says. \"I see you were spared the errand.\" You ask after the professor. \"Retrieved. The forest disagreed with my map, and the professor disagreed with coming down.\" He grins. \"Next time, little brother, you carry the pack. Delegation was less entertaining than I hoped.\"",
+              "knownByNpcKeys": ["ousmane"]
+            }
           }
         ]
       }
@@ -13866,6 +14745,15 @@
                   "relationParameter": "respect",
                   "amount": 1
                 }
+              },
+              {
+                "type": "add_chat_topic",
+                "parameters": {
+                  "key": "ousmane_memory_less_practical",
+                  "type": "memory",
+                  "text": "\"I would have preferred a less practical demonstration,\" Ousmane says. \"The professor called the near-collapse an excellent study of load distribution, and began a note.\" He chuckles. \"I was still holding the rope. Between us, I think we both did our jobs.\"",
+                  "knownByNpcKeys": ["ousmane"]
+                }
               }
             ]
           },
@@ -13888,6 +14776,15 @@
                     "relationParameter": "respect",
                     "amount": 2
                   }
+                },
+                {
+                  "type": "add_chat_topic",
+                  "parameters": {
+                    "key": "ousmane_memory_more_civilized",
+                    "type": "memory",
+                    "text": "\"Your way was considerably more civilized,\" Ousmane says. \"I was ready to solve it with a rope and a great deal of muscle. You lowered him on his own machine.\" He grins. \"He wished to continue his observations. I wished him to continue them on the ground. He is on the ground. He has not stopped observing.\"",
+                    "knownByNpcKeys": ["ousmane"]
+                  }
                 }
               ],
               "failureEffects": [
@@ -13903,6 +14800,15 @@
                     "characterKey": "ousmane",
                     "relationParameter": "friendship",
                     "amount": 1
+                  }
+                },
+                {
+                  "type": "add_chat_topic",
+                  "parameters": {
+                    "key": "ousmane_memory_which_part_not_to_touch",
+                    "type": "memory",
+                    "text": "\"We now know which part not to touch,\" Ousmane says cheerfully. \"The cog. It came away in your hand, and the platform took a sudden interest in the ditch.\" You wince. \"A valuable contribution. The professor shouted fascinating with admirable conviction.\" He claps your shoulder. \"I have heard battle cries with less feeling.\"",
+                    "knownByNpcKeys": ["ousmane"]
                   }
                 }
               ],
@@ -13937,6 +14843,15 @@
                     "relationParameter": "respect",
                     "amount": 1
                   }
+                },
+                {
+                  "type": "add_chat_topic",
+                  "parameters": {
+                    "key": "ousmane_memory_brave_or_stupid",
+                    "type": "memory",
+                    "text": "\"Very brave, or very stupid,\" Ousmane says. \"You suggested it might be both. I told you most military decorations are awarded for precisely that combination.\" He looks you over, as if checking the count of limbs. \"Next time we try something that does not shorten my life. I have plans, and they do not include watching you climb ruined towers.\"",
+                    "knownByNpcKeys": ["ousmane"]
+                  }
                 }
               ],
               "failureEffects": [
@@ -13952,6 +14867,15 @@
                     "characterKey": "ousmane",
                     "relationParameter": "friendship",
                     "amount": 1
+                  }
+                },
+                {
+                  "type": "add_chat_topic",
+                  "parameters": {
+                    "key": "ousmane_memory_join_the_professor",
+                    "type": "memory",
+                    "text": "\"Traditionally,\" Ousmane says, enjoying himself, \"the objective is to rescue the professor, not to join him.\" You mention the rope. \"The rope did its duty. You dangled with great dignity, all things considered.\" He grins. \"We shall call it a reconnaissance of the ditch. I would prefer not to repeat it.\"",
+                    "knownByNpcKeys": ["ousmane"]
                   }
                 }
               ],
@@ -14045,7 +14969,43 @@
       },
       "rescue_closing": {
         "text": "As the Academy comes into view, Ousmane gives your shoulder an affectionate squeeze.\n\n\"Not a bad day's work, eh? We rescued a distinguished scholar, survived the Forest of Schlupak, and even brought home some loot.\"\n\nBehind you, Glützenbaum is still explaining the mechanical properties of his discovery.\n\nOusmane lowers his voice.\n\n\"Next time, remind me to volunteer for a mission involving someone less talkative. A missing librarian, perhaps.\"\n\nYou suspect the Academy has rarely seen a rescue operation in which the rescued party was quite so reluctant to stop discussing the circumstances of his rescue.",
-        "optionTemplates": []
+        "optionTemplates": [],
+        "effects": [
+          {
+            "effect": {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_missing_librarian",
+                "type": "memory",
+                "text": "\"Next time,\" Ousmane says, \"we volunteer for a missing librarian.\" You mention Professor Glützenbaum was grateful. \"He was. He is also still talking.\" He lowers his voice. \"The terrain disagreed with our intelligence. We were never lost. We were merely early.\"",
+                "knownByNpcKeys": ["ousmane"]
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "glutzenbaum_memory_lifting_mechanism",
+                "type": "memory",
+                "text": "\"A fascinating lifting mechanism,\" Professor Glützenbaum says, brightening. \"Still operational! It had given rather more thought to going up than to coming down.\" You mention the creak. \"Yes. I did ask not to be dropped. Young Tempeli said he would take it into consideration.\" He beams. \"And he did. Mostly. I have notes enough for a paper.\"",
+                "knownByNpcKeys": ["glutzenbaum"]
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "academy_lore_schlupak_rescue",
+                "type": "lore",
+                "text": "\"Professor Glützenbaum was collected from a watchtower in the Forest of Schlupak,\" your companion says. \"Tempeli commanded. Fibonacci carried the pack. The map was turned upside down at least once.\" A pause. \"The professor has been explaining the mechanism ever since. Tempeli has asked that the next missing person be someone quieter.\"",
+                "excludeNpcKeys": ["ousmane", "glutzenbaum"],
+                "useOnlyOnce": true
+              }
+            }
+          }
+        ]
       }
     }
   },
@@ -14115,6 +15075,16 @@
               "text": "Ousmane greets you with a knowing smile. \"Antonio! Still advising me on matters of commerce, I hope? That commission from Monsieur Valcourt has been paying for dinners all week.\" He pats his coat. \"Ambition is magnificent, but so is a full stomach.\"",
               "knownByNpcKeys": ["ousmane"]
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "ousmane_memory_accepted_commission",
+              "type": "memory",
+              "text": "\"I signed it Ousmane Tempeli,\" he says. \"Monsieur Valcourt wanted my grandfather's hand. I explained that Grandfather has been dead for some years, and that his handwriting has likely deteriorated.\" He looks delighted. \"The gentleman chuckled. Uncertainly. I have decided to consider that agreement.\"",
+              "knownByNpcKeys": ["ousmane"],
+              "textKey": "ousmane_memory_accepted_commission_signature"
+            }
           }
         ]
       },
@@ -14164,6 +15134,16 @@
               "text": "Ousmane beams when he sees you. \"Antonio! Remember how we convinced that patron to commission my design instead of a mere copy?\" He chuckles. \"I've been working on it ever since. Progress is excellent. Completion is... approaching.\"",
               "knownByNpcKeys": ["ousmane"]
             }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "ousmane_memory_original_commission",
+              "type": "memory",
+              "text": "\"I sold an invention I had not entirely finished,\" Ousmane admits. \"You asked whether the next Tempeli might be worth seeing, and Monsieur Valcourt agreed before I had drawn the last gear.\" He grins. \"No design is ever beyond improvement. Grandfather taught that. Patrons learn it more slowly. They do pay in mithril.\"",
+              "knownByNpcKeys": ["ousmane"],
+              "textKey": "ousmane_memory_original_commission_unfinished"
+            }
           }
         ]
       },
@@ -14197,6 +15177,15 @@
               "type": "add_story_tag",
               "parameters": {
                 "tag": "ousmane_negotiated_commission"
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_created_a_monster",
+                "type": "memory",
+                "text": "\"I have created a monster,\" Ousmane says, and he sounds proud. \"You made Monsieur Valcourt pay extra for the privilege of listening to my ideas.\" You remind him whose lessons those were. \"Mine. That is the danger of a good education. The pupil begins using it on men with walking sticks and money.\"",
+                "knownByNpcKeys": ["ousmane"]
               }
             }
           ],
@@ -14264,7 +15253,31 @@
         }
       }
     ],
-    "effects": [],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "ousmane_memory_smell_fear",
+            "type": "memory",
+            "text": "\"Don't let him smell fear,\" Ousmane says, perfectly serious. \"That is what I told the boy, before a negotiation over forty gold and a defective tool.\" You ask who the enemy was. \"A merchant. There is always an army, Antonio. Sometimes it sells tongs.\" He grins. \"Shoulders back. Eyes forward. And never apologize unless you have actually done something wrong.\"",
+            "knownByNpcKeys": ["ousmane"]
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "academy_lore_smell_fear",
+            "type": "lore",
+            "text": "\"Tempeli was drilling a first-year in the town square,\" your companion says. \"Shoulders back. Eyes forward. Do not let him smell fear.\" A pause. \"The opponent was a merchant who would not refund a tool. The boy looked as if he were being marched to his own execution. Tempeli asked whether he had eaten.\"",
+            "excludeNpcKeys": ["ousmane"],
+            "useOnlyOnce": true
+          }
+        }
+      }
+    ],
     "optionTemplates": [
       {
         "text": "Let the boy fight his own battle",
@@ -14297,6 +15310,15 @@
               "characterKey": "ousmane",
               "title": "Takes students under his wing",
               "description": "Ousmane takes younger students under his wing, helping them build confidence and stand up for themselves."
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "ousmane_memory_confidence_muscle",
+              "type": "memory",
+              "text": "\"Confidence is a muscle,\" Ousmane says. \"The boy exercised it. He walked in, and he walked out holding forty gold as if the coins might escape.\" Real pleasure crosses his face. \"Good lad. He'll be fine. I suspect it was the first time he has successfully complained about anything. A historic campaign.\"",
+              "knownByNpcKeys": ["ousmane"]
             }
           }
         ],
@@ -14334,6 +15356,15 @@
                 "characterKey": "ousmane",
                 "title": "Confidence through experience",
                 "description": "Ousmane enjoys mentoring younger students and believes confidence is learned through experience."
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_make_a_diplomat",
+                "type": "memory",
+                "text": "\"I may yet make a diplomat of you,\" Ousmane says. \"Firm, courteous, and effective. The merchant surrendered the gold and a discount.\" His smile turns wry. \"You also did the boy's work for him. Forty gold saved, and a lesson postponed.\" He taps your shoulder. \"Next time, perhaps, we let the student speak. You may keep the voucher.\"",
+                "knownByNpcKeys": ["ousmane"]
               }
             }
           ],
@@ -14483,11 +15514,33 @@
                 "parameters": {
                   "tag": "ousmane_study_offer_pending"
                 }
+              },
+              {
+                "type": "add_chat_topic",
+                "parameters": {
+                  "key": "ousmane_memory_romantic_catastrophe",
+                  "type": "memory",
+                  "text": "\"The offer stands,\" Ousmane says. \"Wednesday evenings. Tools, curiosity, and a sense of humor, if you can spare one.\" You mention that your evenings are full. \"Studies. Friends. The occasional romantic catastrophe.\" He does not look discouraged. \"Come when you have an hour. I should be delighted to work beside you.\"",
+                  "knownByNpcKeys": ["ousmane"]
+                }
               }
             ]
           }
         ],
-        "title": "An Offer Between Brothers"
+        "title": "An Offer Between Brothers",
+        "effects": [
+          {
+            "effect": {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_negotiating_surrender",
+                "type": "memory",
+                "text": "\"Negotiating a surrender,\" Ousmane says, grinning. \"That is the face you wear, according to me, when you speak to a woman. I offered to correct it on Wednesday evenings, along with the artificery.\" You ask whether the promise not to lecture still holds. \"Unless you ask.\" He looks proud. \"A generous loophole. I am very fond of it.\"",
+                "knownByNpcKeys": ["ousmane"]
+              }
+            }
+          }
+        ]
       }
     },
     "characterArc": "ousmane",

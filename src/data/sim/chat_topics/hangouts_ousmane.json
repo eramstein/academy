@@ -1,0 +1,148 @@
+[
+  {
+    "topicKey": "ousmane_hangout_compliments",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "text": "Ousmane proposes a little exercise in social confidence. You are to compliment him, and he will judge the quality of your delivery. You tell him he has a magnificent moustache.\n\n\"Excellent observation. Poor choice of recipient, perhaps, but excellent observation.\" He strokes his moustache thoughtfully. \"Now, the important thing is to sound as though you actually mean it. And if the lady happens to have a magnificent moustache, I would recommend finding something else to praise.\""
+  },
+  {
+    "topicKey": "ousmane_hangout_sales_pitch",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "text": "Ousmane challenges you to invent the most useless artifact imaginable and then try to sell it to him. You propose a device that tells you whether a door is open. He immediately adopts the manner of a discerning customer.\n\n\"Does it work on doors I can see? Splendid. And can I afford one without selling the door?\" Before long, the two of you have devised an entire catalogue of expensive solutions to nonexistent problems. Ousmane is particularly taken with a self-counting set of counting beads."
+  },
+  {
+    "topicKey": "ousmane_hangout_grandfather_design",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "text": "Ousmane describes a hypothetical artifact and asks how you would construct it. As you offer suggestions, he sketches an outline in the air with his fingers, occasionally stopping to reconsider a detail.\n\n\"I wonder how my grandfather would have approached this,\" he says. For a moment he seems quite absorbed by the question. Then he shakes his head. \"No, wait. We haven't finished our own design yet. Let Omar have his ideas, and we'll have ours.\" He turns back to you with renewed enthusiasm."
+  },
+  {
+    "topicKey": "ousmane_hangout_bad_day",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "text": "Ousmane asks how your studies are going, and the conversation turns to all the little indignities an aspiring artificer has to endure. He proposes awarding medals for them: the Medal of Distinguished Miscalculation, the Order of the Ruined Ingredient, and so forth.\n\n\"The highest distinction,\" he declares, \"is for the student who makes a complete mess of something and has the courage to try again.\" He mimes pinning a medal to his own chest. \"A very handsome decoration. I expect to earn several.\""
+  },
+  {
+    "topicKey": "ousmane_hangout_home",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "text": "You ask Ousmane what he misses about home. He thinks for a surprisingly long time before answering. \"The voices, I think. You know how you can hear people talking without listening to what they say, and somehow feel at home?\"\n\nHe describes the peculiar pleasure of hearing a familiar accent when one is far abroad. The two of you spend a while comparing expressions from your respective languages. Ousmane is delighted by the idea of learning an Italian expression that no textbook would consider worth teaching."
+  },
+  {
+    "topicKey": "ousmane_hangout_storytelling",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "text": "Ousmane proposes a storytelling game. Each of you supplies a sentence, and the other has to continue the story without contradicting anything that came before.\n\nWhat begins as a respectable account of an artificer seeking his fortune soon becomes the tale of a man who accidentally enchants his own trousers. Ousmane insists on treating the unfortunate gentleman's predicament with great dramatic solemnity. By the time the trousers are elected mayor, neither of you is particularly capable of speaking."
+  },
+  {
+    "topicKey": "ousmane_hangout_quiet_company",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "text": "For once, Ousmane doesn't have much to say. You spend a while in his company without trying particularly hard to entertain one another. He seems grateful for the absence of demands.\n\nEventually he gives you a small smile. \"I rather like this, Antonio. People generally expect me to have something amusing to say.\" You tell him that you can manage without a performance. \"Good,\" he replies, settling more comfortably. \"Because the management has declared a short interval.\""
+  },
+  {
+    "topicKey": "ousmane_hangout_introductions",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "text": "Ousmane decides to demonstrate the importance of a good introduction. He introduces himself to you three times: first as a pompous dignitary, then as a painfully shy scholar, and finally as a man who appears to have forgotten his own name.\n\n\"You see? Same fellow, three entirely different impressions.\" He invites you to try. Whatever the merits of your performance, he applauds with enthusiasm. \"There! Perfectly respectable. Now forget all the nonsense I just taught you and speak to people normally.\""
+  },
+  {
+    "topicKey": "ousmane_hangout_courtyard_walk",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "placeKey": "courtyard",
+    "text": "You accompany Ousmane on a leisurely circuit of the courtyard. He starts out discussing artificery, wanders into a spirited defense of afternoon naps, and somehow arrives at the subject of European hats.\n\nHe stops to admire a particularly impractical specimen in the distance. \"Imagine the craftsmanship, Antonio. Somebody spent hours making that thing, and somebody else looked in a mirror and said yes.\" He shakes his head in wonder. The next circuit of the courtyard is devoted almost entirely to hats."
+  },
+  {
+    "topicKey": "ousmane_hangout_courtyard_balance",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "placeKey": "courtyard",
+    "text": "Ousmane picks up a fallen twig and tries to balance it upright on his palm. He invites you to join him, proclaiming the exercise an important test of concentration for future artificers.\n\nAfter several attempts, he achieves a modest success and immediately ruins it by bowing to his imaginary audience. \"A tragic excess of showmanship,\" he observes, retrieving the twig. You spend a pleasant while attempting increasingly unnecessary variations on the exercise, none of which seems likely to improve your academic prospects."
+  },
+  {
+    "topicKey": "ousmane_hangout_courtyard_silence",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "placeKey": "courtyard",
+    "text": "A door slams somewhere across the courtyard. Ousmane starts sharply and turns toward the sound. For a few seconds his expression is quite unlike the one you're accustomed to seeing.\n\nHe takes a moment before resuming your conversation. \"Forgive me, Antonio. An old habit.\" You walk on together without pressing him for an explanation. Gradually he becomes more attentive to what you're saying, and by the time you reach the other side of the courtyard, he's asking you questions again."
+  },
+  {
+    "topicKey": "ousmane_hangout_cafeteria_tasting",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "placeKey": "cafeteria",
+    "text": "Ousmane suggests that you approach your meal as a scientific investigation. He tastes a spoonful with the grave concentration of an artificer examining an unfamiliar essence.\n\n\"An interesting composition. The potatoes are firmly established. The other ingredients appear to be maintaining their anonymity.\" You offer your own assessment, and he considers it seriously. Soon you're debating the merits of the cafeteria's cooking as though deciding the fate of a scholarly journal. Ousmane nevertheless finishes every bite."
+  },
+  {
+    "topicKey": "ousmane_hangout_cafeteria_charm",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "placeKey": "cafeteria",
+    "text": "Ousmane receives his meal with such a cheerful expression of gratitude that the woman serving it smiles despite herself. When you sit down together, he notices your amusement.\n\n\"What? She has been standing there serving hungry students for hours. Surely she deserves a pleasant word.\" He looks around at the various faces bent over their meals. \"Everyone comes in wanting something. It costs very little to remember the person giving it to you.\" Then he digs into his lunch with evident satisfaction."
+  },
+  {
+    "topicKey": "ousmane_hangout_cafeteria_napkin",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "placeKey": "cafeteria",
+    "text": "You and Ousmane are halfway through a meal when he becomes fascinated by the way a spoon rests against his bowl. He starts drawing a mechanism on a scrap of paper, using the salt cellar to hold down one corner.\n\nYou point out that his food is getting cold. He looks at the bowl, then at his drawing. \"Ah. The eternal struggle between intellectual ambition and soup.\" He eats a few hurried spoonfuls, then passes you the sketch. You spend the remainder of lunch discussing how to simplify it."
+  },
+  {
+    "topicKey": "ousmane_hangout_library_titles",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "placeKey": "library",
+    "text": "Ousmane suggests browsing the library for the most forbidding book title you can find. You select a formidable treatise, only to discover that he has found something even less inviting.\n\nHe opens his discovery at random, reads a paragraph, and slowly closes it. \"Antonio, I think the author is angry with me personally.\" You try another book, with rather better results. Before long, the competition has turned into an unexpectedly interesting exploration of subjects neither of you intended to study."
+  },
+  {
+    "topicKey": "ousmane_hangout_library_whisper",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "placeKey": "library",
+    "text": "Ousmane tries to tell you an amusing observation in a suitably scholarly whisper. Unfortunately, his enthusiasm has never been particularly compatible with low volume. You signal for him to lower his voice.\n\nHe nods gravely and continues in an exaggerated mime, complete with expressive eyebrows and sweeping gestures of barely suppressed indignation. You have absolutely no idea what the original observation was, but the performance is excellent. He eventually gives up and directs your attention to a book, looking thoroughly pleased with himself."
+  },
+  {
+    "topicKey": "ousmane_hangout_workshop_scraps",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "placeKey": "academy_workshop",
+    "text": "Ousmane examines a few discarded pieces of material in the workshop and wonders what could be made from them without using any magical essence. The two of you arrange the pieces into various improbable designs.\n\nEventually you settle on a little stand that could hold a card upright. Ousmane admires the arrangement. \"A magnificent achievement. No rare ingredients, no complicated calculations, and it does precisely what we wanted.\" He looks at the humble object with genuine satisfaction. \"There are days when I wish all artificery were like this.\""
+  },
+  {
+    "topicKey": "ousmane_hangout_workshop_elegance",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "placeKey": "academy_workshop",
+    "text": "Ousmane invites you to examine an ordinary mechanical fitting. He shows you how a small change in its shape could make it easier to assemble, and asks whether you can think of another improvement.\n\nYou spend a while comparing possibilities. Some are practical, others rather less so. Ousmane gives each a fair hearing before discarding it. \"The nicest part of this business,\" he says eventually, \"is when the difficult thing becomes simple. Not when it looks simple. When it actually is.\""
+  },
+  {
+    "topicKey": "ousmane_hangout_inn_dice",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "placeKey": "royal-pigeon-inn",
+    "text": "Ousmane proposes a game of dice, with nothing at stake except the right to boast outrageously. Every throw is accompanied by a completely unjustified explanation of his supposed expertise.\n\nWhen the dice refuse to cooperate, he examines them with wounded dignity. \"These gentlemen are clearly unfamiliar with my reputation.\" You try your luck, and he provides an equally elaborate commentary on your throw. The game rapidly becomes secondary to the increasingly ridiculous speeches made in honor of utterly ordinary numbers."
+  },
+  {
+    "topicKey": "ousmane_hangout_inn_people",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "placeKey": "royal-pigeon-inn",
+    "text": "You sit with Ousmane at the inn and watch the comings and goings of the patrons. He suggests inventing perfectly innocent occupations for some of the more enigmatic visitors.\n\nA solemn gentleman becomes a specialist in the repair of miniature clocks; another, a distinguished authority on the cultivation of enormous turnips. Ousmane is halfway through explaining the latter's international reputation when the man turns and reveals a thoroughly ordinary basket of vegetables. \"You see?\" Ousmane whispers triumphantly. \"The evidence is mounting.\""
+  },
+  {
+    "topicKey": "ousmane_hangout_inn_evening",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "placeKey": "royal-pigeon-inn",
+    "text": "Over a meal at the inn, Ousmane asks what you would do if you had an entire month free of classes and examinations. The question gradually expands into a discussion of what the two of you actually want from life beyond the Academy.\n\n\"I spend so much time thinking about what I want to make,\" he admits, \"that I sometimes forget to imagine the man who will be making it.\" He considers this over another mouthful. \"I hope he has the good sense to eat with his friends from time to time.\""
+  },
+  {
+    "topicKey": "ousmane_hangout_inn_toast",
+    "npcKey": "ousmane",
+    "activityType": "hangout",
+    "placeKey": "royal-pigeon-inn",
+    "text": "Ousmane raises his cup and proposes a toast to the most underrated people at the Academy. You nominate the cafeteria staff; he adds the people who clean up after unsuccessful artificery experiments.\n\nThe list grows steadily more elaborate until it includes whoever sharpens the pencils and the unfortunate person responsible for explaining timetables. \"And to us,\" he concludes. \"For having the good judgment to appreciate civilization while benefiting so shamelessly from it.\" You clink cups, having accomplished nothing of academic importance whatsoever."
+  }
+]

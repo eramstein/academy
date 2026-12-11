@@ -70,3 +70,4 @@ After a moment, she sits up and rummages through her satchel.
 - Increase `molly_plot_academic_struggle` by 1.
 - Offer Antonio a choice of one card from three randomly selected cards in the `base,molly` collection.
 - Add memory `molly_memory_autumn_leaves`, known by molly: Molly grins when she sees you. "Watch yourself, Antonio. I've been practicing my throwing technique." She pauses, looking entirely too pleased with herself. "The leaves are nearly gone, but I'm sure I can find something suitable."
+- Add chat topic `academy_lore_leaf_battle` (lore; exclude molly; use once): "Fibonacci and Moreno were seen in the courtyard, under a great many leaves," your companion says. "It began with a handful. Moreno answered by throwing herself into the largest pile. I am told the textbooks survived. The students required a moment."
