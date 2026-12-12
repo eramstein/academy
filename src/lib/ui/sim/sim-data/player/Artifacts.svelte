@@ -10,6 +10,8 @@
   import { getColorIconPath, getUiIconPath } from '@/lib/_utils/asset-paths';
   import { getArtifactPieceCosts, type ArtifactPieceCostView } from '@/lib/sim/actions';
   import {
+    canChangeEquippedArtifacts,
+    daysUntilArtifactEquipAvailable,
     getLoadedArtifact,
     isArtifactEquipped,
     toggleEquippedArtifact,
@@ -21,6 +23,16 @@
   import PlayerDetail from './PlayerDetail.svelte';
 
   let { onBack }: { onBack: () => void } = $props();
+
+  const canEquip = $derived(canChangeEquippedArtifacts());
+  const equipCooldownDays = $derived(daysUntilArtifactEquipAvailable());
+  const equipCooldownLabel = $derived(
+    equipCooldownDays === 0
+      ? ''
+      : equipCooldownDays === 1
+        ? 'Equipment can be changed again tomorrow.'
+        : `Equipment can be changed again in ${equipCooldownDays} days.`
+  );
 
   type OwnedEntry = {
     artifact: ArtifactTool | ArtifactTrinket;
@@ -119,21 +131,26 @@
     requiredNames?: string[];
     pattern?: boolean;
     equippable?: boolean;
+    equipLocked?: boolean;
     equipped?: boolean;
     onToggle?: () => void;
   }
 )}
   {@const effects = effectLines(artifact)}
   {@const progress = opts?.filled ? progressLabel(opts.filled, artifact) : ''}
+  {@const interactive = !!opts?.equippable && !opts?.equipLocked}
   <li>
     <svelte:element
       this={opts?.equippable ? 'button' : 'div'}
       type={opts?.equippable ? 'button' : undefined}
       class="card"
-      class:equippable={opts?.equippable}
+      class:equippable={interactive}
+      class:equip-locked={opts?.equippable && opts?.equipLocked}
       class:equipped={opts?.equipped}
       aria-pressed={opts?.equippable ? !!opts.equipped : undefined}
-      onclick={opts?.equippable ? opts.onToggle : undefined}
+      disabled={opts?.equippable && opts?.equipLocked ? true : undefined}
+      title={opts?.equippable && opts?.equipLocked ? equipCooldownLabel : undefined}
+      onclick={interactive ? opts.onToggle : undefined}
     >
       <ArtifactThumb
         patternKey={artifact.patternKey}
@@ -218,11 +235,15 @@
     {#if owned.length === 0}
       <p class="empty">None yet.</p>
     {:else}
+      {#if equipCooldownLabel}
+        <p class="cooldown">{equipCooldownLabel}</p>
+      {/if}
       <ul class="cards">
         {#each owned as entry, index (`owned-${entry.artifact.patternKey}-${index}`)}
           {@const equipped = isArtifactEquipped(entry.artifact, entry.kind)}
           {@render artifactCard(entry.artifact, entry.kind, {
             equippable: true,
+            equipLocked: !canEquip,
             equipped,
             onToggle: () => toggleEquippedArtifact(entry.artifact, entry.kind),
           })}
@@ -283,6 +304,13 @@
     color: var(--color-muted-label);
   }
 
+  .cooldown {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--color-muted-label);
+  }
+
   .cards {
     margin: 0;
     padding: 0;
@@ -315,6 +343,11 @@
 
   .card.equippable:hover {
     background: var(--color-data-hover);
+  }
+
+  .card.equip-locked {
+    cursor: not-allowed;
+    opacity: 0.72;
   }
 
   .card.equipped {

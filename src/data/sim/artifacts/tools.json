@@ -142,5 +142,27 @@
     "skillBonuses": {
       "inspiration": 2
     }
+  },
+  {
+    "patternKey": "the_tempeli_gambit",
+    "image": "aether-compass",
+    "name": "The Tempeli Gambit",
+    "description": "An intricate artificery device of brass gears, mithril filaments, and enchanted crystals that anticipates the movements of enchanted cards during a Hordes match, helping its owner identify opportunities that might otherwise go unnoticed. Ousmane Tempeli's original masterpiece.",
+    "colorCost": [
+      { "color": "blue", "cost": 3 },
+      { "color": "black", "cost": 2 }
+    ],
+    "pieces": [
+      {
+        "name": "central-assembly",
+        "alternativeResourcesCost": [
+          { "gold": 500, "mithril": 10 },
+          { "gold": 300, "mithril": 5, "ithildin_crystal": 1 }
+        ]
+      }
+    ],
+    "skillBonuses": {
+      "erudition": 1
+    }
   }
 ]

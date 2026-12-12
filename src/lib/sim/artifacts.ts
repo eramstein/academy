@@ -8,6 +8,9 @@ import type {
 } from '@/lib/_model';
 import { gs } from '@/lib/_state/main.svelte';
 
+/** Days that must pass between voluntary equip changes. */
+export const ARTIFACT_EQUIP_COOLDOWN_DAYS = 3;
+
 const artifactModules = import.meta.glob('@/data/sim/artifacts/*.json', {
   eager: true,
   import: 'default',
@@ -61,6 +64,19 @@ export function isArtifactEquipped(
   return kind === 'Tool' ? slots.tool === artifact : slots.trinket === artifact;
 }
 
+/** Days remaining before the player may change equipment again. 0 = ready. */
+export function daysUntilArtifactEquipAvailable(): number {
+  const last = gs.player.lastArtifactEquipChangeDay ?? 0;
+  if (!last) return 0;
+  const elapsed = gs.time.day - last;
+  if (elapsed >= ARTIFACT_EQUIP_COOLDOWN_DAYS) return 0;
+  return ARTIFACT_EQUIP_COOLDOWN_DAYS - elapsed;
+}
+
+export function canChangeEquippedArtifacts(): boolean {
+  return daysUntilArtifactEquipAvailable() === 0;
+}
+
 function mutateAttributes(bonuses: Partial<Attributes> | undefined, sign: 1 | -1) {
   if (!bonuses) return;
   const attrs = gs.player.attributes;
@@ -71,20 +87,28 @@ function mutateAttributes(bonuses: Partial<Attributes> | undefined, sign: 1 | -1
   }
 }
 
+function markArtifactEquipChange() {
+  gs.player.lastArtifactEquipChangeDay = gs.time.day;
+}
+
 /** Equip an owned artifact, or unequip it if already in that slot. One tool and one trinket. */
 export function toggleEquippedArtifact(
   artifact: ArtifactTool | ArtifactTrinket,
   kind: 'Tool' | 'Trinket'
 ) {
+  if (!canChangeEquippedArtifacts()) return;
+
   const slots = ensureEquippedSlots();
   if (kind === 'Tool') {
     slots.tool = slots.tool === artifact ? null : (artifact as ArtifactTool);
+    markArtifactEquipChange();
     return;
   }
   const next = artifact as ArtifactTrinket;
   if (slots.trinket === next) {
     mutateAttributes(next.attributeBonuses, -1);
     slots.trinket = null;
+    markArtifactEquipChange();
     return;
   }
   if (slots.trinket) {
@@ -92,6 +116,7 @@ export function toggleEquippedArtifact(
   }
   slots.trinket = next;
   mutateAttributes(next.attributeBonuses, 1);
+  markArtifactEquipChange();
 }
 
 /** Clear the trinket slot and reverse its attribute bonuses (e.g. before gifting). */

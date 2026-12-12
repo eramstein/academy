@@ -46,6 +46,7 @@ export const defaultGameState: GameState = {
       trinkets: [],
     },
     equippedArtifacts: { tool: null, trinket: null },
+    lastArtifactEquipChangeDay: 0,
     resources: {
       [ResourceType.MagicDust]: 2,
       [ResourceType.Silver]: 2,

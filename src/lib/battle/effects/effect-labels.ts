@@ -78,6 +78,7 @@ function pluralType(type: string): string {
 function dynamicValueLabel(dynamicValue: unknown): string | undefined {
   let value: string | undefined;
   let unitType: string | undefined;
+  let adjacent = false;
   if (typeof dynamicValue === 'string' && dynamicValue) {
     value = dynamicValue;
   } else if (
@@ -87,9 +88,12 @@ function dynamicValueLabel(dynamicValue: unknown): string | undefined {
     typeof (dynamicValue as { value: unknown }).value === 'string'
   ) {
     value = (dynamicValue as { value: string }).value;
-    const args = (dynamicValue as { args?: { unitType?: unknown } }).args;
+    const args = (dynamicValue as { args?: { unitType?: unknown; adjacent?: unknown } }).args;
     if (typeof args?.unitType === 'string' && args.unitType) {
       unitType = args.unitType;
+    }
+    if (args?.adjacent === true) {
+      adjacent = true;
     }
   }
   if (!value) {
@@ -111,6 +115,9 @@ function dynamicValueLabel(dynamicValue: unknown): string | undefined {
     } else {
       counted = `${value} that are ${type}`;
     }
+  }
+  if (adjacent) {
+    counted = `adjacent ${counted}`;
   }
   return `the number of ${counted}`;
 }

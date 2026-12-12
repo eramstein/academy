@@ -436,6 +436,11 @@ export interface Player extends Character {
   /** Unfinished crafts. `colorCost.cost` is how many cells of that color are filled. */
   artifactProgress: { key: string; colorCost: { color: CardColor; cost: number }[] }[];
   equippedArtifacts: { tool: ArtifactTool | null; trinket: ArtifactTrinket | null };
+  /**
+   * Calendar day of the last voluntary equip/unequip change.
+   * Missing or 0 means never changed (equip freely).
+   */
+  lastArtifactEquipChangeDay?: number;
 }
 
 export interface Npc extends Character {

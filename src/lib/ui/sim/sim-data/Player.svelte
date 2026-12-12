@@ -8,7 +8,12 @@
   import { PossessionType, ResourceType, SubscriptionType } from '@/lib/_model/enums-sim';
   import { gs } from '@/lib/_state/main.svelte';
   import { getColorIconPath } from '@/lib/_utils/asset-paths';
-  import { isArtifactEquipped, toggleEquippedArtifact } from '@/lib/sim/artifacts';
+  import {
+    canChangeEquippedArtifacts,
+    daysUntilArtifactEquipAvailable,
+    isArtifactEquipped,
+    toggleEquippedArtifact,
+  } from '@/lib/sim/artifacts';
   import Attributes from '../Attributes.svelte';
   import DataIcon from '../DataIcon.svelte';
   import { resourceLabel, titleWord } from '../labels';
@@ -57,6 +62,13 @@
   let pane = $state<PlayerPane | null>(null);
 
   const player = $derived(gs.player);
+  const canEquipArtifacts = $derived(canChangeEquippedArtifacts());
+  const artifactEquipCooldownLabel = $derived.by(() => {
+    const days = daysUntilArtifactEquipAvailable();
+    if (days <= 0) return '';
+    if (days === 1) return 'Equipment can be changed again tomorrow.';
+    return `Equipment can be changed again in ${days} days.`;
+  });
 
   const featuredResources = $derived(
     FEATURED_RESOURCES.map((type) => ({
@@ -113,6 +125,7 @@
     [
       otherArtifactCount > 0 ? plural(otherArtifactCount, 'other artifact') : '',
       patternsToRealize > 0 ? `${plural(patternsToRealize, 'pattern')} to realize` : '',
+      artifactEquipCooldownLabel,
     ]
       .filter(Boolean)
       .join(' · ')
@@ -256,7 +269,10 @@
                         type="button"
                         class="artifact"
                         class:equipped
+                        class:equip-locked={!canEquipArtifacts}
                         aria-pressed={equipped}
+                        disabled={!canEquipArtifacts}
+                        title={artifactEquipCooldownLabel || undefined}
                         onclick={() => toggleEquippedArtifact(entry.artifact, entry.kind)}
                       >
                         <ArtifactThumb
@@ -625,8 +641,13 @@
     cursor: pointer;
   }
 
-  .artifact:hover {
+  .artifact:hover:not(:disabled) {
     background: var(--color-data-hover);
+  }
+
+  .artifact.equip-locked {
+    cursor: not-allowed;
+    opacity: 0.72;
   }
 
   .artifact.equipped {

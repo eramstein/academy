@@ -550,7 +550,6 @@
               <input
                 class="input narrow"
                 type="number"
-                min="0"
                 value={effect.parameters.amount ?? 0}
                 aria-label="Amount"
                 oninput={(e) =>

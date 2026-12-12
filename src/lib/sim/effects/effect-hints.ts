@@ -29,15 +29,20 @@ function formatEffectHint(effect: EventEffect): string | undefined {
   switch (effect.type) {
     case EventEffectType.OfferCardGifts:
       return '+ card';
-    case EventEffectType.AddGold:
+    case EventEffectType.AddGold: {
+      const amount = params.amount;
+      if (typeof amount === 'number' && amount < 0) return `− ${Math.abs(amount)} gold`;
       return '+ gold';
+    }
     case EventEffectType.GetJob:
       return '+ job';
     case EventEffectType.AddResource: {
       const amount = params.amount;
       const resourceType = params.resourceType;
       if (typeof amount !== 'number' || typeof resourceType !== 'string') return undefined;
-      return `+ ${amount} ${formatResourceLabel(resourceType)}`;
+      const label = formatResourceLabel(resourceType);
+      if (amount < 0) return `− ${Math.abs(amount)} ${label}`;
+      return `+ ${amount} ${label}`;
     }
     case EventEffectType.LevelAttribute: {
       const attribute = params.attribute;

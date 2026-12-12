@@ -23,7 +23,7 @@ Argument keys are listed in builder order. Omit a key marked default when the va
 
 **trigger params** (`fromTriggerParam`): `attacker` `defender` `mover` `unit`
 
-**dynamicValue** string, or `{ "value": "<string>", "args": { "unitType": "<unit type>" } }` when a count is limited to a type (`units`, `allied units`, `ennemy units` read `args.unitType`):
+**dynamicValue** string, or `{ "value": "<string>", "args": { "unitType": "<unit type>", "adjacent": true } }` when a count is limited to a type and/or adjacency (`units`, `allied units`, `ennemy units` read `args.unitType`; `units` also reads `args.adjacent`):
 
 | String | Counts |
 | --- | --- |

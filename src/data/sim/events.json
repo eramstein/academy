@@ -15546,5 +15546,354 @@
     "characterArc": "ousmane",
     "emotion": "proud",
     "place": "town-square"
+  },
+  {
+    "key": "ousmane_masterpiece",
+    "title": "A Legacy of His Own",
+    "invitationText": "Ousmane is working on an ambitious artifact and could use an extra pair of hands.",
+    "text": "You find Ousmane at the workshop, surrounded by an impressive collection of tools, mechanical components, and what appears to be the remains of several unsuccessful experiments. He is bent over a complicated brass mechanism, his usual cheerful expression replaced by intense concentration.\n\n\"Antonio! Excellent timing. Come, come. You're about to witness history. Or a moderately expensive disaster. Either way, I could use a witness.\"\n\nHe proudly shows you his latest creation: an intricate artificery device combining brass gears, mithril filaments, and a delicate arrangement of enchanted crystals. He calls it the **Tempeli Gambit**, a tactical artifact designed to anticipate the movements of enchanted cards during a Hordes match, helping its owner identify opportunities that might otherwise go unnoticed.\n\n\"My grandfather created some of the finest artifacts the world has ever seen,\" he explains. \"For years I've studied his methods, reproduced his designs, tried to understand what made him so extraordinary. But this...\" He gestures toward the device. \"This is mine. My own invention.\"\n\nHe activates the mechanism. A blue crystal glows, several tiny gears begin turning, and a miniature illusion of a Hordes board appears above the device.\n\nFor approximately three seconds, everything works beautifully.\n\nThen a sharp crack echoes through the workshop. The illusion disappears, a thin column of smoke rises from the mechanism, and a small spring shoots across the room.\n\nOusmane watches it bounce beneath a cabinet.\n\n\"Progress,\" he announces. \"Yesterday, it exploded.\"\n\nHe examines the damage with a practiced eye. The central assembly is unstable, and several delicate components have been ruined. He's confident he can finish the device, but replacing the damaged materials will be costly. Alternatively, a skilled pair of hands might be able to repair the existing mechanism.\n\nHe looks at you with a hopeful grin.\n\n\"Well, little brother? Would you care to participate in the creation of a masterpiece?\"",
+    "triggers": [
+      {
+        "triggerType": "relation_parameter",
+        "parameters": {
+          "characterKey": "ousmane",
+          "relationParameter": "friendship",
+          "value": 8
+        }
+      },
+      {
+        "triggerType": "day_of_week",
+        "parameters": {
+          "daysOfWeek": [6]
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "afternoon"
+        }
+      },
+      {
+        "triggerType": "character_present",
+        "parameters": {
+          "characterKey": "ousmane"
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Finance the repairs",
+        "triggers": [
+          {
+            "triggerType": "gold_owned",
+            "parameters": {
+              "value": 500
+            }
+          }
+        ],
+        "nextNode": "the_tempeli_gambit",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You offer to cover the cost of replacing the damaged components.\n\nOusmane stares at you for a moment, then bursts into laughter.\n\n\"Five hundred gold! Antonio, for that price I could have bought myself a very respectable collection of perfectly ordinary cards. But where would be the glory in that?\"\n\nHe hesitates, clearly reluctant to accept such a substantial contribution. You remind him that he's helped you often enough, and that you're rather curious to see whether his invention can survive longer than three seconds.\n\n\"Fair enough. But I warn you, if this works, I'll become unbearable.\"\n\nYou observe that this would constitute a remarkably small change in his personality."
+            }
+          },
+          {
+            "type": "add_gold",
+            "parameters": {
+              "amount": -500
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "ousmane",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "ousmane",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "ousmane_masterpiece_helped"
+            }
+          }
+        ]
+      },
+      {
+        "text": "Provide rare materials",
+        "triggers": [
+          {
+            "triggerType": "resource_owned",
+            "parameters": {
+              "resourceType": "mithril",
+              "value": 10
+            }
+          }
+        ],
+        "nextNode": "the_tempeli_gambit",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You examine the damaged mechanism and suggest replacing the unstable filaments with high-quality mithril from your own supplies.\n\nOusmane's eyes widen as you produce the precious metal.\n\n\"Ten pieces of mithril? Antonio, you really must stop carrying around such valuable things. Someone might take advantage of your generosity.\"\n\nYou give him a meaningful look.\n\n\"Ah. Yes. Quite.\"\n\nHe takes the materials with genuine gratitude and immediately begins sketching an improved arrangement for the internal mechanism."
+            }
+          },
+          {
+            "type": "add_resource",
+            "parameters": {
+              "resourceType": "mithril",
+              "amount": -10
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "ousmane",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "ousmane",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "ousmane_masterpiece_helped"
+            }
+          }
+        ]
+      },
+      {
+        "text": "Attempt a delicate repair",
+        "attributeCheck": {
+          "attribute": "dexterity",
+          "difficulty": "hard",
+          "successEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "You offer to repair the damaged assembly yourself. Ousmane hands you a set of precision tools and watches as you carefully dismantle the mechanism.\n\nThe work is painstaking. One misplaced movement could ruin the entire assembly, but your fingers remain steady as you reconnect the filaments and realign the tiny gears.\n\nAt last, you tighten the final screw.\n\nOusmane examines your handiwork, then lets out an appreciative whistle.\n\n\"Remarkable! I knew you were useful for something besides losing arguments with Emma.\""
+              }
+            },
+            {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "ousmane",
+                "relationParameter": "respect",
+                "amount": 1
+              }
+            },
+            {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "ousmane",
+                "relationParameter": "friendship",
+                "amount": 1
+              }
+            },
+            {
+              "type": "add_story_tag",
+              "parameters": {
+                "tag": "ousmane_masterpiece_helped"
+              }
+            }
+          ],
+          "failureEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "You carefully examine the damaged assembly, confident that you can restore it.\n\nUnfortunately, the mechanism proves even more delicate than expected. As you attempt to reconnect a filament, a tiny gear slips from its housing, followed by a rather discouraging snapping sound.\n\nYou freeze.\n\nOusmane looks over your shoulder.\n\n\"Hmm. Well, that's certainly one way to disassemble it.\"\n\nHe takes the tools from you, still smiling.\n\n\"Don't worry, little brother. I've made precisely that mistake six times. The seventh time, I invented an entirely new mistake.\""
+              }
+            }
+          ],
+          "successNode": "the_tempeli_gambit",
+          "failureNode": "the_tempeli_gambit"
+        }
+      },
+      {
+        "text": "Let the master work",
+        "nextNode": "the_tempeli_gambit",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You admit that the device is beyond your expertise and offer Ousmane your moral support instead.\n\n\"Excellent! Moral support is an essential ingredient of great artificery. Sadly, I've yet to discover how to bind it to a crystal.\"\n\nHe rolls up his sleeves and returns to work."
+            }
+          }
+        ]
+      }
+    ],
+    "nodes": {
+      "the_tempeli_gambit": {
+        "text": "The repairs take considerably longer than expected. Ousmane works with astonishing patience, carefully testing each component and making small adjustments to the enchantment.\n\n{{assistance}}\n\nAt last, he places the completed artifact on the workbench and activates it.\n\nThe brass gears turn smoothly. The crystals glow with a steady blue light, and a miniature Hordes battlefield materializes above the mechanism. Tiny spectral units move across the board, their possible movements branching into delicate lines of light.\n\nOusmane studies the projection, then makes a small adjustment. The device responds immediately, highlighting a tactical opportunity that would have been difficult to notice without it.\n\nFor several seconds, he says nothing.\n\nThen a broad smile spreads across his face.\n\n\"Ha! It works! By all the ancestors, it actually works!\"\n\nHe lifts the device triumphantly, then quickly sets it down again when one of the gears makes an alarming noise.\n\n\"Careful. Greatness is still somewhat fragile.\"\n\nHe looks at the artifact with unmistakable pride.\n\n\"My grandfather would have understood every part of this machine. But I don't think he would have designed it quite this way.\" He pauses, smiling to himself. \"Good. That's rather the point, isn't it?\"\n\nOusmane turns toward you, his customary exuberance returning in full force.\n\n\"Of course, a device like this needs proper field testing. And I happen to know a promising young artificer who desperately needs more practice at Hordes.\"\n\nYou suspect he's referring to you.\n\n\"Every Sunday afternoon, here in the workshop. We'll play matches, test new strategies, and see what my little invention can really do. Think of it as training. For both of us.\"\n\nHe offers you his hand.\n\n\"Besides, little brother, one day you might even manage to beat me consistently. I consider it my duty to prepare myself for that remote possibility.\"",
+        "passages": {
+          "assistance": {
+            "variants": [
+              {
+                "triggers": [
+                  {
+                    "triggerType": "story_tag",
+                    "parameters": {
+                      "tag": "ousmane_masterpiece_helped",
+                      "value": 1
+                    }
+                  }
+                ],
+                "text": "With your assistance, the damaged assembly is soon restored, allowing Ousmane to concentrate on the final enchantment. He occasionally asks for your opinion, treating you less like an apprentice and more like a fellow artificer."
+              }
+            ],
+            "fallback": "Despite the setbacks, Ousmane eventually finds a solution. His years of experience show in the methodical way he rebuilds the mechanism, patiently working through each difficulty until the troublesome components finally cooperate."
+          }
+        },
+        "effects": [
+          {
+            "effect": {
+              "type": "give_artifact",
+              "parameters": {
+                "patternKey": "the_tempeli_gambit",
+                "characterKey": "ousmane"
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "level_up_character",
+              "parameters": {
+                "characterKey": "ousmane"
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_story_tag",
+              "parameters": {
+                "tag": "ousmane_masterpiece_completed"
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "schedule_activity",
+              "parameters": {
+                "activity": {
+                  "type": "training",
+                  "participants": ["player", "ousmane"],
+                  "placeKey": "academy-workshop"
+                },
+                "schedule": {
+                  "date": {
+                    "dayOfWeek": 7,
+                    "period": "afternoon"
+                  },
+                  "recurrence": {
+                    "daysOfWeek": [7],
+                    "period": "afternoon"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_known_trait",
+              "parameters": {
+                "characterKey": "ousmane",
+                "title": "The Tempeli Gambit",
+                "description": "Ousmane has finally created an original masterpiece, the Tempeli Gambit, a tactical artifact that reflects his own ingenuity rather than merely reproducing his grandfather's legendary work."
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "ousmane_memory_masterpiece",
+                "type": "memory",
+                "text": "\"Ah, Antonio!\" Ousmane greets you with his familiar broad smile. \"Have I thanked you properly for your company during the creation of my masterpiece? I believe I have. Several times, in fact. Still, it bears repeating.\" He looks particularly pleased with himself. \"The Tempeli Gambit is performing beautifully. My grandfather would have been proud. Or possibly jealous. I rather like that possibility.\"",
+                "knownByNpcKeys": ["ousmane"]
+              }
+            }
+          }
+        ],
+        "optionTemplates": [
+          {
+            "text": "Accept the invitation",
+            "effects": [
+              {
+                "type": "narrate",
+                "parameters": {
+                  "text": "You accept Ousmane's invitation, remarking that a few more training matches certainly wouldn't hurt.\n\n\"Wonderful! Sunday afternoons, then. And don't worry, I'll try not to humiliate you too badly.\"\n\nHe considers this for a moment.\n\n\"At least not in front of an audience.\""
+                }
+              },
+              {
+                "type": "change_relation",
+                "parameters": {
+                  "characterKey": "ousmane",
+                  "relationParameter": "friendship",
+                  "amount": 1
+                }
+              },
+              {
+                "type": "add_story_tag",
+                "parameters": {
+                  "tag": "ousmane_training_accepted"
+                }
+              }
+            ]
+          },
+          {
+            "text": "A little friendly competition",
+            "effects": [
+              {
+                "type": "narrate",
+                "parameters": {
+                  "text": "You suggest that perhaps Ousmane is the one who needs more practice, especially now that he has such an impressive device to compensate for his shortcomings.\n\nHe stares at you in delighted disbelief.\n\n\"Antonio! Such insolence! Such disrespect for your elders!\"\n\nThen he bursts into laughter and claps you on the shoulder.\n\n\"Excellent. Sunday afternoons. I shall enjoy proving you wrong.\""
+                }
+              },
+              {
+                "type": "change_relation",
+                "parameters": {
+                  "characterKey": "ousmane",
+                  "relationParameter": "rivalry",
+                  "amount": 1
+                }
+              },
+              {
+                "type": "change_relation",
+                "parameters": {
+                  "characterKey": "ousmane",
+                  "relationParameter": "friendship",
+                  "amount": 1
+                }
+              },
+              {
+                "type": "add_story_tag",
+                "parameters": {
+                  "tag": "ousmane_training_accepted"
+                }
+              }
+            ]
+          }
+        ],
+        "title": "The Tempeli Gambit"
+      }
+    },
+    "characterArc": "ousmane"
   }
 ]

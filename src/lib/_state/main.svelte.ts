@@ -70,6 +70,12 @@ export const loadGameStateFromLocalStorage = async (id: string) => {
       if (!Array.isArray(gs.player.artifactProgress)) {
         gs.player.artifactProgress = [];
       }
+      if (!gs.player.equippedArtifacts) {
+        gs.player.equippedArtifacts = { tool: null, trinket: null };
+      }
+      if (typeof gs.player.lastArtifactEquipChangeDay !== 'number') {
+        gs.player.lastArtifactEquipChangeDay = 0;
+      }
       delete (gs as { rumors?: unknown }).rumors;
       gs.characters = mergeSavedCharacters(parsedState.characters);
       for (const character of Object.values(gs.characters)) {

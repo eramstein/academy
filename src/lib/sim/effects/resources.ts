@@ -9,7 +9,8 @@ export interface AddResourceParameters {
 export function addResource(parameters: AddResourceParameters): string {
   const { resourceType, amount } = parameters;
   gs.player.resources[resourceType] += amount;
-  return `You gain ${amount} ${formatResourceType(resourceType)}.`;
+  const verb = amount > 0 ? 'gain' : 'spend';
+  return `You ${verb} ${Math.abs(amount)} ${formatResourceType(resourceType)}.`;
 }
 
 function formatResourceType(resourceType: ResourceType): string {

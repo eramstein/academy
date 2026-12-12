@@ -1,5 +1,6 @@
 import { CardType, UnitType, type Player, type UnitDeployed } from '@/lib/_model';
 import { bs } from '@/lib/_state';
+import { getAdjacentUnits } from '../unit';
 
 export enum DynamicValue {
   Units = 'units',
@@ -58,8 +59,11 @@ export const DynamicValues: Record<DynamicValue, (ctx: DynamicValueContext) => n
   [DynamicValue.Retaliate]: ({ unit }) => {
     return unit?.retaliate ?? 0;
   },
-  [DynamicValue.Units]: ({ args }) => {
+  [DynamicValue.Units]: ({ unit, args }) => {
     const unitType = args?.unitType as UnitType | undefined;
+    if (args?.adjacent && unit) {
+      return getAdjacentUnits(unit.position).filter((u) => matchesUnitType(u, unitType)).length;
+    }
     return bs.units.filter((u) => matchesUnitType(u, unitType)).length;
   },
   [DynamicValue.UnitsInGraveyard]: () => {

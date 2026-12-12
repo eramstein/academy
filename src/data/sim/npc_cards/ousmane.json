@@ -327,5 +327,96 @@
         ]
       }
     ]
+  },
+  {
+    "id": "gifted_bowman",
+    "name": "Gifted Bowman",
+    "imageFileName": "gifted_bowman",
+    "cost": 2,
+    "colors": [
+      {
+        "color": "black",
+        "count": 1
+      }
+    ],
+    "poolKeys": ["ousmane", "base"],
+    "type": "unit",
+    "power": 1,
+    "maxHealth": 1,
+    "retaliate": 0,
+    "keywords": {
+      "ranged": true
+    },
+    "abilities": [
+      {
+        "trigger": {
+          "type": "On Deploy",
+          "range": {
+            "all": true,
+            "excludeSelf": true,
+            "hasKeyword": "ranged"
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "staticStats",
+              "args": {
+                "power": 1,
+                "maxHealth": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fortified_troops",
+    "name": "Fortified Troops",
+    "imageFileName": "fortified_troops",
+    "cost": 3,
+    "colors": [
+      {
+        "color": "black",
+        "count": 1
+      }
+    ],
+    "poolKeys": ["ousmane", "base"],
+    "type": "unit",
+    "power": 2,
+    "maxHealth": 2,
+    "retaliate": 1,
+    "keywords": {
+      "ranged": true
+    },
+    "abilities": [
+      {
+        "trigger": {
+          "type": "On Deploy",
+          "range": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "staticStats",
+              "args": {
+                "power": 1,
+                "maxHealth": 1,
+                "dynamicValue": {
+                  "value": "units",
+                  "args": {
+                    "unitType": "building",
+                    "adjacent": true
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
   }
 ]
