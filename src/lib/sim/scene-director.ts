@@ -9,6 +9,8 @@ import {
   ActivityType,
   ChatTopicType,
   type ChatTopic,
+  type ChatTopicNode,
+  type ChatTopicOption,
   type RelationProgress,
   type RelationTag,
 } from '@/lib/_model';
@@ -16,7 +18,7 @@ import { gs } from '@/lib/_state';
 import { getRandomFromArray, getRandomWeighted } from '@/lib/_utils/random';
 import {
   isMatchNarrationTopic,
-  readChatTopicText,
+  readChatTopicLine,
   textsForTopic,
   type ChatTopicTextMeta,
 } from './chat-topics';
@@ -60,6 +62,9 @@ export interface DirectedChat {
   topicKey: string;
   textKey: string;
   text: string;
+  /** When present, hangout opens a choosable scene instead of flat narration. */
+  options?: ChatTopicOption[];
+  nodes?: Record<string, ChatTopicNode>;
 }
 
 interface RankedTopic {
@@ -88,17 +93,21 @@ export async function directSocialScene(
   const tied = ofType.filter((entry) => entry.score === best);
   const chosen = getRandomFromArray(tied);
   const line = pickLine(chosen.lines, chosen.topic.usage?.textUsedKey ?? '');
-  const prose = await readChatTopicText(line);
-  if (!prose) return undefined;
+  const authored = await readChatTopicLine(line);
+  if (!authored) return undefined;
 
   const firstName = (npc.name ?? characterKey).split(/\s+/)[0] ?? characterKey;
-  const text = prose.replaceAll('your companion', firstName);
+  const text = authored.text.replaceAll('your companion', firstName);
 
   const direction: DirectedChat = {
     characterKey,
     topicKey: chosen.topic.key,
     textKey: line.key,
     text,
+    ...(authored.options?.length ? { options: authored.options } : {}),
+    ...(authored.nodes && Object.keys(authored.nodes).length > 0
+      ? { nodes: authored.nodes }
+      : {}),
   };
   console.log('[scene-director]', {
     characterKey,

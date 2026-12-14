@@ -130,9 +130,19 @@ export function hasChatTopicText(topicKey: string, textKey: string): boolean {
 }
 
 export async function readChatTopicText(meta: ChatTopicTextMeta): Promise<string | undefined> {
+  const line = await readChatTopicLine(meta);
+  return line?.text;
+}
+
+/** Full authored line (prose + optional hangout options/nodes). */
+export async function readChatTopicLine(
+  meta: ChatTopicTextMeta
+): Promise<(ChatTopicText & { key: string; text: string }) | undefined> {
   if (meta.source === RUNTIME_SOURCE) {
     const match = runtimeTexts().find((text) => sameLine(text, meta));
-    return match?.text?.trim() || undefined;
+    const prose = match?.text?.trim();
+    if (!match || !prose) return undefined;
+    return { ...match, key: meta.key, text: prose };
   }
   const load = topicTextLoaders[meta.source];
   if (!load) return undefined;
@@ -140,7 +150,8 @@ export async function readChatTopicText(meta: ChatTopicTextMeta): Promise<string
   const match = texts[meta.sourceIndex];
   if (!match || match.topicKey !== meta.topicKey) return undefined;
   const prose = match.text?.trim();
-  return prose || undefined;
+  if (!prose) return undefined;
+  return { ...match, key: meta.key, text: prose };
 }
 
 function runtimeTexts(): ChatTopicText[] {

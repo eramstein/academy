@@ -31,6 +31,11 @@ import {
   type StoredEventTemplate,
 } from './events';
 import { placeNeedsGuardian, presentGuardianEncounter } from './guardians';
+import {
+  clearActiveHangout,
+  getActiveHangoutTemplate,
+  isHangoutEventKey,
+} from './hangout-dialogue';
 import { narrateScheduledActivity, narrateText } from './narration';
 import { updateNpcLocations } from './npc';
 import { getCurrentScheduledActivity } from './schedule';
@@ -333,6 +338,7 @@ function continuationNode(option: EventOption, success?: boolean): string | unde
 function presentEventNode(template: EventTemplate, nodeKey: string) {
   const node = template.nodes?.[nodeKey];
   if (!node) {
+    clearActiveHangout(template.key);
     if (!sceneWaitingOnEventChoice()) setSceneEvents();
     return;
   }
@@ -360,6 +366,7 @@ function presentEventNode(template: EventTemplate, nodeKey: string) {
   }
   const event = sceneEventForNode(template, nodeKey);
   if (!event) {
+    clearActiveHangout(template.key);
     if (!sceneWaitingOnEventChoice()) setSceneEvents();
     return;
   }
@@ -381,13 +388,15 @@ function presentEventNode(template: EventTemplate, nodeKey: string) {
     gs.scene.actions = [];
     return;
   }
+  clearActiveHangout(template.key);
   setSceneEvents();
 }
 
 export async function selectOption(option: EventOption) {
   console.log('selectOption', option, gs.scene.event);
-  const template = gs.scene.event?.key
-    ? getSceneEventByKey(gs.scene.event.key)?.template
+  const eventKey = gs.scene.event?.key;
+  const template = eventKey
+    ? (getSceneEventByKey(eventKey)?.template ?? getActiveHangoutTemplate(eventKey))
     : undefined;
   const characterArc = template?.characterArc;
   // Clear so a follow_up_event effect can claim the scene; otherwise setSceneEvents would wipe it.
@@ -487,6 +496,9 @@ export async function selectOption(option: EventOption) {
   if (sceneWaitingOnEventChoice()) {
     gs.scene.actions = [];
     return;
+  }
+  if (isHangoutEventKey(eventKey) || isHangoutEventKey(template?.key)) {
+    clearActiveHangout(eventKey ?? template?.key);
   }
   setSceneEvents();
 }

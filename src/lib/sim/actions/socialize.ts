@@ -2,6 +2,7 @@ import type { Action } from '@/lib/_model';
 import { ActionType, ActivityType, DayPeriod } from '@/lib/_model/enums-sim';
 import { gs } from '@/lib/_state';
 import { getCharactersAtScene } from '../characters';
+import { directedChatIsInteractive, presentHangoutDialogue } from '../hangout-dialogue';
 import { narrateText } from '../narration';
 import { directSocialScene, recordDirectedChat } from '../scene-director';
 import { getCurrentScheduledActivity } from '../schedule';
@@ -40,8 +41,12 @@ export async function socialize(parameters: SocializeParameters): Promise<string
     narrateText(`You ${verb} ${name}, but nothing particular comes up.`, { characterKey });
     return '';
   }
-  narrateText(direction.text, { characterKey });
   recordDirectedChat(direction);
+  if (isHangout && directedChatIsInteractive(direction)) {
+    presentHangoutDialogue(direction);
+    return '';
+  }
+  narrateText(direction.text, { characterKey });
   return '';
 }
 

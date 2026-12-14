@@ -3,13 +3,56 @@
     "topicKey": "emma_hangout_general_cards",
     "npcKey": "emma",
     "activityType": "hangout",
-    "text": "Emma produces a small deck of cards and starts shuffling with practiced elegance. \"Tell me something, Antonio. When you lose a match, do you blame your cards, your opponent, or your own tragic lack of talent?\"\n\nYou suggest that sometimes the opponent simply plays better. She considers this with exaggerated seriousness. \"How very mature. Personally, I prefer to blame the weather.\" She deals two hands before you can protest. Apparently, this was an invitation to play all along."
+    "text": "Emma produces a small deck of cards and starts shuffling with practiced elegance. \"Tell me something, Antonio. When you lose a match, do you blame your cards, your opponent, or your own tragic lack of talent?\"",
+    "options": [
+      {
+        "text": "Blame the cards",
+        "nextNode": "blame_cards"
+      },
+      {
+        "text": "Blame the opponent",
+        "nextNode": "blame_opponent"
+      },
+      {
+        "text": "Blame yourself",
+        "nextNode": "blame_self"
+      }
+    ],
+    "nodes": {
+      "blame_cards": {
+        "text": "Emma nods as if you have confirmed a long-held theory. \"Refreshingly honest. Cards are treacherous little things.\" She fans the deck with a flourish. \"Fortunately for you, these ones are under my supervision.\" She deals two hands before you can protest. Apparently, this was an invitation to play all along."
+      },
+      "blame_opponent": {
+        "text": "She considers this with exaggerated seriousness. \"How very sporting of you. Personally, I prefer to blame the weather — far less likely to demand a rematch.\" She deals two hands before you can protest. Apparently, this was an invitation to play all along."
+      },
+      "blame_self": {
+        "text": "\"How very mature,\" she says, though her smile softens the edge. \"I almost believe you mean it.\" She deals two hands before you can protest. Apparently, this was an invitation to play all along."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_general_gossip",
     "npcKey": "emma",
     "activityType": "hangout",
-    "text": "Emma has acquired an interesting piece of Academy gossip: a student supposedly challenged Professor Glützenbaum to a Hordes match, lost in four turns, and then accused the professor of using forbidden magic.\n\n\"The truly scandalous part,\" she explains, lowering her voice conspiratorially, \"is that Glützenbaum apparently offered him a rematch.\" You spend the next few minutes imagining increasingly ridiculous ways the student might redeem himself. By the time you suggest challenging the professor to a cooking contest, Emma is laughing too hard to finish her tea."
+    "text": "Emma has acquired an interesting piece of Academy gossip: a student supposedly challenged Professor Glützenbaum to a Hordes match, lost in four turns, and then accused the professor of using forbidden magic.\n\n\"The truly scandalous part,\" she explains, lowering her voice conspiratorially, \"is that Glützenbaum apparently offered him a rematch. Suppose you're the poor fellow. What do you do?\"",
+    "options": [
+      {
+        "text": "Challenge him to a cooking contest",
+        "nextNode": "cook"
+      },
+      {
+        "text": "Ask him to play your hand",
+        "nextNode": "learn"
+      }
+    ],
+    "nodes": {
+      "cook": {
+        "text": "\"And if he wins that too?\" You explain that by then you'll at least have had a decent meal. Emma makes the mistake of trying to answer with a mouthful of tea. You spend the next minute dabbing at your sleeve while she alternates between apologies and helpless laughter."
+      },
+      "learn": {
+        "text": "\"Oh, I'd like to see that.\" She thinks it over. \"Imagine sitting there watching him win in three turns with the very cards you've just sworn were cursed.\" You ask whether she'd risk it. \"For a private lesson with Glützenbaum? Gladly.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_general_trusted",
@@ -18,7 +61,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma spots you approaching and smiles before quickly rearranging her expression into something more dignified. \"Ah, my favorite interruption. I was beginning to think I'd have to entertain myself.\"\n\nYou spend some time discussing nothing particularly important: a ridiculous lecture, the latest Academy rumors, an improbable Hordes strategy. At one point, Emma starts telling you about an embarrassing childhood memory, catches herself, and pauses. Then she shrugs and continues. It's a small thing, perhaps, but there was a time when she would have guarded such a story like a state secret."
+    "text": "Emma spots you approaching and smiles before quickly rearranging her expression into something more dignified. \"Ah, my favorite interruption. I was beginning to think I'd have to entertain myself.\"\n\nYou spend some time discussing nothing particularly important: a ridiculous lecture, the latest Academy rumors, an improbable Hordes strategy. \"When I was eight, I tried to run away from home. I got as far as...\" She stops, then grins. \"The landing.\"",
+    "options": [
+      {
+        "text": "Ask what drove her to it",
+        "nextNode": "why"
+      },
+      {
+        "text": "Ask what she packed",
+        "nextNode": "luggage"
+      }
+    ],
+    "nodes": {
+      "why": {
+        "text": "\"My parents wouldn't let me stay up to hear a string quartet on the floor above. So I packed a nightdress and went to live with the cellist.\" You ask how long the arrangement lasted. \"Until the interval. Papa came out to sit with me and we listened to the second half together.\""
+      },
+      "luggage": {
+        "text": "\"A nightdress, an apple and six books.\" You suggest that a lighter load might have got her down the stairs. \"Oh, I was going up. There was a concert upstairs.\" She laughs. \"Do you know, I'd quite forgotten about the apple. My mother had cut it up for me.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_general_feelings",
@@ -27,21 +88,82 @@
     "storyTags": {
       "emma_knows_antonio_feelings": 1
     },
-    "text": "You and Emma are discussing an upcoming Hordes match when she suddenly stops listening. \"Antonio,\" she says, studying your face, \"has anyone ever told you that you're rather difficult to read?\"\n\nYou point out that she seems to manage perfectly well. \"Oh, I know what you're thinking most of the time. That's not the problem.\" She looks away, an unexpected hint of color rising in her cheeks. \"Never mind. Forget I said anything.\" A moment later, she's back to explaining her brilliant tactical plan, speaking just a little faster than usual."
+    "text": "You and Emma are discussing an upcoming Hordes match when she suddenly stops listening. \"Antonio,\" she says, studying your face, \"has anyone ever told you that you're rather difficult to read?\"",
+    "options": [
+      {
+        "text": "Ask what she's trying to read",
+        "nextNode": "read"
+      },
+      {
+        "text": "Admit you lost track of the match",
+        "nextNode": "admit"
+      }
+    ],
+    "nodes": {
+      "read": {
+        "text": "\"Whether you're listening to a word I say or just enjoying the sound of my voice.\" You repeat her last three moves. \"Oh.\" A little color creeps into her cheeks. \"Well, that settles half of it.\""
+      },
+      "admit": {
+        "text": "\"Where did I lose you?\" You tell her it was somewhere around the moment she tucked her hair behind her ear. Her hand, on its way there again, comes to an awkward halt. \"Right. From the beginning, then.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_general_couple",
     "npcKey": "emma",
     "activityType": "hangout",
     "relationTags": ["significant_other"],
-    "text": "Emma slips her arm through yours as you walk together. \"You realize,\" she remarks, \"that dating me comes with certain obligations. You must admire my intelligence, tolerate my occasional brilliance, and never, under any circumstances, deliberately lose a match to make me happy.\"\n\nYou ask whether there are any benefits. \"Naturally. You get to spend time with a remarkably charming young woman.\" She pauses, then leans over to kiss your cheek. \"And occasionally, if you behave, she might even admit she's rather fond of you.\""
+    "text": "Emma slips her arm through yours as you walk together. \"You realize,\" she remarks, \"that dating me comes with certain obligations. You must admire my intelligence, tolerate my occasional brilliance, and never, under any circumstances, deliberately lose a match to make me happy.\"",
+    "options": [
+      {
+        "text": "Ask about the benefits",
+        "nextNode": "benefits"
+      },
+      {
+        "text": "Insist on the same terms",
+        "nextNode": "terms"
+      },
+      {
+        "text": "Ask how she takes defeat",
+        "nextNode": "match"
+      }
+    ],
+    "nodes": {
+      "benefits": {
+        "text": "\"For one thing, I know exactly what to do when you've had a thoroughly miserable day.\" You ask for a demonstration. She kisses your cheek, then waits. You sigh heavily. \"Oh, dear,\" she says, drawing you closer. \"Worse than I thought.\""
+      },
+      "terms": {
+        "text": "\"You want me to admire your intelligence?\" You remind her that you did have the good sense to fall for her. Emma laughs against your shoulder. \"Yes, that was a particularly fine piece of judgment.\""
+      },
+      "match": {
+        "text": "\"Badly. You'll have to put up with me going over the entire match on the walk home.\" She gives your arm a squeeze. \"And if you know where I went wrong, tell me. I hate working it out halfway through the night.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_library_research",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "library",
-    "text": "You find Emma surrounded by books, taking notes with the concentration of someone planning a military campaign. She acknowledges you with a brief nod and gestures toward an empty chair.\n\nFor a while, you sit together in companionable silence. Eventually, she slides a particularly complicated passage across the table. \"What do you make of this?\" You offer your interpretation. She considers it, corrects two minor details, and grudgingly admits that your reasoning isn't entirely terrible. Coming from Emma, that practically qualifies as a standing ovation."
+    "text": "You find Emma surrounded by books, taking notes with the concentration of someone planning a military campaign. She acknowledges you with a brief nod and gestures toward an empty chair.\n\nFor a while, you sit together in companionable silence. Eventually, she slides a particularly complicated passage across the table. \"What do you make of this? He says the ink must dry between coats. Look at the drawing.\"",
+    "options": [
+      {
+        "text": "Point out the bleeding colors",
+        "nextNode": "layers"
+      },
+      {
+        "text": "Read the caption aloud",
+        "nextNode": "caption"
+      }
+    ],
+    "nodes": {
+      "layers": {
+        "text": "\"Exactly. Blue all through the red.\" You trace the little purple veins to the edge of the figure. Emma follows your finger, then turns back a page. \"Oh, how annoying. The illustration I wanted is on the other side. This is what happens if you do it wrong.\""
+      },
+      "caption": {
+        "text": "\"Plate four. Common errors.\" Emma takes the book back and looks at the caption herself. \"I've spent a quarter of an hour trying to reproduce that.\" She draws a neat line through half a page of calculations. \"Thank you for arriving when you did.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_library_trusted",
@@ -51,7 +173,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma is hiding behind an enormous book when you arrive. She lowers it just enough to reveal a mischievous smile. \"Perfect timing. I need an accomplice.\"\n\nHer crime, it turns out, is having discovered a collection of spectacularly bad romantic poetry in the library's neglected upper shelves. She insists on reading selected passages in a solemn, theatrical whisper while you struggle not to laugh. When the librarian shoots you both a murderous glare, Emma immediately assumes an expression of scholarly innocence. Under the table, she nudges your foot with hers, entirely unrepentant."
+    "text": "Emma is hiding behind an enormous book when you arrive. She lowers it just enough to reveal a mischievous smile. \"Perfect timing. I need an accomplice.\"\n\nHer crime, it turns out, is having discovered a collection of spectacularly bad romantic poetry in the library's neglected upper shelves. \"Listen to this. 'My love, thy teeth are sheep upon a hill.'\"",
+    "options": [
+      {
+        "text": "Supply the next line",
+        "nextNode": "verse"
+      },
+      {
+        "text": "Give the poet a chance",
+        "nextNode": "defend"
+      }
+    ],
+    "nodes": {
+      "verse": {
+        "text": "\"'And when thou yawnest, one escapes the fold.'\" Emma folds the book shut against her mouth. By the time the librarian reaches you, you're both studying the binding with considerable interest."
+      },
+      "defend": {
+        "text": "\"Very well.\" She runs a finger down the page. \"'Would I were grass.'\" There's a long silence. \"Antonio, I think we've given him every chance.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_library_feelings",
@@ -61,7 +201,25 @@
     "storyTags": {
       "emma_knows_antonio_feelings": 1
     },
-    "text": "Emma asks you to help retrieve a book from a particularly crowded shelf. As you lean past her, your shoulders brush. She becomes very interested in the titles directly in front of her.\n\n\"You know,\" she says eventually, \"people are going to start talking if we keep spending so much time together.\" You ask whether that bothers her. \"I didn't say that.\" She takes the book from your hands, then adds more quietly, \"I just thought you ought to know.\" The curious thing is that she looks almost disappointed when you step aside to give her room."
+    "text": "Emma asks you to help retrieve a book from a particularly crowded shelf. As you lean past her, your shoulders brush. She becomes very interested in the titles directly in front of her.\n\n\"You know,\" she says eventually, \"people are going to start talking if we keep spending so much time together.\"",
+    "options": [
+      {
+        "text": "Ask whether that bothers her",
+        "nextNode": "bother"
+      },
+      {
+        "text": "Tell her you like spending time with her",
+        "nextNode": "company"
+      }
+    ],
+    "nodes": {
+      "bother": {
+        "text": "\"A little.\" She works the book loose alongside you. \"I'd rather you heard what I think of you from me.\" You wait, quite reasonably, to hear what that might be. Emma hands you the book. \"I didn't say when.\""
+      },
+      "company": {
+        "text": "\"Good. So do I.\" She steps aside to let you pass, then catches your sleeve. \"I meant with you. That sounded terribly vain, didn't it?\" You manage to keep a straight face almost all the way back to the table."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_library_couple",
@@ -69,14 +227,50 @@
     "activityType": "hangout",
     "placeKey": "library",
     "relationTags": ["significant_other"],
-    "text": "Emma is supposedly helping you study. In practice, she has spent the last ten minutes drawing tiny, increasingly ridiculous portraits of you in the margins of her notes.\n\n\"This one captures your expression when you're losing a match,\" she whispers, showing you a particularly tragic caricature. You retaliate with a sketch of her looking unbearably smug. She examines it, announces that you've made her nose too large, and quietly rests her head against your shoulder. The librarian passes nearby and gives you both a disapproving look. Emma doesn't move an inch."
+    "text": "Emma is supposedly helping you study. In practice, she has spent the last ten minutes drawing tiny, increasingly ridiculous portraits of you in the margins of her notes.\n\n\"This one captures your expression when you're losing a match,\" she whispers, showing you a particularly tragic caricature.",
+    "options": [
+      {
+        "text": "Draw Emma winning",
+        "nextNode": "draw"
+      },
+      {
+        "text": "Give her a happier expression",
+        "nextNode": "pose"
+      }
+    ],
+    "nodes": {
+      "draw": {
+        "text": "She studies the portrait. \"My nose is too long.\" You shorten it. \"And surely I'd be looking at you?\" You draw yourself beside her, looking suitably crushed. She rests her chin on your shoulder to watch you finish."
+      },
+      "pose": {
+        "text": "You turn and kiss her lightly on the temple. \"There. Draw that one.\" Emma tries twice, rubs both attempts out and lays down her pencil. \"I think I need another look.\" She turns her cheek expectantly."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_room_tea",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "emma-room",
-    "text": "Emma invites you in, apologizing for the state of her room despite everything being arranged with almost military precision. She offers you tea and spends several minutes explaining why the Academy's preferred brewing method is fundamentally misguided.\n\nYou make the mistake of suggesting that tea is just tea. She stares at you as though you've confessed to a serious moral failing. \"Antonio, I had hoped you were a man of culture.\" Nevertheless, she pours you a generous cup and seems pleased when you compliment it. She even offers you another biscuit, though she insists it's only because she bought too many."
+    "text": "Emma clears a place for your cup among the books on her desk. \"Do you know why the tea at the Academy tastes like that?\" She sets a little pot between you. \"They leave the leaves in until somebody complains.\"",
+    "options": [
+      {
+        "text": "Maintain that tea is tea",
+        "nextNode": "skeptic"
+      },
+      {
+        "text": "Ask when to take the leaves out",
+        "nextNode": "learn"
+      }
+    ],
+    "nodes": {
+      "skeptic": {
+        "text": "\"Then you won't mind if I give you yesterday's.\" You glance at the pot. Emma holds out for a respectable five seconds before laughing. \"Oh, drink it while it's hot. Here, have a biscuit.\""
+      },
+      "learn": {
+        "text": "\"Watch.\" She pours a little into a white saucer and tips it toward the window. \"About that color.\" The next time you try it, she lets you decide when to pour. Halfway through her cup she reaches for the pot again. That seems encouraging."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_room_trusted",
@@ -86,7 +280,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "You find Emma sitting cross-legged on her bed, attempting to mend a small tear in one of her dresses. She has apparently been losing an increasingly personal argument with the needle.\n\n\"Don't look so pleased. Some of us have talents that extend beyond domestic drudgery.\" You offer to help, but she refuses on principle. A few minutes later, she reluctantly hands you the garment. While you work, she tells you stories about the elaborate costumes she used to wear for ballet performances. Her voice grows softer as she remembers them. When you finish, she thanks you with a surprisingly sincere smile."
+    "text": "You find Emma sitting cross-legged on her bed, attempting to mend a small tear in one of her dresses. She has apparently been losing an increasingly personal argument with the needle. \"Will you hold this a moment? I seem to have sewn my skirt to the coverlet.\"",
+    "options": [
+      {
+        "text": "Pick out the stitches",
+        "nextNode": "stitches"
+      },
+      {
+        "text": "Ask how she managed with ballet costumes",
+        "nextNode": "costume"
+      }
+    ],
+    "nodes": {
+      "stitches": {
+        "text": "\"Start at the blue one. The white ones are holding the bed together.\" You look up sharply. \"Sorry. I couldn't resist.\" Between you, you free the skirt without losing more than an inch of perfectly good hem."
+      },
+      "costume": {
+        "text": "\"We sewed one another into them. Much easier when you can see what you're doing.\" She passes you the little scissors. \"Once, just before the curtain went up, I sneezed and took the girl next to me with me.\" It takes some time to steady your hand sufficiently to cut the thread."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_room_feelings",
@@ -96,7 +308,25 @@
     "storyTags": {
       "emma_knows_antonio_feelings": 1
     },
-    "text": "Emma has invited you over for tea. Nothing unusual about that, except that she's changed her outfit, arranged her hair rather carefully, and prepared an impressive selection of little cakes.\n\n\"What?\" she asks when she notices you looking around. \"Am I not allowed to make an effort for a guest?\" You assure her that everything is lovely. She seems pleased, then immediately attempts to disguise it by criticizing your choice of cake. Later, while you're laughing together over some trivial story, her hand settles briefly on yours. She withdraws it after a moment, but not before giving your fingers the gentlest squeeze."
+    "text": "Emma has invited you over for tea. Nothing unusual about that, except that she's changed her outfit, arranged her hair rather carefully, and prepared an impressive selection of little cakes.\n\n\"What?\" she asks when she notices you looking around. \"Am I not allowed to make an effort for a guest?\"",
+    "options": [
+      {
+        "text": "Tell her she looks lovely",
+        "nextNode": "notice"
+      },
+      {
+        "text": "Ask which cake she recommends",
+        "nextNode": "cake"
+      }
+    ],
+    "nodes": {
+      "notice": {
+        "text": "\"Thank you.\" For once she leaves it at that. Then, as you're reaching for a cake, she adds, \"I did wonder whether you'd notice. I had my hair down again twice before you knocked.\""
+      },
+      "cake": {
+        "text": "\"The little lemon ones. I've had three, so I can speak with some authority.\" There's one left. You cut it in half, and she gathers the crumbs on the tip of her finger. \"I was hoping you'd do that.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_room_couple",
@@ -104,14 +334,50 @@
     "activityType": "hangout",
     "placeKey": "emma-room",
     "relationTags": ["significant_other"],
-    "text": "Emma has declared the afternoon a holiday from academic responsibilities. She is curled up beside you on her bed with a book, occasionally reading particularly amusing passages aloud.\n\nAfter a while, she puts the book aside and settles against your chest. \"I used to think people who spent entire afternoons doing absolutely nothing together were terribly dull,\" she murmurs. You ask whether she's changed her mind. \"Not entirely. It's still a shocking waste of time.\" She tilts her head up for a kiss. \"But I suppose there are worse ways to waste it.\""
+    "text": "Emma has declared the afternoon a holiday from academic responsibilities. She is curled up beside you on her bed with a book, occasionally reading particularly amusing passages aloud.\n\nAfter a while, she puts the book aside and settles against your chest. \"I used to think people who spent entire afternoons doing absolutely nothing together were terribly dull,\" she murmurs.",
+    "options": [
+      {
+        "text": "Kiss her",
+        "nextNode": "kiss"
+      },
+      {
+        "text": "Take a turn reading aloud",
+        "nextNode": "read"
+      }
+    ],
+    "nodes": {
+      "kiss": {
+        "text": "\"And now?\" you ask. \"I can see the appeal.\" She finds your hand and draws it back around her waist. A little later you feel her start to laugh. \"I was going to ask what time it was.\""
+      },
+      "read": {
+        "text": "Emma settles more comfortably against you. By the end of the chapter she's asleep, her thumb still keeping your place in the book. You get through another page by reading around it."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_inn_dinner",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "old-monk-inn",
-    "text": "Emma joins you for dinner at the Old Monk Inn and immediately begins conducting a merciless review of the establishment's culinary standards. The soup is acceptable, the bread commendable, and the stew apparently the victim of a tragic misunderstanding involving salt.\n\nWhen you suggest that she's being rather demanding, she raises an eyebrow. \"Standards, Antonio. Civilization depends upon them.\" Yet she eats every last bite and spends the rest of the meal cheerfully discussing Academy life. When the innkeeper asks whether everything was satisfactory, she rewards him with a gracious smile and an entirely undeserved compliment."
+    "text": "Over dinner at the Old Monk Inn, Emma gives you her verdict on the soup, the bread and finally the stew. \"I wonder what the cook was trying to preserve.\" She takes a long drink of water. \"Us, possibly.\" The innkeeper comes over to ask how you like it.",
+    "options": [
+      {
+        "text": "Mention the salt",
+        "nextNode": "honest"
+      },
+      {
+        "text": "Compliment the bread",
+        "nextNode": "bread"
+      }
+    ],
+    "nodes": {
+      "honest": {
+        "text": "\"I'm afraid he's right,\" Emma says. The innkeeper tastes a spoonful and bellows for someone called Jules. \"Oh, dear,\" she murmurs. A voice from the kitchen bellows back that he salted it himself. Emma looks considerably relieved."
+      },
+      "bread": {
+        "text": "Emma seconds this so warmly that the innkeeper brings you another half loaf. You use it to stretch the stew between you. \"Much better,\" she decides. \"Though I think we're eating a very wet sandwich.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_inn_trusted",
@@ -121,7 +387,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma is in an unusually mischievous mood tonight. She challenges you to invent elaborate backstories for the inn's other patrons. The elderly gentleman by the fireplace becomes a retired dragon hunter, while the quiet woman reading by the window is obviously an international jewel thief.\n\nYou eventually accuse Emma of being a runaway princess traveling under an assumed name. She lifts her chin. \"Naturally. And you, dear Antonio, are my rather incompetent bodyguard.\" She pauses to consider this. \"Although I suppose I've grown accustomed to having you around.\" She steals a piece of bread from your plate before you can answer."
+    "text": "Emma is in an unusually mischievous mood tonight. She challenges you to invent elaborate backstories for the inn's other patrons. The elderly gentleman by the fireplace becomes a retired dragon hunter, while the quiet woman reading by the window is obviously an international jewel thief.",
+    "options": [
+      {
+        "text": "Accuse Emma of being a runaway princess",
+        "nextNode": "princess"
+      },
+      {
+        "text": "Warn the dragon hunter about the thief",
+        "nextNode": "thief"
+      }
+    ],
+    "nodes": {
+      "princess": {
+        "text": "\"Keep your voice down. You're supposed to be my bodyguard.\" You ask how you came to lose your position at court. \"You let me run away.\" She helps herself to your bread. \"I'm very grateful.\""
+      },
+      "thief": {
+        "text": "You start to rise. Emma seizes your sleeve. \"Too late. Look at his hand.\" The old man is turning a ring between his fingers. Just then the woman shuts her book and joins him. \"Oh,\" Emma breathes. \"Antonio, I think she's going to say yes.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_inn_feelings",
@@ -131,7 +415,25 @@
     "storyTags": {
       "emma_knows_antonio_feelings": 1
     },
-    "text": "A traveling musician is playing a gentle waltz in the corner of the inn. Emma listens for a moment, her fingers tapping unconsciously against the table. \"That's a rather lovely piece,\" she admits.\n\nYou ask whether she'd like to dance. She looks genuinely startled. \"Here? In front of everyone? Antonio, really.\" Her objections lose some of their force when you offer your hand, but she glances around and eventually shakes her head. \"Not tonight.\" A little later, as the musician begins another tune, she leans closer. \"For the record,\" she says softly, \"I didn't say never.\""
+    "text": "A traveling musician is playing a gentle waltz in the corner of the inn. Emma listens for a moment, her fingers tapping unconsciously against the table. \"That's a rather lovely piece,\" she admits.",
+    "options": [
+      {
+        "text": "Offer her your hand",
+        "nextNode": "dance"
+      },
+      {
+        "text": "Waltz two fingers across the table",
+        "nextNode": "fingers"
+      }
+    ],
+    "nodes": {
+      "dance": {
+        "text": "Emma glances at the crowded room. \"Here?\" She shakes her head. \"Not tonight.\" You settle back into your chair. A little later, as the musician strikes up another tune, she leans closer. \"I hope you'll ask me again.\""
+      },
+      "fingers": {
+        "text": "She watches your little dancer execute a rather ambitious turn around the salt. Then two fingers of her own come out to meet yours. You make it through an entire waltz before either of you looks up."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_inn_couple",
@@ -139,7 +441,32 @@
     "activityType": "hangout",
     "placeKey": "old-monk-inn",
     "relationTags": ["significant_other"],
-    "text": "Emma has dressed elegantly for your evening together, though she insists it's merely because she happened to have something suitable to wear. Throughout dinner, she entertains you with a scandalously inaccurate account of how the two of you first met, in which she emerges as a brilliant heroine and you as a hopelessly smitten admirer.\n\nWhen you protest, she smiles sweetly. \"Oh, don't pretend you weren't impressed.\" Beneath the table, her foot finds yours. Later, as you leave the inn, she takes your hand without hesitation. \"For what it's worth,\" she adds, \"I was rather impressed too.\""
+    "text": "Over dinner, Emma treats you to an account of your first meeting. So far you've dropped to one knee, begged to carry her books and compared her eyes to a pair of emeralds. \"And then,\" she says, leaning across the table, \"you said something terribly moving. Remind me?\"",
+    "options": [
+      {
+        "text": "“How far are we carrying these?”",
+        "nextNode": "books"
+      },
+      {
+        "text": "“I still think they're emeralds.”",
+        "nextNode": "eyes"
+      },
+      {
+        "text": "Ask for her side of the story",
+        "nextNode": "truth"
+      }
+    ],
+    "nodes": {
+      "books": {
+        "text": "Emma laughs so suddenly you have to rescue her sleeve from the sauce. \"Yes, that does sound more like you.\" She turns her hand over in yours. \"There were an awful lot of books, weren't there?\""
+      },
+      "eyes": {
+        "text": "\"Oh, very good.\" She holds your gaze a moment longer than the joke requires. \"Do you know what I remember about your eyes? I kept trying to get you to look me in them.\""
+      },
+      "truth": {
+        "text": "\"I was wondering whether I had ink on my face. You were staring.\" You ask if she checked. \"In the first window I passed.\" She smiles. \"Then I looked to see if you were still there.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_trusted_bad_advice",
@@ -148,7 +475,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma asks your opinion on a particularly troublesome artificery problem. You offer a sensible solution, which she considers for several seconds before shaking her head. \"Too straightforward. I was hoping for something cleverer.\"\n\nYou propose an extravagantly complicated alternative involving three enchantments and a small explosion. \"Much better,\" she says approvingly. \"Completely impractical, of course, but at least you've made an effort.\" She returns to her notes with a smile. \"For the record, your first idea was probably right.\""
+    "text": "Emma shows you a sketch of a self-stirring inkpot. \"It works beautifully until you lift the lid. Then it stirs ink all over your shirt.\" You suggest a deeper pot. \"Yes, that would work. I was rather hoping for something cleverer.\"",
+    "options": [
+      {
+        "text": "Propose a second enchantment to clean the shirt",
+        "nextNode": "explosion"
+      },
+      {
+        "text": "Ask why it stirs with the lid off",
+        "nextNode": "lid"
+      }
+    ],
+    "nodes": {
+      "explosion": {
+        "text": "\"And a third to put the ink back?\" You warn her there may be a small explosion. \"Ah. That would explain the need for a deeper pot.\" She rubs out the elaborate mechanism on the lid."
+      },
+      "lid": {
+        "text": "Emma opens her mouth, closes it and turns the sketch around. \"Put the enchantment on the lid,\" she murmurs. \"Lift it off and the spoon stops.\" She reaches for a pencil. \"That's lovely, Antonio. I can lose half these parts.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_trusted_molly",
@@ -157,7 +502,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma tells you that Molly has been trying to persuade her to take up running. \"Apparently, spending an hour voluntarily exhausting oneself is supposed to be invigorating.\"\n\nYou point out that ballet isn't exactly effortless. \"Ballet is an art, Antonio. Running is what one does when pursued by something unpleasant.\" She pauses. \"Though I suppose Molly has a point about exercise.\" After a moment's consideration, she smiles wickedly. \"Perhaps I'll challenge her to a race. The poor girl deserves an occasional easy victory.\""
+    "text": "Emma tells you that Molly has been trying to persuade her to take up running. \"Apparently, spending an hour voluntarily exhausting oneself is supposed to be invigorating.\"",
+    "options": [
+      {
+        "text": "Ask how restful ballet is",
+        "nextNode": "ballet"
+      },
+      {
+        "text": "Ask why Molly wants company",
+        "nextNode": "molly"
+      }
+    ],
+    "nodes": {
+      "ballet": {
+        "text": "\"Exhausting. But there's music, and at the end people clap.\" You offer to stand at the finish and applaud. \"Will you really?\" She looks so pleased with the idea that you begin to suspect you'll be getting up very early indeed."
+      },
+      "molly": {
+        "text": "\"She says she can't find anyone to talk to on the way.\" Emma considers this. \"I thought she meant while we were running. You don't suppose she walks part of it, do you?\" By the time you part she's worked out a route past a bakery they both like."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_trusted_ambition",
@@ -166,7 +529,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "You find Emma unusually thoughtful. She admits she's been wondering what she'll do after the Academy. \"Something worthwhile, obviously. Preferably something that pays well enough that I never have to calculate the price of a loaf of bread again.\"\n\nYou ask whether she ever considers simply enjoying her success when it comes. She looks at you with a faint smile. \"What an extravagant idea.\" Then, after a pause, she adds, \"Perhaps I might. For an afternoon or two.\" She nudges your shoulder. \"Someone will have to remind me.\""
+    "text": "You find Emma unusually thoughtful. She admits she's been wondering what she'll do after the Academy. \"Something worthwhile, obviously. Preferably something that pays well enough that I never have to calculate the price of a loaf of bread again.\"",
+    "options": [
+      {
+        "text": "Ask what she'd buy with her first decent fee",
+        "nextNode": "first"
+      },
+      {
+        "text": "Ask what she'd work on if money were settled",
+        "nextNode": "work"
+      }
+    ],
+    "nodes": {
+      "first": {
+        "text": "\"A new coat for my father. He has a perfectly good one, he'll tell you. He'll show you the lining as proof.\" She smiles into the distance. \"I know exactly how good the lining is. I've replaced it twice.\""
+      },
+      "work": {
+        "text": "\"Cheap cards.\" She laughs at your expression. \"Oh, I'd charge a fortune for the expensive ones. But imagine what we'd see at tournaments if a clever player with very little money could afford to experiment.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_trusted_competition",
@@ -175,7 +556,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma challenges you to a contest: each of you must name something the other is genuinely better at. She goes first, acknowledging one of your talents with surprising generosity.\n\nYou return the compliment. She immediately rejects it. \"That doesn't count. I already know I'm good at that.\" You try again, selecting something rather more personal. For once, she has no immediate reply. Then she clears her throat. \"Very well. That was almost touching.\" She folds her arms. \"I still win, naturally.\""
+    "text": "Emma challenges you to a contest: each of you must name something the other is genuinely better at. \"You can change your mind halfway through a match. I sometimes spend two more turns trying to prove I was right in the first place.\" She taps your wrist. \"Your turn.\"",
+    "options": [
+      {
+        "text": "Tell her she's better at practicing",
+        "nextNode": "practice"
+      },
+      {
+        "text": "Tell her she notices when people need help",
+        "nextNode": "notice"
+      }
+    ],
+    "nodes": {
+      "practice": {
+        "text": "\"You think I practice more?\" You explain that when a passage gives her trouble she plays those four bars. You'd start at the beginning and enjoy the parts you already knew. \"Oh, I do that too,\" she admits. \"Especially if someone's listening.\""
+      },
+      "notice": {
+        "text": "You mention the way she asks to borrow a pencil whenever someone sitting alone looks at a loss for company. \"You noticed that?\" She looks a little embarrassed. \"It helps to have something to say. I used to dread the part where everybody found a seat.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_library_marginalia",
@@ -185,7 +584,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma shows you a scholarly treatise whose previous owner has filled the margins with furious objections. Some are insightful. Others are spectacularly petty.\n\n\"Look at this one,\" she whispers, pointing to a particularly venomous annotation. \"The author claims the entire theory is nonsense because the professor who proposed it couldn't distinguish a violin from a viola.\" You suggest the criticism may be unfair. Emma turns the page. \"Oh, it gets worse. Apparently they were married.\" You spend an enjoyable half hour reconstructing a decades-old academic feud from increasingly indignant footnotes."
+    "text": "Emma shows you a scholarly treatise whose previous owner has filled the margins with furious objections. Some are insightful. Others are spectacularly petty.\n\n\"Look at this one,\" she whispers, pointing to a particularly venomous annotation. \"The author claims the entire theory is nonsense because the professor who proposed it couldn't distinguish a violin from a viola.\"",
+    "options": [
+      {
+        "text": "Defend the professor's musical ear",
+        "nextNode": "defend"
+      },
+      {
+        "text": "Look for a sound objection",
+        "nextNode": "theory"
+      }
+    ],
+    "nodes": {
+      "defend": {
+        "text": "\"That's kind of you, but look.\" She turns the page. \"'I should know. I have endured his viola for twenty years of marriage.'\" You spend a very agreeable half hour piecing together the domestic life of two distinguished scholars."
+      },
+      "theory": {
+        "text": "Halfway down the page you find a calculation that neatly disproves the whole chapter. \"And she's done it in three lines,\" Emma whispers admiringly. \"Four, if you count what she thinks of his mother.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_library_memory",
@@ -195,7 +612,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma closes her book and announces a little experiment. She reads a paragraph aloud, then challenges you to reproduce its meaning from memory. You manage reasonably well, though she catches several omissions.\n\nWhen you ask her to attempt the same exercise, she delivers an almost flawless summary. \"Years of practice,\" she explains, with just a hint of pride. You accuse her of choosing a subject she already knows. She looks offended for precisely two seconds before bursting into laughter. \"All right, perhaps I did. But you must admit it was beautifully executed.\""
+    "text": "Emma closes her book and announces a little experiment. She reads a paragraph aloud, then challenges you to reproduce its meaning from memory. You manage reasonably well, though she catches several omissions.",
+    "options": [
+      {
+        "text": "Give her a passage from the same book",
+        "nextNode": "reverse"
+      },
+      {
+        "text": "Try her on the library regulations",
+        "nextNode": "new"
+      }
+    ],
+    "nodes": {
+      "reverse": {
+        "text": "Emma reproduces it almost word for word. A splendid performance, slightly marred by the fact that she continues for two sentences after the point where you stopped reading. \"All right,\" she concedes, laughing. \"I may have read this one before.\""
+      },
+      "new": {
+        "text": "She gets the fines exactly right and forgets two of the three things forbidden in the reading room. You point out that one of them is reading aloud. Emma lowers her forehead to the table. Her shoulders shake for quite a while."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_library_childhood",
@@ -205,7 +640,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma discovers an old mathematics primer and smiles at a familiar illustration. \"I had a copy of this when I was little. My father used to give me problems to solve after supper.\"\n\nShe turns a few pages, recalling how she once spent an entire afternoon proving that one of the answers was wrong. \"I was insufferable about it,\" she admits. You express disbelief that such a thing could be possible. Emma shoots you a look. \"Careful. I was about to tell you something rather sweet about my parents.\" She continues anyway."
+    "text": "Emma discovers an old mathematics primer and smiles at a familiar illustration. \"I had a copy of this when I was little. My father used to give me problems to solve after supper.\"\n\nShe turns a few pages, recalling how she once spent an entire afternoon proving that one of the answers was wrong. \"I was insufferable about it,\" she admits.",
+    "options": [
+      {
+        "text": "Ask who settled the question",
+        "nextNode": "parents"
+      },
+      {
+        "text": "“You? Insufferable?”",
+        "nextNode": "tease"
+      }
+    ],
+    "nodes": {
+      "parents": {
+        "text": "\"Mother. She laid out thirty beans on the table and made us divide them among the imaginary heirs.\" Emma turns back to the picture. \"Father wrote to the publisher. He signed it 'Secretary to Mademoiselle Delamain.' I was seven.\""
+      },
+      "tease": {
+        "text": "\"Careful. I was about to tell you something sweet.\" She finds the offending problem and covers the answer with her hand. \"Here. You can have the same afternoon I did.\" A quarter of an hour later you're still explaining why the printer ought to be ashamed of himself. Emma seems thoroughly satisfied."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_library_silent_company",
@@ -215,7 +668,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma is deeply absorbed in her reading, but she moves her belongings aside to make room for you. For nearly an hour, neither of you says much. Occasionally she passes you an interesting passage or makes a small, amused noise at something in her book.\n\nWhen you finally get up to leave, she glances at the empty chair beside her. \"That was pleasant,\" she says simply. You point out that you barely spoke. \"Yes, Antonio. I noticed.\" She smiles and returns to her book. \"That's partly why it was pleasant.\""
+    "text": "Emma is deeply absorbed in her reading, but she moves her belongings aside to make room for you. For nearly an hour, neither of you says much. Occasionally she passes you an interesting passage or makes a small, amused noise at something in her book.",
+    "options": [
+      {
+        "text": "Slide her a note asking what's so funny",
+        "nextNode": "note"
+      },
+      {
+        "text": "Settle in for another chapter",
+        "nextNode": "stay"
+      }
+    ],
+    "nodes": {
+      "note": {
+        "text": "She pushes the book across with one finger under a line of dialogue. It's mildly amusing. Then you spot the little sketch she's made on her scrap paper of the pompous old magistrate delivering it. He bears an extraordinary resemblance to Professor Glützenbaum."
+      },
+      "stay": {
+        "text": "You reach for the next volume and discover she's already put it by your elbow. When the light begins to fail, you move the lamp between you. \"Thank you,\" she murmurs, and turns a page."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_library_argument",
@@ -225,7 +696,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "A casual remark about an artificery theory turns into a spirited debate. Emma sketches diagrams on a scrap of paper, you challenge her assumptions, and soon both of you are whispering furiously across the table.\n\nEventually, you identify a flaw she hadn't considered. She studies the diagram for a long moment. \"Damn,\" she says quietly. Then she smiles. \"That's an excellent objection.\" You ask whether this means you've won. \"Certainly not. It means you've earned the privilege of helping me find a better answer.\""
+    "text": "A casual remark about an artificery theory turns into a spirited debate. Emma sketches diagrams on a scrap of paper, you challenge her assumptions, and soon both of you are whispering furiously across the table. Her diagram shows two identical runes drawing equal shares of power from a single crystal.",
+    "options": [
+      {
+        "text": "Move one rune farther away",
+        "nextNode": "distance"
+      },
+      {
+        "text": "Suggest trying it with two little lights",
+        "nextNode": "test"
+      }
+    ],
+    "nodes": {
+      "distance": {
+        "text": "\"Damn.\" She measures the two paths with her pencil. \"I've assumed the lines are the same length all the way through.\" You ask whether you've won. \"You've certainly ruined my afternoon.\" She hands you the pencil, smiling. \"Do it again with three.\""
+      },
+      "test": {
+        "text": "\"And compare the brightness?\" Emma starts sketching a pair of lamps, then strikes one out. \"Wait. Use the same lamp twice. Otherwise we'll spend all evening arguing about the bulbs.\" You have, in fact, just drawn breath to raise that very objection."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_room_violin",
@@ -235,7 +724,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma is practicing her violin when you arrive. She finishes the passage, frowns, and plays it again with a subtle change in phrasing. \"Better,\" she murmurs.\n\nYou compliment her performance. \"Thank you, but that passage was dreadful.\" She notices your expression and smiles. \"Not dreadful by ordinary standards. Dreadful by mine.\" She plays a different piece for you, softer and more lyrical, then lowers the instrument. \"There. That one I rather like.\" For once, she seems content to let the music speak for itself."
+    "text": "Emma is practicing her violin when you arrive. She finishes the passage, frowns, and plays it again with a subtle change in phrasing. \"Better,\" she murmurs.",
+    "options": [
+      {
+        "text": "Ask what she changed",
+        "nextNode": "hear"
+      },
+      {
+        "text": "Ask for something she loves",
+        "nextNode": "favorite"
+      }
+    ],
+    "nodes": {
+      "hear": {
+        "text": "\"Where I breathe.\" You glance at the violin. \"I know. Listen.\" She plays it once, then again, letting the first few notes linger the way someone might hesitate before asking a question. This time you hear the answer coming."
+      },
+      "favorite": {
+        "text": "She barely has to think. The tune starts low and rather sad, then skips away just when you think you've caught it. When she lowers the bow she's still smiling. \"I used to play that one after practice. Sometimes for longer than I'd practiced.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_room_cooking",
@@ -245,7 +752,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma announces that she's attempting to improve an inexpensive meal with a few carefully selected herbs. Her approach is suspiciously similar to an artificery experiment: measured quantities, written observations, and a theory about the optimal cooking time.\n\nYou volunteer as her official taster. The result is surprisingly good, though perhaps a little over-seasoned. Emma listens to your assessment with professional seriousness. \"Interesting. A touch less rosemary, then.\" She takes another bite. \"You know, if scholarship fails me, I could always open a restaurant.\" You suggest she might frighten the customers. \"Only the incompetent ones.\""
+    "text": "Emma announces that she's attempting to improve an inexpensive meal with a few carefully selected herbs. Her approach is suspiciously similar to an artificery experiment: measured quantities, written observations, and a theory about the optimal cooking time. She holds out a spoon. \"Well?\"",
+    "options": [
+      {
+        "text": "Suggest a little less rosemary",
+        "nextNode": "herbs"
+      },
+      {
+        "text": "Try it with a piece of bread",
+        "nextNode": "bread"
+      }
+    ],
+    "nodes": {
+      "herbs": {
+        "text": "\"I was afraid of that.\" She fishes out an entire woody branch. You ask how much the recipe calls for. \"A sprig. Apparently there's some disagreement over what constitutes a sprig.\""
+      },
+      "bread": {
+        "text": "You mop up the broth and reach for a second piece. Emma abandons her notes to try it herself. \"Oh, that's much better.\" By the time the pot is empty, the only addition to her recipe is a heavily underlined reminder to buy good bread."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_room_old_letters",
@@ -255,7 +780,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma is sorting through a small bundle of old letters. She picks one up and smiles. \"My mother used to send me little riddles when I was away studying. She always insisted they were terribly difficult.\"\n\nShe reads one aloud and challenges you to solve it. After a few attempts, you arrive at the answer. Emma looks genuinely delighted. \"Exactly! It took me an entire evening when I was younger.\" She folds the letter carefully and returns it to its envelope. \"Don't tell anyone I keep sentimental things, will you? I have a reputation to maintain.\""
+    "text": "Emma is sorting through a small bundle of old letters. She picks one up and smiles. \"My mother used to send me little riddles when I was away studying. She always insisted they were terribly difficult.\" She unfolds one. \"I go from your hand to a distant friend. I tell them what you said, though I never heard you speak. What am I?\"",
+    "options": [
+      {
+        "text": "Guess a letter",
+        "nextNode": "letter"
+      },
+      {
+        "text": "Guess a pen",
+        "nextNode": "pen"
+      }
+    ],
+    "nodes": {
+      "letter": {
+        "text": "\"Yes!\" She turns the sheet over to show you her childhood answer, painstakingly written upside down. \"It took me all evening. And there I was holding the thing.\""
+      },
+      "pen": {
+        "text": "\"Mine rarely leaves the desk. Though I suppose yours does travel.\" She turns the letter over. Beside the answer, in a small, determined hand, someone has written three separate arguments in favor of a pen. \"I'm glad to have some support at last.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_room_ballet",
@@ -265,7 +808,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma is stretching after a long day of studying. She demonstrates a simple ballet position and invites you to try it. Your first attempt earns a thoughtful frown. \"Your posture is rather dreadful. Here, straighten your back.\"\n\nYou follow her instructions, with limited success. She circles you like an exacting instructor, making small adjustments until you begin to suspect this is revenge for some forgotten slight. \"There,\" she says at last. \"Almost graceful.\" You bow extravagantly and nearly lose your balance. Emma catches your arm, laughing. \"Perhaps we should stick to Hordes.\""
+    "text": "Emma is stretching after a long day of studying. She demonstrates a simple ballet position and invites you to try it. Your first attempt earns a thoughtful frown. \"Your posture is rather dreadful. Here, straighten your back.\"",
+    "options": [
+      {
+        "text": "Let her correct your stance",
+        "nextNode": "try"
+      },
+      {
+        "text": "Finish with a magnificent bow",
+        "nextNode": "bow"
+      }
+    ],
+    "nodes": {
+      "try": {
+        "text": "\"Easy. You're allowed to breathe.\" She adjusts your elbows and has you try again. This time you feel your weight settle evenly over both feet. \"There,\" she says, stepping back. \"Did you feel it? Good. That's the part that took me weeks.\""
+      },
+      "bow": {
+        "text": "You recover from the bow with a little assistance from Emma and rather more from the wardrobe. \"Lovely,\" she says when she's got her breath back. \"Now, if you'll take it again from the point where the furniture comes in...\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_room_rainy_afternoon",
@@ -275,7 +836,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Rain patters against Emma's window while you sit together discussing books and drinking tea. She has abandoned her usual immaculate posture, sitting comfortably with her feet tucked beneath her.\n\nAt some point, the conversation drifts toward nothing in particular. Emma admits that she used to feel guilty whenever she wasn't studying or working toward something. \"An hour wasted is an hour you never get back,\" she says, then looks at the rain. \"Though I'm beginning to wonder whether some hours are worth wasting.\" She refills your cup without asking."
+    "text": "Rain patters against Emma's window while you sit together discussing books and drinking tea. She has abandoned her usual immaculate posture, sitting comfortably with her feet tucked beneath her.\n\nAt some point, the conversation drifts toward nothing in particular. Emma admits that she used to feel guilty whenever she wasn't studying or working toward something. \"An hour wasted is an hour you never get back,\" she says, then looks at the rain. \"Though I'm beginning to wonder whether some hours are worth wasting.\"",
+    "options": [
+      {
+        "text": "Ask for another wasted hour",
+        "nextNode": "rain"
+      },
+      {
+        "text": "Tell her how hard it is to stop working",
+        "nextNode": "rest"
+      }
+    ],
+    "nodes": {
+      "rain": {
+        "text": "Emma peers out of the window. \"I think we can manage two.\" She refills your cup and pulls the blanket off the foot of the bed. The conversation resumes with a question of some importance. Could a cat be persuaded to leave a violin alone?"
+      },
+      "rest": {
+        "text": "\"Do you ever get into bed and start adding up everything you could have done?\" You nod. She turns her cup slowly between her palms. \"I thought it was just me.\" For a while you listen to the rain together."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_inn_music_criticism",
@@ -285,7 +864,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "A musician at the inn is struggling through a familiar tune. Emma listens with admirable restraint for nearly a minute before leaning toward you. \"He's playing it in the wrong key. And I believe he's invented two new notes.\"\n\nYou suggest she might offer some advice. \"Absolutely not. The poor man looks nervous enough already.\" She listens a little longer, then begins tapping the correct rhythm against her glass. When the musician finally reaches the end, she applauds warmly. \"Well,\" she says, \"at least he has courage. That's something.\""
+    "text": "A young fiddler at the Old Monk has started the same tune three times. On the fourth attempt Emma puts down her fork. \"Oh, you poor man. He's looking at his fingers. I wish he'd look up.\"",
+    "options": [
+      {
+        "text": "Tap out a steady beat",
+        "nextNode": "beat"
+      },
+      {
+        "text": "Ask if she's ever frozen like that",
+        "nextNode": "ask"
+      }
+    ],
+    "nodes": {
+      "beat": {
+        "text": "Emma joins in softly on the table. A few bars later the fiddler catches the rhythm and at last gets safely past the offending passage. You feel a sharp kick of delight under the table. \"Sorry,\" Emma whispers. \"That was meant for the floor.\""
+      },
+      "ask": {
+        "text": "\"Halfway through a solo. I played the same eight bars until the pianist leaned over and sang the next bit at me.\" The fiddler finally makes it to the second verse. Emma is the first to applaud."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_inn_common_people",
@@ -295,7 +892,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma listens with interest as two merchants at a neighboring table discuss their latest business troubles. When they leave, she remarks that one of them has been making a rather obvious accounting mistake.\n\nYou ask why she didn't intervene. \"Because unsolicited financial advice is rarely appreciated, particularly from a young woman having supper.\" She takes a sip of her drink. \"Besides, he seemed perfectly happy blaming the weather, his suppliers, and the King.\" She smiles. \"A remarkable achievement, really. Three excuses and not a single solution.\""
+    "text": "Emma listens with interest as two merchants at a neighboring table discuss their latest business troubles. When they leave, she remarks that one of them has been making a rather obvious accounting mistake. \"He's charging for the journey out. Who does he imagine feeds the horses on the way home?\"",
+    "options": [
+      {
+        "text": "Suggest he carries a load back",
+        "nextNode": "cargo"
+      },
+      {
+        "text": "Ask what card makers forget to charge for",
+        "nextNode": "cards"
+      }
+    ],
+    "nodes": {
+      "cargo": {
+        "text": "Emma looks toward the door. \"Wool,\" she says after a moment. \"That's why the other one kept asking about the price of wool.\" She takes a thoughtful sip. \"Just as well I didn't go over and explain his business to him.\""
+      },
+      "cards": {
+        "text": "\"The failures. If it takes six attempts to get one card right, you have to eat on the other five days too.\" She breaks her roll in two. \"And the time you spend listening to a customer explain how simple it ought to be.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_inn_dessert",
@@ -305,7 +920,25 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Emma orders a slice of cake, then immediately declares it far too large for one person. You offer to help. \"How noble of you. Such selfless generosity.\"\n\nShe divides it into two portions with meticulous precision, examines them, and quietly claims the larger one. When you object, she raises an eyebrow. \"I did the cutting. Surely that entitles me to certain privileges.\" You threaten to appeal to the innkeeper. Emma pushes a forkful of cake toward you. \"There. A diplomatic settlement. Try not to make an international incident of it.\""
+    "text": "Emma orders a slice of cake, then immediately declares it far too large for one person.",
+    "options": [
+      {
+        "text": "Offer to cut if she chooses",
+        "nextNode": "cut"
+      },
+      {
+        "text": "Let her cut and claim first choice",
+        "nextNode": "choose"
+      }
+    ],
+    "nodes": {
+      "cut": {
+        "text": "You divide the cake with exquisite care. Emma takes the piece with the cherry. You contemplate two exactly equal portions of cake and the considerable shortcomings of your education."
+      },
+      "choose": {
+        "text": "She cuts a generous slice and a sliver. You take the generous one. \"Good,\" she says, picking up her fork. \"I wanted a taste of the icing, and now I can order the apple tart.\" You begin to see the possibilities of this arrangement."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_inn_future",
@@ -315,126 +948,489 @@
     "storyTags": {
       "emma_trusted_companion": 1
     },
-    "text": "Over a quiet drink, Emma asks where you imagine yourself in ten years. She listens carefully to your answer, occasionally asking questions that are rather more perceptive than you expected.\n\nWhen you return the question, she describes an ambitious future involving research, success, and a comfortable measure of financial independence. Then she hesitates. \"And perhaps a few people worth sharing it with.\" You grin at her. She rolls her eyes, though her smile remains. \"Don't look so pleased with yourself, Antonio. I said a few people. The selection process will be rigorous.\""
+    "text": "Over a quiet drink, Emma asks where you imagine yourself in ten years.",
+    "options": [
+      {
+        "text": "Running a workshop of your own",
+        "nextNode": "shop"
+      },
+      {
+        "text": "Playing in the great tournaments",
+        "nextNode": "champion"
+      },
+      {
+        "text": "Admit you can barely see past the Academy",
+        "nextNode": "unsure"
+      }
+    ],
+    "nodes": {
+      "shop": {
+        "text": "\"What would I see in the window?\" Within minutes you're arranging a display of enchanted cards that play out a little battle every hour. Emma insists on a low shelf so children can see. \"I used to hate having to ask someone to lift me.\""
+      },
+      "champion": {
+        "text": "\"Still playing in ten years,\" she repeats, pleased. \"Then there's a decent chance we'll see each other.\" She raises her glass. \"To meeting in the final. I'd hate to come all that way to put you out in the first round.\""
+      },
+      "unsure": {
+        "text": "\"I have a very clear idea of my future until about six in the evening,\" Emma says. \"Research, commissions, a comfortable income. Then I go home and...\" She glances around the busy inn. \"Well, I'd like to have people to go to supper with.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_general_perfection",
     "npcKey": "emma",
     "activityType": "hangout",
-    "text": "Emma is reviewing a set of notes, correcting small details with ruthless precision. You suggest that perfection might be overrated.\n\n\"An interesting philosophy,\" she replies without looking up. \"Very convenient for those who haven't achieved it.\" You point out that nobody is perfect. She finally raises her eyes. \"Naturally. That's why there's always more work to do.\" She considers you for a moment, then smiles. \"Though I suppose your approach leaves considerably more time for leisure.\""
+    "text": "Emma has copied the same diagram three times. The first is perfectly legible. The second is handsome enough to frame. She's halfway through the third when she notices you watching. \"What?\"",
+    "options": [
+      {
+        "text": "Ask what's wrong with the second one",
+        "nextNode": "difference"
+      },
+      {
+        "text": "Offer to hold the ruler",
+        "nextNode": "ruler"
+      }
+    ],
+    "nodes": {
+      "difference": {
+        "text": "\"Follow that line.\" You do. Halfway around the diagram it joins the wrong circle. \"Someone's going to borrow these before the exam,\" she says. \"I'd hate to have them learn that by heart.\""
+      },
+      "ruler": {
+        "text": "She shifts the page so you can reach. Working together you produce a diagram of exceptional beauty, right down to the little row of evenly spaced dots. Then you lift your hand. \"Well,\" Emma says, inspecting the thumbprint, \"at least we'll know whose it is.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_general_weather",
     "npcKey": "emma",
     "activityType": "hangout",
-    "text": "You ask Emma whether she's enjoying the day. She considers the question with the seriousness of an examiner reviewing a thesis.\n\n\"The day itself has been perfectly adequate. Its inhabitants, somewhat less so.\" You ask whether you're included in that assessment. \"The jury is still deliberating.\" She allows herself a small smile. \"Though I must say, Antonio, you've made a rather promising opening argument.\""
+    "text": "You ask Emma whether she's enjoying the day. She considers the question with the seriousness of an examiner reviewing a thesis.\n\n\"The day itself has been perfectly adequate. Its inhabitants, somewhat less so.\"",
+    "options": [
+      {
+        "text": "Speak in defense of the inhabitants",
+        "nextNode": "defense"
+      },
+      {
+        "text": "Ask if it's going to rain",
+        "nextNode": "rain"
+      }
+    ],
+    "nodes": {
+      "defense": {
+        "text": "You mention the woman who held the door for you, a remarkably civil porter and a young lady who's been kind enough to ask after your studies. \"She sounds delightful. Did you happen to see who walked off with her umbrella?\""
+      },
+      "rain": {
+        "text": "\"Almost certainly. Somebody's taken my umbrella.\" A drop lands squarely on the end of her nose. She looks up. \"I'd hoped to enjoy being right for a little longer.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_general_fashion",
     "npcKey": "emma",
     "activityType": "hangout",
-    "text": "Emma notices you examining an elaborate outfit worn by a passing student. \"An impressive investment in buttons,\" she observes. \"One wonders whether there was any money left for books.\"\n\nYou suggest that appearances can be important. \"Of course they can. A well-chosen appearance tells people precisely what you wish them to think.\" She adjusts one of her own cuffs. \"The trick is making sure there's something worthwhile underneath.\""
+    "text": "Emma notices you examining an elaborate outfit worn by a passing student. \"An impressive investment in buttons,\" she observes. \"One wonders whether there was any money left for books.\"",
+    "options": [
+      {
+        "text": "Admit you like the coat",
+        "nextNode": "admire"
+      },
+      {
+        "text": "Point out her own rather fine buttons",
+        "nextNode": "cuffs"
+      }
+    ],
+    "nodes": {
+      "admire": {
+        "text": "\"So do I. Look at the cut across the shoulders. See how it sits when he lifts his arm?\" You hadn't. By the time the student disappears from view, you have a fair idea how to get much the same effect for half the money."
+      },
+      "cuffs": {
+        "text": "Emma holds out a cuff for inspection. \"My mother's. They've outlived three blouses and a very unfortunate green jacket.\" She turns one to catch the light. \"I'm hoping she'll forget she lent them to me.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_general_challenge",
     "npcKey": "emma",
     "activityType": "hangout",
-    "text": "Emma challenges you to solve a little mathematical puzzle. You take a moment to consider it while she watches with an expression of polite anticipation.\n\nWhen you offer an answer, she nods approvingly. \"Not bad. Though there is a more elegant solution.\" Naturally, she proceeds to demonstrate it. You ask whether she ever presents a puzzle without already knowing the answer. \"Certainly,\" she says. \"But then I call it research, and it's considerably less entertaining.\""
+    "text": "\"A little arithmetic, Antonio. A book and a pen cost eleven silver pieces together. The book costs ten more than the pen. What does the pen cost?\" Emma waits. She looks particularly interested in how quickly you intend to answer.",
+    "options": [
+      {
+        "text": "One silver piece",
+        "nextNode": "one"
+      },
+      {
+        "text": "Half a silver piece",
+        "nextNode": "half"
+      },
+      {
+        "text": "Work it out with coins",
+        "nextNode": "coins"
+      }
+    ],
+    "nodes": {
+      "one": {
+        "text": "\"Then the book costs eleven. Together?\" Ah. \"Twelve,\" you concede. She gives you a sympathetic smile. \"I said one too. In my defense, I was trying to buy the book.\""
+      },
+      "half": {
+        "text": "\"And ten and a half for the book. Yes.\" She sounds slightly disappointed. \"I had a very good speech prepared about the dangers of haste.\" You invite her to deliver it anyway. \"Oh, no. It was very short.\""
+      },
+      "coins": {
+        "text": "You lay out eleven coins and set ten aside for the difference. \"That leaves one to divide equally,\" you explain. Emma draws the last coin out from under your fingers. \"Half a silver piece. Very neat. And this one, I believe, rolled out of my purse.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_general_reputation",
     "npcKey": "emma",
     "activityType": "hangout",
-    "text": "Emma mentions that another student has apparently described her as intimidating. She seems more puzzled than offended.\n\n\"I merely pointed out that his proposed enchantment violated three fundamental principles of artificery.\" You suggest that perhaps she could have been gentler. \"I was gentle. I only mentioned two of the principles aloud.\" She pauses, then laughs softly. \"Oh, very well. Perhaps I can be a little severe.\""
+    "text": "Emma mentions that another student has apparently described her as intimidating. She seems more puzzled than offended.\n\n\"I merely pointed out that his proposed enchantment violated three fundamental principles of artificery.\"",
+    "options": [
+      {
+        "text": "Ask how she opened the conversation",
+        "nextNode": "delivery"
+      },
+      {
+        "text": "Ask what he was trying to make",
+        "nextNode": "idea"
+      }
+    ],
+    "nodes": {
+      "delivery": {
+        "text": "\"I asked whether he'd actually read the chapter.\" She hears it the second time. \"Oh.\" She fiddles with the corner of her notebook. \"I really did want to know. There's a mistake in the older editions.\""
+      },
+      "idea": {
+        "text": "\"A lamp that follows you home. Quite a nice idea, actually.\" Within minutes she's drawn a little lantern with feet. You suggest showing him that version. \"I will. I ought to have told him I liked it.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_general_hordes",
     "npcKey": "emma",
     "activityType": "hangout",
-    "text": "Emma is examining a Hordes card with an expression of deep concentration. She explains a possible combination, outlining its strengths and weaknesses with impressive clarity.\n\nYou suggest a counterstrategy. She considers it carefully before shaking her head. \"That would work against an inexperienced opponent. Against someone competent, you'd be in trouble.\" You ask whether she considers herself competent. Emma looks at you in genuine surprise. \"Antonio, really. Must we waste time establishing the obvious?\""
+    "text": "Emma is examining a Hordes card with an expression of deep concentration. \"Suppose I put a very tempting target here, and keep a spell that hits it and everything beside it. How many of your units can I get you to bring over?\"",
+    "options": [
+      {
+        "text": "Send a ranged unit",
+        "nextNode": "ranged"
+      },
+      {
+        "text": "Leave the bait alone",
+        "nextNode": "ignore"
+      }
+    ],
+    "nodes": {
+      "ranged": {
+        "text": "\"One, and out of reach. Inconsiderate of you.\" She moves your card back a space and studies the gap. \"I'd have to draw that one out first. What would you be willing to risk it for?\" There goes the next quarter of an hour."
+      },
+      "ignore": {
+        "text": "You slide your cards down the opposite side. Emma looks from her carefully laid trap to the considerable stretch of empty table in front of you. \"I see. While I'm being clever over here, you're going to win over there.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_library_seat",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "library",
-    "text": "You find Emma occupying a table with a considerable stack of books. She glances up as you approach. \"If you're looking for a seat, that one is free. If you're looking for conversation, I should warn you that I'm rather busy.\"\n\nYou settle down with your own reading. After a few minutes, she notices your book and makes a brief, surprisingly useful observation about its author. Before long, you've exchanged several quiet remarks. When you eventually return to your reading, Emma looks faintly annoyed with herself for having been distracted."
+    "text": "You find Emma occupying a table with a considerable stack of books. She glances up as you approach. \"If you're looking for a seat, that one is free. If you're looking for conversation, I should warn you that I'm rather busy.\"",
+    "options": [
+      {
+        "text": "Sit down and read",
+        "nextNode": "read"
+      },
+      {
+        "text": "Offer to take the squeaky chair",
+        "nextNode": "quiet"
+      }
+    ],
+    "nodes": {
+      "read": {
+        "text": "You get through six pages before a slip of paper arrives beside your book. \"The table on page 40 is wrong. See appendix.\" You check. It is. Across from you, Emma is already deep in her own chapter."
+      },
+      "quiet": {
+        "text": "She looks up. \"You know about that chair?\" You demonstrate the slight lean to the left that keeps it quiet. Emma watches closely. \"Would you mind showing the gentleman who sits here on Tuesdays?\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_library_book_hunt",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "library",
-    "text": "Emma is searching for a particular reference book and appears increasingly irritated by the library's organization. \"Whoever designed this classification system had a remarkable talent for hiding useful information.\"\n\nYou help examine the shelves, eventually locating the volume in an unexpected section. Emma looks genuinely pleased. \"Excellent. I was beginning to suspect it had been stolen by someone with better taste than our librarian.\" She takes the book and gives you a gracious nod. \"Thank you, Antonio. You've saved me a thoroughly unpleasant afternoon.\""
+    "text": "Emma is searching for a particular reference book and appears increasingly irritated by the library's organization. \"Whoever designed this classification system had a remarkable talent for hiding useful information. It's called The Art of Binding. Enchantments, obviously.\"",
+    "options": [
+      {
+        "text": "Try the bookbinders' shelf",
+        "nextNode": "trade"
+      },
+      {
+        "text": "Ask the librarian",
+        "nextNode": "desk"
+      }
+    ],
+    "nodes": {
+      "trade": {
+        "text": "There it is, between two manuals on working leather. Emma opens it to a splendid engraving of a demon in chains. \"I do hope nobody's been following these instructions to repair a dictionary.\""
+      },
+      "desk": {
+        "text": "The librarian takes one look at the title and reaches under the desk. \"Miss Delamain asked me to put it aside.\" You carry it back to Emma. \"Ah,\" she says. \"I have a small apology to make.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_library_footnotes",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "library",
-    "text": "Emma shows you an academic paper containing an absurdly long footnote. It occupies nearly half the page and appears to concern an argument between two scholars about the correct translation of a single word.\n\n\"This,\" she whispers, \"is why academia occasionally deserves its reputation.\" You ask whether she would ever engage in such a dispute. \"Certainly not.\" She pauses. \"Unless the translation were genuinely wrong, of course.\" A moment later, she adds, \"And unless the other scholar insisted on being an idiot about it.\""
+    "text": "Emma shows you an academic paper containing an absurdly long footnote. It occupies nearly half the page and appears to concern an argument between two scholars about the correct translation of a single word.\n\n\"This,\" she whispers, \"is why academia occasionally deserves its reputation.\" The disputed word appears to mean either \"before\" or \"after.\"",
+    "options": [
+      {
+        "text": "Ask what they're translating",
+        "nextNode": "stakes"
+      },
+      {
+        "text": "Bet she'd write an even longer footnote",
+        "nextNode": "bet"
+      }
+    ],
+    "nodes": {
+      "stakes": {
+        "text": "\"An old recipe for a blue pigment. 'Remove the pot from the fire before adding the spirits.'\" She reads the alternative in silence. \"On reflection, I think I'd like to see the rest of the footnote.\""
+      },
+      "bet": {
+        "text": "\"I could settle this in two sentences.\" You lend her your pencil. By the time she asks for a second sheet of paper, the first sentence is still going strong."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_library_examinations",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "library",
-    "text": "Emma is preparing for an upcoming examination, though her meticulous notes suggest she's already mastered most of the material. You ask whether she ever gets nervous before a test.\n\n\"Of course,\" she replies. \"Only fools are entirely confident of success.\" She closes her notebook. \"Preparation is how one makes sure the nerves are unnecessary.\" You suggest that she could probably afford to relax. Emma gives you a patient smile. \"And that, Antonio, is precisely how people become complacent.\""
+    "text": "Emma closes her notebook and rests both hands flat on the cover. \"Do you ever get to the door of an examination room and suddenly find you can't remember a single thing you've learned?\"",
+    "options": [
+      {
+        "text": "Admit it happens to you too",
+        "nextNode": "yes"
+      },
+      {
+        "text": "Offer her an easy first question",
+        "nextNode": "quiz"
+      }
+    ],
+    "nodes": {
+      "yes": {
+        "text": "\"Even your name?\" You tell her that, fortunately, yours is usually written on the seating plan. She laughs, a little shakily. \"Good. I shall make a point of looking on my way in.\""
+      },
+      "quiz": {
+        "text": "You ask her to name a blue pigment. \"Indigo.\" Where does it come from? By the time she catches on, she's explained the entire process of extracting the dye. \"That was quite deft,\" she says. \"Thank you.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_room_books",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "emma-room",
-    "text": "Emma allows you inside while she searches for a misplaced reference. Her room is tidy, though books occupy almost every available surface.\n\nYou remark that she seems to own a considerable collection. \"Books are an investment,\" she explains. \"Unlike fashionable hats, they generally become more useful with age.\" You point toward a particularly elegant hat resting nearby. She follows your gaze, then gives you a warning look. \"I said generally, Antonio. Even the most principled scholar is entitled to an occasional weakness.\""
+    "text": "Emma allows you inside while she searches for a misplaced reference. Her room is tidy, though books occupy almost every available surface.\n\nYou remark that she seems to own a considerable collection. \"Books are an investment,\" she explains. \"Unlike fashionable hats, they generally become more useful with age.\"",
+    "options": [
+      {
+        "text": "Glance at the elegant hat beside her",
+        "nextNode": "hat"
+      },
+      {
+        "text": "Ask what she was reading just afterward",
+        "nextNode": "search"
+      }
+    ],
+    "nodes": {
+      "hat": {
+        "text": "\"I said generally.\" She lifts the hat to show you the fine stitching around the brim. Underneath it lies the missing reference. Emma puts the hat on. \"I think we've established the usefulness of both.\""
+      },
+      "search": {
+        "text": "\"A collection of essays on music. Why?\" You find the essays beside the bed, propped open with a substantial volume on pigments. \"Oh, well done.\" She takes the reference out and loses her place in the essays."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_room_instrument",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "emma-room",
-    "text": "Emma is carefully cleaning her violin when you arrive. She explains that proper maintenance is almost as important as practice, handling the instrument with obvious affection.\n\nYou ask whether she'll play something. She considers your request, then picks up the bow. \"Very well. But only a short piece. I have work to finish.\" What follows is a beautiful performance, precise and expressive. When she finishes, she watches your reaction with a carefully neutral expression. Your sincere applause earns a small, pleased smile."
+    "text": "Emma is carefully cleaning her violin when you arrive. She explains that proper maintenance is almost as important as practice, handling the instrument with obvious affection.",
+    "options": [
+      {
+        "text": "Ask for a short piece",
+        "nextNode": "play"
+      },
+      {
+        "text": "Ask about the worn patch on the wood",
+        "nextNode": "wear"
+      }
+    ],
+    "nodes": {
+      "play": {
+        "text": "\"A very short one.\" She plays a quick, bright little dance that ends almost as soon as it begins. You applaud. Emma looks at the violin, then at the cloth in her lap. \"Well, now that I have to clean it again, you might as well hear the rest.\""
+      },
+      "wear": {
+        "text": "\"That's where my hand goes.\" She fits her fingers to the pale little hollow. \"It was there when I got it. Whoever played it before me must have had hands almost exactly my size.\" For a moment she leaves them there."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_room_schedule",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "emma-room",
-    "text": "Emma is arranging her schedule for the coming days, allocating time to lectures, private study, and Hordes practice. Every hour appears to have a purpose.\n\nYou ask whether she ever leaves room for unexpected pleasures. \"Naturally. I have an entire hour reserved for unforeseen circumstances.\" You laugh, assuming she's joking. She points to a blank space in her timetable. \"There. Thursday afternoon.\" After a moment, she smiles. \"Admittedly, it's usually consumed by unforeseen work.\""
+    "text": "Emma is arranging her schedule for the coming days, allocating time to lectures, private study, and Hordes practice. Every hour appears to have a purpose. Only Thursday afternoon has an hour left blank.",
+    "options": [
+      {
+        "text": "Ask about the blank hour on Thursday",
+        "nextNode": "free"
+      },
+      {
+        "text": "Ask how she practices Hordes alone",
+        "nextNode": "practice"
+      }
+    ],
+    "nodes": {
+      "free": {
+        "text": "\"Unforeseen circumstances.\" You ask what happens if she foresees them. \"Then they go in on Wednesday and I get Thursday off.\" She studies the page. \"In theory. I'd be interested to see it happen.\""
+      },
+      "practice": {
+        "text": "\"I deal myself a dreadful opening hand and see what I can salvage.\" She pulls out a deck. \"Here, choose the worst five cards you can find.\" You do. Emma examines them. \"You've done this before.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_room_tea_tastes",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "emma-room",
-    "text": "Emma offers you tea and asks how you prefer it. Your answer prompts a brief lecture on the merits of different preparations, delivered with the confidence of someone defending a scholarly thesis.\n\nYou suggest conducting a blind tasting to settle the matter. She considers the idea, visibly intrigued. \"An actual experiment? Now that's a civilized proposal.\" She fetches another cup before stopping herself. \"No, absolutely not. I have far too much to do.\" Nevertheless, she looks as though she's already planning the methodology."
+    "text": "Emma offers you tea and asks how you prefer it.",
+    "options": [
+      {
+        "text": "Strong enough to keep you awake",
+        "nextNode": "strong"
+      },
+      {
+        "text": "With plenty of sugar",
+        "nextNode": "sweet"
+      },
+      {
+        "text": "Propose a blind tasting",
+        "nextNode": "blind"
+      }
+    ],
+    "nodes": {
+      "strong": {
+        "text": "Emma pours from the little pot by her books. \"Try that.\" You take a cautious sip. It occurs to you that you can now hear the clock in the room next door with extraordinary clarity."
+      },
+      "sweet": {
+        "text": "She passes you the bowl. You take a spoonful, then another under her watchful eye. \"Go on,\" she says. \"I'm waiting for you to catch up with me.\""
+      },
+      "blind": {
+        "text": "Emma produces two cups and has you turn around. The first is fragrant and delicate, the second distinctly bitter. You choose the first. \"Good. So did I.\" She shows you the packet. \"Now I can stop buying the expensive one.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_inn_meal",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "old-monk-inn",
-    "text": "Emma is studying the inn's menu with the expression of someone evaluating a difficult financial decision. She eventually selects a modest dish, explaining that expensive meals are rarely worth their price.\n\nYou suggest treating herself occasionally. \"Oh, I do,\" she replies. \"But I prefer to know exactly what I'm paying for.\" When the food arrives, she tastes it and gives an approving nod. \"There. Perfectly good, and reasonably priced. A triumph of sound judgment.\""
+    "text": "Emma is studying the inn's menu with the expression of someone evaluating a difficult financial decision. She eventually selects a modest dish, explaining that expensive meals are rarely worth their price.",
+    "options": [
+      {
+        "text": "Order what she's having",
+        "nextNode": "same"
+      },
+      {
+        "text": "Suggest splitting the day's special",
+        "nextNode": "split"
+      }
+    ],
+    "nodes": {
+      "same": {
+        "text": "Two bowls of thick onion soup arrive, each under a lid of bubbling cheese. Emma shows you how to work your spoon around the edge to lift the whole thing off intact. Hers slips back into the soup. Yours, most gratifyingly, does not."
+      },
+      "split": {
+        "text": "\"Will you eat the mushrooms?\" You agree, and the division of the roast proceeds amicably until you reach the last crisp potato. Emma cuts it in two without a word."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_inn_performance",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "old-monk-inn",
-    "text": "Emma listens attentively to a musician performing in the common room. You ask what she thinks of the piece.\n\n\"A charming melody,\" she says, \"though the interpretation is somewhat sentimental.\" You point out that she seems to be enjoying it anyway. \"Certainly. One can appreciate something without abandoning all critical faculties.\" As the music continues, she begins quietly humming along. When she notices you watching, she stops and raises an eyebrow. \"Not a word, Antonio.\""
+    "text": "Emma listens attentively to a musician performing in the common room. You ask what she thinks of the piece.\n\n\"A charming melody,\" she says, \"though the interpretation is somewhat sentimental.\"",
+    "options": [
+      {
+        "text": "Hum along with the refrain",
+        "nextNode": "hum"
+      },
+      {
+        "text": "Ask how she'd play it",
+        "nextNode": "ask"
+      }
+    ],
+    "nodes": {
+      "hum": {
+        "text": "On the second pass a quiet harmony joins you. You lose the tune for a moment in surprise, and Emma deftly picks it up until you find your way back. \"There,\" she says. \"Much better with two voices.\""
+      },
+      "ask": {
+        "text": "She sings the same phrase twice under her breath. The first time she lingers on every sad note. The second time she goes straight through to the end. Somehow it's considerably sadder. \"Yes,\" she says, seeing your face. \"That's what I mean.\""
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_inn_stories",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "old-monk-inn",
-    "text": "A group of travelers at a nearby table are exchanging increasingly improbable stories of their adventures. Emma listens with a faint smile, occasionally raising an eyebrow at particularly extravagant claims.\n\n\"Remarkable,\" she murmurs after one especially unlikely tale. \"Apparently that gentleman has survived three dragon attacks, discovered a lost kingdom, and personally advised the King.\" You suggest that perhaps he's telling the truth. \"Perhaps. Though I suspect the only thing he's conquered is the innkeeper's patience.\""
+    "text": "A group of travelers at a nearby table are exchanging increasingly improbable stories of their adventures. Emma listens with a faint smile, occasionally raising an eyebrow at particularly extravagant claims.\n\n\"Remarkable,\" she murmurs after one especially unlikely tale. \"Apparently that gentleman has survived three dragon attacks, discovered a lost kingdom, and personally advised the King.\"",
+    "options": [
+      {
+        "text": "Wait to hear what he advised the King",
+        "nextNode": "listen"
+      },
+      {
+        "text": "Top his story in a carrying voice",
+        "nextNode": "compete"
+      }
+    ],
+    "nodes": {
+      "listen": {
+        "text": "The traveler leans across his table. \"I told him, Sire, if you want to get to the bridge, you have to turn left.\" Emma puts down her glass. \"Oh, I like him. I wonder what he means by a dragon.\""
+      },
+      "compete": {
+        "text": "You mention the time you defeated an entire army before breakfast. Several heads turn. \"He did,\" Emma confirms. \"I saw him put the survivors back in the box.\" The traveler raises his mug to you."
+      }
+    }
   },
   {
     "topicKey": "emma_hangout_inn_chess",
     "npcKey": "emma",
     "activityType": "hangout",
     "placeKey": "old-monk-inn",
-    "text": "Emma notices a chessboard resting on a nearby table and suggests a quick game. She plays confidently, explaining the occasional move with infuriating calm.\n\nYou manage to create a threatening position, forcing her to reconsider her strategy. For a moment, her expression becomes intensely focused. Then she smiles. \"Interesting. You're more dangerous than you look.\" She makes her next move and leans back. \"Unfortunately for you, I happen to be rather dangerous myself.\""
+    "text": "Emma notices a chessboard resting on a nearby table and suggests a quick game. She plays confidently, explaining the occasional move with infuriating calm. She leaves a knight within reach of your bishop and reaches for her drink.",
+    "options": [
+      {
+        "text": "Take the knight",
+        "nextNode": "take"
+      },
+      {
+        "text": "Give check instead",
+        "nextNode": "attack"
+      }
+    ],
+    "nodes": {
+      "take": {
+        "text": "Emma sets down her glass and takes your bishop with a pawn. You wait for the rest of the trap. She waits for you to move. It gradually dawns on you that you've just spent five minutes worrying about an ordinary exchange."
+      },
+      "attack": {
+        "text": "Her hand stops halfway to the glass. She moves her king, you give check again, and three moves later her rook is yours. \"That was nicely done.\" She turns the board around. \"Would you mind playing it through again from my side?\""
+      }
+    }
   }
 ]

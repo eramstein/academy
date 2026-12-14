@@ -3,158 +3,542 @@
     "topicKey": "molly_hangout_race",
     "npcKey": "molly",
     "activityType": "hangout",
-    "text": "Molly spots you and waves enthusiastically. \"Antonio! Fancy a little race? Just to the end of the path!\"\n\nBefore you can properly answer, she's already bouncing on her toes. You agree, and she takes off with an enormous grin. She wins comfortably, though she looks almost apologetic about it. \"Sorry! I got carried away.\" Then her eyes brighten. \"Oh! We could try again. I'll give you a head start this time!\""
+    "text": "Molly spots you and waves with her whole arm. \"Antonio! Fancy a little race? Just to the end of the path!\" She is already bouncing on her toes, grinning as if the answer is obvious.",
+    "options": [
+      { "text": "Race her", "nextNode": "race" },
+      { "text": "Ask for a head start", "nextNode": "head_start" },
+      { "text": "Suggest a walk instead", "nextNode": "walk" }
+    ],
+    "nodes": {
+      "race": {
+        "text": "She takes off the moment you nod, and she wins comfortably. The apology arrives before the boast. \"Sorry! I got carried away.\" Then her eyes brighten. \"Oh! We could try again. I'll give you a head start this time. Or we could race back, and you can pick the prize. Not a real prize. Just bragging. I'm very good at letting people brag.\""
+      },
+      "head_start": {
+        "text": "\"That's fair! I'm quite fast.\" She counts you down with great seriousness and still catches you near the end, then looks stricken. \"I wasn't supposed to catch you, was I?\" She insists on a second race in which she hops on one foot for the first stretch. She still nearly wins, and she is delighted that you laugh instead of sulking."
+      },
+      "walk": {
+        "text": "\"Oh.\" The bounce settles, but the smile stays. \"A walk is nice too. I just get fidgety when I've been sitting with books.\" She matches your pace after a few eager steps, pointing out a bird, a crack in the path, a cloud that looks like a rabbit. \"We can race another day. Or never, if you hate it. I won't mind. Well, I'll mind a little. But I'll still walk with you.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_appetite",
     "npcKey": "molly",
     "activityType": "hangout",
-    "text": "Molly is contemplating an impressive quantity of food. She notices your expression and blushes slightly. \"What? Training makes you hungry!\"\n\nYou assure her that you're merely impressed. She laughs and offers you a piece of bread. \"You should eat more too, you know. You can't expect to get stronger on books and Hordes cards alone.\" She pauses, considering this. \"Well, I suppose your brain gets plenty of exercise. That's something!\""
+    "text": "Molly is contemplating an impressive quantity of food. She notices your expression and blushes. \"What? Training makes you hungry!\"",
+    "options": [
+      { "text": "Tell her you're impressed", "nextNode": "impressed" },
+      { "text": "Ask if you can share", "nextNode": "share" },
+      { "text": "Tease her about the pile", "nextNode": "tease" }
+    ],
+    "nodes": {
+      "impressed": {
+        "text": "She laughs, relieved, and pushes a piece of bread toward you. \"You should eat more too. You can't get stronger on books and Hordes cards alone.\" She considers this, then brightens. \"Well, your brain gets plenty of exercise. That's something! Brains need bread as well, though. I'm almost sure that's science.\""
+      },
+      "share": {
+        "text": "\"Yes! Take the good bit, not the crust I already poked.\" She divides the meal with more generosity than arithmetic. \"I always pack extra in case someone looks hungry. You looked hungry. Or thoughtful. Those are very similar on you.\" She eats with uncomplicated pleasure and keeps checking that you have enough."
+      },
+      "tease": {
+        "text": "She blinks, then giggles instead of firing back. \"It is a lot, isn't it? I was going to save half. Then I saw the cheese.\" She hides the cheese behind the bread, poorly. \"You can tease me if you stay and eat some. Otherwise it feels like a scolding, and I already get those from my timetable.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_pushups",
     "npcKey": "molly",
     "activityType": "hangout",
-    "text": "Molly challenges you to a push-up contest. She drops to the ground and begins demonstrating with effortless enthusiasm.\n\nYou manage a respectable number before your arms begin complaining. Molly keeps going for several more repetitions, then stops when she notices your expression. \"Hey, that was really good!\" she says earnestly. You point out that she barely seems tired. \"Oh, I've practiced loads!\" She grins. \"Next time we'll try something you're better at. Like... thinking!\""
+    "text": "Molly drops to the ground and starts push-ups with effortless enthusiasm. \"Come on, Antonio! Just a few. I'll count for you, and I won't laugh. Unless it's funny. Then I might laugh a little.\"",
+    "options": [
+      { "text": "Join the contest", "nextNode": "join" },
+      { "text": "Admit you'll lose immediately", "nextNode": "lose" },
+      { "text": "Challenge her to a thinking game instead", "nextNode": "thinking" }
+    ],
+    "nodes": {
+      "join": {
+        "text": "You manage a respectable number before your arms complain. Molly keeps going, then stops the moment she notices your face. \"Hey, that was really good!\" She means it. When you point out that she barely seems tired, she grins. \"Oh, I've practiced loads. Next time we'll try something you're better at. Like thinking! I'm only medium at thinking.\""
+      },
+      "lose": {
+        "text": "\"Then we won't make it a contest.\" She says it at once, as if the idea of beating you had become slightly horrible. \"Do five with me. Or three. Or one very dignified one.\" She matches whatever number you pick, then flops onto her back, pleased. \"See? Now we both did it. That's friendlier than winning.\""
+      },
+      "thinking": {
+        "text": "She sits up, interested and a little wary. \"All right. But nothing with dates. I lose those.\" You give her something plain, and she worries at it out loud until she gets there, then beams. \"Ha! I knew my head wasn't only for hats.\" She bumps your shoulder. \"Tomorrow, though, push-ups. Friendship goes both ways.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_lost_coin",
     "npcKey": "molly",
     "activityType": "hangout",
-    "text": "Molly is searching the ground with a worried expression. She explains that she's lost a small coin somewhere nearby. You help her look, eventually discovering it beneath a bench.\n\n\"Oh, thank goodness!\" she exclaims. Then she notices your questioning look. \"It's not worth much, but I promised myself I'd save it.\" She pockets the coin carefully, then brightens. \"Thanks, Antonio! I owe you one.\" You suggest that finding a coin hardly deserves a debt. \"Well, maybe not. But I'm grateful anyway!\""
+    "text": "Molly is searching the ground with a worried expression. \"I've lost a little coin. It's somewhere nearby. I think. I hope.\" She glances up, already hopeful that you will help.",
+    "options": [
+      { "text": "Help her look", "nextNode": "look" },
+      { "text": "Offer her a coin of yours", "nextNode": "offer" },
+      { "text": "Ask why this one matters", "nextNode": "why" }
+    ],
+    "nodes": {
+      "look": {
+        "text": "You find it beneath a bench. \"Oh, thank goodness!\" She pockets it as if it were much heavier than it is. \"It's not worth much, but I promised myself I'd save it.\" She brightens. \"Thanks, Antonio! I owe you one.\" When you say a coin hardly deserves a debt, she shakes her head. \"Maybe not. I'm grateful anyway. Grateful counts.\""
+      },
+      "offer": {
+        "text": "She looks startled, then gently pushes your hand back. \"That's kind. Really. But it isn't the money.\" She goes on searching, and when the coin turns up she shows it to you before putting it away. \"See? Scratched. Mine. If I take yours, I'm only being careless with a different coin.\" She squeezes your wrist once. \"Ask me again if I ever actually need help. I'll say yes.\""
+      },
+      "why": {
+        "text": "She hesitates, then answers plainly. \"Because if I treat little things as nothing, I'll treat big things as nothing too. And I have big things. I don't like talking about them.\" She finds the coin herself while she talks and laughs in surprise. \"Oh! There. You distracted me into being lucky.\" She does not explain the big things. She does not seem ready, and she does not seem ashamed of waiting."
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_cards",
     "npcKey": "molly",
     "activityType": "hangout",
-    "text": "Molly is sorting through her Hordes cards with a thoughtful frown. \"I keep thinking I should make a really clever deck, like Emma does. But then I see a huge creature and I just want to play that instead.\"\n\nYou point out that there's nothing wrong with a straightforward strategy. She looks relieved. \"Exactly! Why spend ten turns planning something complicated when you could have a giant bear?\" She pauses. \"Though I suppose Emma would say that's why I keep losing to her.\""
+    "text": "Molly is sorting through her Hordes cards with a thoughtful frown. \"I keep thinking I should make a really clever deck, like Emma does. But then I see a huge creature and I just want to play that instead.\"",
+    "options": [
+      { "text": "Tell her the straightforward deck is fine", "nextNode": "simple" },
+      { "text": "Help her make it cleverer", "nextNode": "clever" },
+      { "text": "Suggest she play you, not Emma", "nextNode": "play" }
+    ],
+    "nodes": {
+      "simple": {
+        "text": "She looks relieved. \"Exactly! Why spend ten turns planning something complicated when you could have a giant bear?\" She pauses. \"Though Emma would say that's why I keep losing to her.\" She hugs the bear card anyway. \"I'd rather lose as myself than win as a worse Emma. Is that stubborn? It feels a bit stubborn. I think I'm all right with stubborn.\""
+      },
+      "clever": {
+        "text": "She listens, really listens, and moves two cards with the caution of someone handling a sleeping animal. \"So the bear comes later. Not never. Later.\" The idea pleases her more than a lecture would have. \"If I still lose, I'm going to blame the plan and not the bear. The bear did nothing wrong. You might have. We'll see.\""
+      },
+      "play": {
+        "text": "\"Oh! Yes!\" She gathers the cards before you can regret it. \"Emma thinks three moves ahead. You think one and a half, which is much friendlier.\" She deals with enthusiasm and very little strategy. Halfway through she remembers a rule and apologizes to the table. \"Don't let me win by accident. I want to know if the bear was a good idea.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_strong_girl",
     "npcKey": "molly",
     "activityType": "hangout",
-    "text": "You find Molly helping another student carry an enormous crate. She lifts her end without apparent difficulty while the unfortunate student struggles with the other.\n\nAfterward, she notices your amused expression. \"What? It wasn't that heavy!\" You suggest that most people might disagree. Molly glances at her arms and shrugs. \"I suppose I'm stronger than I look.\" Then she giggles. \"Though I don't know how anyone could miss it. I've got rather big arms!\""
+    "text": "You find Molly helping another student carry an enormous crate. She lifts her end without apparent difficulty while he struggles with his. When he thanks her and escapes, she notices you watching.",
+    "options": [
+      { "text": "Tell her that looked heavy", "nextNode": "heavy" },
+      { "text": "Offer to take the next one", "nextNode": "offer" },
+      { "text": "Ask if she minds being the strong one", "nextNode": "minds" }
+    ],
+    "nodes": {
+      "heavy": {
+        "text": "\"What? It wasn't that heavy!\" She glances at her arms and shrugs, then giggles. \"I suppose I'm stronger than I look. Though I don't know how anyone could miss it. I've got rather big arms.\" She flexes, mostly as a joke, and seems pleased when you don't make it a bigger joke than she did."
+      },
+      "offer": {
+        "text": "\"You can take an end if another one appears. I don't mind sharing.\" She says it warmly, not as a test. \"People sometimes step back and let me do it, which is efficient and a bit lonely.\" She dusts her hands. \"I'd rather be strong with somebody than strong instead of somebody. Does that make sense? I think it does.\""
+      },
+      "minds": {
+        "text": "She thinks about it, which she does not always do before answering. \"Not when it's a crate. I mind when it's everything. The crying friend, the heavy box, the person who forgot their notes.\" She smiles, smaller. \"I'm good at carrying things. I want to be asked, though. Not assumed. You asked. That's nicer.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_bad_joke",
     "npcKey": "molly",
     "activityType": "hangout",
-    "text": "Molly announces that she's heard a wonderful joke. Unfortunately, she starts laughing before reaching the punchline.\n\n\"Wait, wait! Let me start again!\" She takes a deep breath, manages another sentence, and dissolves into giggles. By the time she finally delivers the punchline, you've almost forgotten the beginning. The joke itself is spectacularly terrible. Molly looks at you expectantly, then laughs even harder when you groan. \"I know! Isn't it awful?\""
+    "text": "Molly announces that she has heard a wonderful joke. She starts laughing before the punchline, waves her hands, and tries again. \"Wait, wait! Let me start over. There's a duck. Or a priest. One of those.\"",
+    "options": [
+      { "text": "Let her finish", "nextNode": "finish" },
+      { "text": "Laugh with her before the punchline", "nextNode": "laugh" },
+      { "text": "Offer her a joke of yours", "nextNode": "yours" }
+    ],
+    "nodes": {
+      "finish": {
+        "text": "She manages the ending on the third try. The joke is spectacularly terrible. She watches your face with hopeful seriousness, then laughs harder when you groan. \"I know! Isn't it awful? I liked it anyway. The duck deserved better. Or the priest. I still don't know which one was in the boat.\""
+      },
+      "laugh": {
+        "text": "She points at you, delighted and slightly betrayed. \"You don't even know why it's funny yet!\" Then she gives up on the punchline entirely and laughs because you did. \"This is better, actually. My jokes work more often if nobody hears them. Stay. I'll remember the duck later and it will be worse.\""
+      },
+      "yours": {
+        "text": "She listens with total concentration, as if the joke might be a lesson. When it lands, she laughs a moment late, then once more because she has understood it. \"Oh! I see. That's clever. Mine isn't clever. Mine is a duck.\" She tells you the duck joke anyway, badly, and looks proud that you stayed for both."
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_small_kindness",
     "npcKey": "molly",
     "activityType": "hangout",
-    "text": "Molly has stopped to help a younger student who seems close to tears over a difficult assignment. She patiently talks through the problem, encouraging him whenever he gets something right.\n\nWhen he leaves, you remark that she's rather good at helping people. Molly blushes. \"Oh, I don't know. I just remember how horrible it feels when everyone else understands something and you don't.\" She shrugs. \"Sometimes you only need someone to tell you you're not stupid.\""
+    "text": "Molly has stopped to help a younger student who looks close to tears over an assignment. She talks him through it, celebrating every small correct step, until he leaves standing a little straighter. She notices you have been waiting.",
+    "options": [
+      { "text": "Tell her she was good at that", "nextNode": "good" },
+      { "text": "Ask if she has time for herself", "nextNode": "time" },
+      { "text": "Offer to help the tutoring", "nextNode": "tutor" }
+    ],
+    "nodes": {
+      "good": {
+        "text": "She blushes. \"Oh, I don't know. I just remember how horrible it feels when everyone else understands and you don't.\" She shrugs. \"Sometimes you only need someone to say you're not stupid. I can do that part. The actual sums are Emma's department. Don't tell her I said she's a department.\""
+      },
+      "time": {
+        "text": "The question surprises her into stillness. \"I... usually fit it in.\" She twists a cuff. \"If I say no, I keep thinking about their face. That's worse than being late.\" She looks at you, not defensive, only honest. \"You can tell me when I'm doing too much. I might not listen the first time. I'll hear it, though.\""
+      },
+      "tutor": {
+        "text": "Her whole face opens. \"Really? There's a handful of children in town who come when they can. I'm not very organized. Emma says my notes look like a bird walked through them.\" She catches herself. \"You don't have to promise every week. Once is already a real thing. I'll save you the gentlest pupil. Or the funniest. They might be the same child.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_competition",
     "npcKey": "molly",
     "activityType": "hangout",
-    "text": "Molly proposes an arm-wrestling match. She plants her elbow on a table and gives you an encouraging smile. \"Come on! It'll be fun!\"\n\nThe contest proves considerably shorter than you expected. Molly wins with a triumphant laugh, then immediately looks concerned. \"Oh! I didn't hurt you, did I?\" You assure her that your pride suffered more than your arm. She grins. \"Well, that's good. Pride grows back, doesn't it?\""
+    "text": "Molly plants her elbow on the table and gives you an encouraging smile. \"Arm wrestling? It'll be fun! I'll be careful. I know I'm careful. Probably.\"",
+    "options": [
+      { "text": "Arm-wrestle her", "nextNode": "wrestle" },
+      { "text": "Ask her to use her other arm", "nextNode": "other" },
+      { "text": "Decline and stay to watch her grin fade", "nextNode": "decline" }
+    ],
+    "nodes": {
+      "wrestle": {
+        "text": "The contest is shorter than you hoped. She wins with a triumphant laugh, then looks immediately concerned. \"Oh! I didn't hurt you, did I?\" You tell her your pride suffered more than your arm. She grins. \"Well, that's good. Pride grows back, doesn't it? We can check tomorrow. I'll try to grow it more slowly.\""
+      },
+      "other": {
+        "text": "\"Oh, clever!\" She switches arms and still wins, though it takes longer, which she treats as a personal triumph for you. \"See? You made me think. That's almost strategy.\" She rubs her wrist, pleased rather than sorry. \"Again sometime. Bring a plan. I'll bring the same arm and slightly more mercy.\""
+      },
+      "decline": {
+        "text": "She lowers her arm at once. \"That's all right. Not everyone likes losing in public. I don't, at cards.\" There is no sting in it. She stays, folding a napkin into a lopsided bird. \"We can do something with no winner. Those are my favorite, after the ones I win. I'm being honest. You said you like that.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_herbert",
     "npcKey": "molly",
     "activityType": "hangout",
-    "text": "Molly starts telling you about Herbert, her little brown rabbit. Her face lights up as she describes his latest mischief.\n\n\"He's so tiny, but he thinks he's the king of everything!\" she says fondly. \"And he always looks terribly offended when I move something he's chewing.\" You ask whether Herbert has ever bitten her. \"Only once!\" She pauses. \"Well, twice. But the second time was definitely my fault. I was holding a carrot.\""
+    "text": "Molly's face lights up before she has even finished sitting down. \"I have to tell you what Herbert did. He's my rabbit. The small brown one. He thinks he's larger than the rules.\"",
+    "options": [
+      { "text": "Ask what he did this time", "nextNode": "mischief" },
+      { "text": "Ask if you're allowed to meet him", "nextNode": "meet" },
+      { "text": "Worry about the Academy rules", "nextNode": "rules" }
+    ],
+    "nodes": {
+      "mischief": {
+        "text": "\"He stole a glove and looked terribly offended when I took it back. As if the glove had chosen him.\" She demonstrates his expression, which is mostly cheeks. \"He's bitten me twice. The second time was my fault. I was holding a carrot like a fool.\" She sighs, fond. \"I wish he could live in the open. He deserves a lawn, not a secret.\""
+      },
+      "meet": {
+        "text": "She grabs your sleeve, then lets go, remembering volume. \"Yes. Quietly. He doesn't like sudden hands, and the proctors don't like rabbits.\" She is already planning the route. \"If he likes you, he'll ignore you, which is the highest honor. If he doesn't, he'll sit on your foot until you apologize. I'll bring the carrot. You bring the apology, just in case.\""
+      },
+      "rules": {
+        "text": "Her brightness dims, not into anger, into something firmer. \"I know the rule. Pets make a mess, and a mess becomes a reason to throw them out.\" She holds your eye. \"I'm careful. He isn't a joke to me. If they find him, I'll take the trouble, not him.\" Then, softer: \"You can worry. Just don't report him. I'd rather lose a privilege than a friend with whiskers.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_courtyard_stretching",
     "npcKey": "molly",
     "activityType": "hangout",
     "placeKey": "courtyard",
-    "text": "Molly is stretching beneath a tree when you approach. She invites you to join her, demonstrating a few simple exercises.\n\nYou manage the first ones without difficulty, but the final stretch proves rather more demanding. Molly watches your efforts with sympathetic amusement. \"Don't force it! You're supposed to feel a little pull, not tear yourself in half!\" She helps you adjust your posture, then steps back with a satisfied nod. \"There! Much better. You'll be doing cartwheels before you know it!\""
+    "text": "Molly is stretching beneath a tree. She waves you over and folds easily into a shape your legs regard with suspicion. \"Come on. It feels wonderful once you stop arguing with your knees.\"",
+    "options": [
+      { "text": "Try the stretches", "nextNode": "try" },
+      { "text": "Ask her to show an easier one", "nextNode": "easier" },
+      { "text": "Sit and keep her company", "nextNode": "sit" }
+    ],
+    "nodes": {
+      "try": {
+        "text": "The first ones are fine. The last one is a negotiation with gravity. \"Don't force it! You're supposed to feel a little pull, not tear yourself in half.\" She adjusts your posture with practical hands and steps back, satisfied. \"There. Much better. You'll be doing cartwheels before you know it.\" She considers this. \"Not soon. Eventually. Maybe never. The stretch still counts.\""
+      },
+      "easier": {
+        "text": "\"Good. Saying that is allowed.\" She gives you something your body accepts, then does the impossible version beside you without comment until you ask. \"I started with the easy one too. People forget that part and then they feel lazy. You're not lazy. You're new.\" She looks proud of the distinction, as if she has just won an argument with someone who is not here."
+      },
+      "sit": {
+        "text": "\"That's a kind of stretching. For your sitting muscles.\" She says it earnestly, then laughs at herself. She finishes her routine and drops into the grass beside you, warm and a little out of breath. \"I like when someone stays even if they don't do the thing. It makes the thing feel less like showing off.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_courtyard_clouds",
     "npcKey": "molly",
     "activityType": "hangout",
     "placeKey": "courtyard",
-    "text": "Molly is lying on the grass, staring up at the clouds. She waves you over and points at a particularly unusual shape.\n\n\"Look! That one's a dragon!\" You suggest it looks more like a potato. She squints thoughtfully. \"A dragon eating a potato, maybe?\" Soon you're both inventing increasingly ridiculous creatures from the drifting clouds. Eventually, Molly sighs contentedly. \"You know, I think we should do this more often. It's nice not having to be good at anything for a change.\""
+    "text": "Molly is lying on the grass, staring up at the clouds. She waves you over and points at a particularly unusual shape. \"Look! That one's a dragon!\"",
+    "options": [
+      { "text": "Agree it's a dragon", "nextNode": "dragon" },
+      { "text": "Say it looks like a potato", "nextNode": "potato" },
+      { "text": "Lie down and don't name anything", "nextNode": "quiet" }
+    ],
+    "nodes": {
+      "dragon": {
+        "text": "She is so pleased she invents a biography for it: a gentle dragon, bad at fire, fond of bread. You add a detail and she treats it as canon. \"You know, I think we should do this more often. It's nice not having to be good at anything for a change.\" She shades her eyes. \"Except dragon-spotting. I might be excellent at that.\""
+      },
+      "potato": {
+        "text": "She squints, unwilling to surrender and too honest to pretend. \"A dragon eating a potato, maybe?\" Soon the sky is full of ridiculous creatures, each one a compromise between her enthusiasm and your doubt. She sighs, content. \"This is my favorite kind of argument. Nobody has to be clever. The clouds do the work, and then they leave.\""
+      },
+      "quiet": {
+        "text": "She glances over, checks that you are not bored, and then allows the silence. After a while she whispers, as if the clouds might overhear, \"Thank you. People usually fill this up.\" A smile. \"If one of them becomes a rabbit, I will have to say so. Until then I can just lie here. With you. That's enough.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_cafeteria_dessert",
     "npcKey": "molly",
     "activityType": "hangout",
     "placeKey": "cafeteria",
-    "text": "Molly is staring longingly at the last slice of cake on the cafeteria counter. She looks torn between buying it and exercising restraint.\n\nYou suggest that she deserves a treat after all her training. \"You're a terrible influence, Antonio!\" she declares, already reaching for her purse. She buys the cake and insists on sharing it with you. When you take a modest bite, she looks genuinely puzzled. \"That's all? Are you sure? It's really good!\""
+    "text": "Molly is staring at the last slice of cake on the cafeteria counter. She looks torn between buying it and exercising restraint. Her hands stay in her pockets. Barely.",
+    "options": [
+      { "text": "Tell her she's earned it", "nextNode": "earned" },
+      { "text": "Suggest you split it", "nextNode": "split" },
+      { "text": "Encourage her to leave it", "nextNode": "leave" }
+    ],
+    "nodes": {
+      "earned": {
+        "text": "\"You're a terrible influence, Antonio!\" She is already reaching for her purse. She buys the cake and insists on sharing. When you take a modest bite, she looks genuinely puzzled. \"That's all? Are you sure? It's really good.\" She watches until you take another, then relaxes, as if your enjoyment has made the indulgence official."
+      },
+      "split": {
+        "text": "\"Oh, that's perfect. Then it isn't greedy. It's generous.\" She buys it at once and divides it with a knife and too much care, giving you the corner with more icing. \"I always do that. Don't argue.\" She eats her half slowly, for her, and seems happier about the sharing than about the cake."
+      },
+      "leave": {
+        "text": "She nods, a little proud and a little mournful. \"You're right. I had bread already. Cake isn't a personality.\" She walks away with you, then looks back once. \"If it's still there after supper, fate wants me to have it. You'll have to come with me so I don't argue with fate alone.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_cafeteria_elsa",
     "npcKey": "molly",
     "activityType": "hangout",
     "placeKey": "cafeteria",
-    "text": "Molly watches Elsa pass through the cafeteria, looking rather uncomfortable. \"I wish she wouldn't always look at people like that,\" she murmurs.\n\nYou ask what she means. \"Like they're something unpleasant stuck to her shoe.\" Molly sighs. \"I know she's clever and important and everything, but that doesn't mean she has to make other people feel small.\" She brightens after a moment. \"Maybe she just needs a friend!\" You suggest that befriending Elsa might be rather ambitious. \"Well, someone ought to try!\""
+    "text": "Molly watches Elsa pass through the cafeteria, looking rather uncomfortable. \"I wish she wouldn't always look at people like that,\" Molly murmurs.",
+    "options": [
+      { "text": "Ask what she means", "nextNode": "means" },
+      { "text": "Warn her Elsa may not want a friend", "nextNode": "warn" },
+      { "text": "Agree Elsa makes people feel small", "nextNode": "agree" }
+    ],
+    "nodes": {
+      "means": {
+        "text": "\"Like they're something unpleasant stuck to her shoe.\" Molly sighs. \"I know she's clever and important. That doesn't mean she has to make other people feel small.\" She brightens. \"Maybe she just needs a friend!\" When you say that sounds ambitious, Molly shrugs, hopeful and not quite naive. \"Well, someone ought to try. It doesn't have to be a big try.\""
+      },
+      "warn": {
+        "text": "She takes the warning seriously, which is rarer than her cheer. \"You might be right. I do that. I see a lonely face and I decide it's my job.\" She watches Elsa go. \"I won't ambush her with kindness. I'll just stop looking away when she looks lonely. If she wants a conversation, she can start one. That's a boundary, isn't it? Emma would be proud. Don't tell Emma.\""
+      },
+      "agree": {
+        "text": "\"Yes.\" She says it quietly, without relish. \"I don't want to be unkind back. I also don't want to pretend it doesn't hurt to watch.\" She folds her arms, then unfolds them. \"If she speaks to me properly, I'll answer properly. If she doesn't, I can still be decent from over here. Decent isn't the same as available.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_inn_dinner",
     "npcKey": "molly",
     "activityType": "hangout",
     "placeKey": "royal-pigeon-inn",
-    "text": "Molly invites you to share a meal at the Royal Pigeon Inn. She's in excellent spirits, enthusiastically recommending several dishes.\n\nWhen the food arrives, she launches into a story about a disastrous cooking attempt of her own. Apparently, she'd once managed to burn soup. You express surprise that such a thing is possible. \"So was I!\" she laughs. \"The pot was completely black! Mrs. Mathilda said she'd never seen anything like it.\" She pauses. \"She wasn't very impressed.\""
+    "text": "Molly invites you to share a meal at the Royal Pigeon Inn. She is in excellent spirits, already recommending three dishes and apologizing for recommending three dishes. \"You pick. Or I pick. I'm bad at letting other people pick, and then I feel guilty.\"",
+    "options": [
+      { "text": "Let her order", "nextNode": "order" },
+      { "text": "Order something plain", "nextNode": "plain" },
+      { "text": "Ask about her cooking", "nextNode": "cooking" }
+    ],
+    "nodes": {
+      "order": {
+        "text": "She glows and orders enough for a small outing, then tells you about the time she burned soup. \"I didn't know that was possible either! The pot was completely black. Mrs. Mathilda said she'd never seen anything like it.\" Molly pauses. \"She wasn't very impressed. The inn is safer. They only burn things on purpose.\""
+      },
+      "plain": {
+        "text": "\"That's a proper choice. I always think more food means more fun, and then I can't finish, and then I feel wasteful.\" She copies your restraint for almost ten minutes. Then she steals one potato and confesses immediately. \"I'm a bad influence on myself. You can have it back. I only wanted to check you weren't suffering.\""
+      },
+      "cooking": {
+        "text": "She laughs before the story is fully a story. The soup, the black pot, Mrs. Mathilda's silence. \"I like feeding people. I'm just not allowed near the part where fire is involved.\" She nudges the bread toward you. \"This is me feeding you without a disaster. Accept it or I'll try the soup again, and nobody wants that.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_inn_dancing",
     "npcKey": "molly",
     "activityType": "hangout",
     "placeKey": "royal-pigeon-inn",
-    "text": "A lively tune begins playing in the inn, and Molly immediately starts tapping her feet. \"Oh, I love this one!\"\n\nShe looks toward the little space where a few patrons are dancing, then back at you. \"Do you dance, Antonio?\" You offer a cautious answer. Molly grins. \"Neither do I! Well, not properly. But that shouldn't stop us, should it?\" Before long, you're stumbling through an enthusiastic approximation of a dance while Molly laughs every time one of you misses a step."
+    "text": "A lively tune starts in the inn, and Molly's feet answer before the rest of her does. \"Oh, I love this one!\" She looks at the little space where a few patrons are dancing, then back at you. \"Do you dance, Antonio?\"",
+    "options": [
+      { "text": "Admit you don't, and dance anyway", "nextNode": "anyway" },
+      { "text": "Offer a careful, simple dance", "nextNode": "careful" },
+      { "text": "Stay at the table and clap for her", "nextNode": "clap" }
+    ],
+    "nodes": {
+      "anyway": {
+        "text": "\"Neither do I! Well, not properly. That shouldn't stop us.\" She pulls you into an enthusiastic approximation of the dance and laughs every time one of you misses a step. She misses more than you do, and she does not mind being seen. \"There. Now if anyone asks, we danced. They don't need the details. I might tell Emma the details. She'll suffer.\""
+      },
+      "careful": {
+        "text": "She matches your smaller steps with surprising patience. \"Oh, this is nice. I usually try to do the whole song at once.\" Her hand is warm and straightforward in yours. When you turn her under your arm, she looks delighted and a little shy. \"We can be bad at it slowly. That's still dancing. I checked.\""
+      },
+      "clap": {
+        "text": "\"All right!\" She does not drag you. She dances near the table, big and happy, and keeps glancing over to make sure you are still in it with her. When the tune ends she drops back onto the bench, flushed. \"Thank you for staying. Watching is a kind of company. Next time you can still say no. I'll ask anyway.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_inn_games",
     "npcKey": "molly",
     "activityType": "hangout",
     "placeKey": "royal-pigeon-inn",
-    "text": "Molly has discovered a little wooden game involving rings and pegs. She challenges you to a match, explaining the rules with great enthusiasm.\n\nUnfortunately, her first throw misses entirely. She laughs and tries again, with only slightly better results. You manage a respectable score, prompting her to applaud. \"Oh, you're good at this!\" She studies the board carefully before her next attempt. \"Right. I'm going to concentrate properly this time!\" The ring flies straight past the table. Molly bursts out laughing."
+    "text": "Molly has discovered a wooden game of rings and pegs. She challenges you at once, explaining the rules with great enthusiasm and demonstrating them by missing the board entirely.",
+    "options": [
+      { "text": "Play to win", "nextNode": "win" },
+      { "text": "Play badly on purpose", "nextNode": "badly" },
+      { "text": "Coach her throw", "nextNode": "coach" }
+    ],
+    "nodes": {
+      "win": {
+        "text": "You put up a respectable score. She applauds as if you have won a festival. \"Oh, you're good at this!\" She studies the board, promises to concentrate, and throws the next ring straight past the table. She bursts out laughing. \"Right. You're the champion. I'm the entertainment. Both of those are useful at an inn.\""
+      },
+      "badly": {
+        "text": "She notices on the second throw. \"Antonio. That ring didn't even try.\" She is not offended. She is stern in the way of someone who hates a hollow victory. \"Play properly or I'll think you think I need protecting from a wooden peg. I don't. I need a witness to my incredible miss.\" She misses again, magnificently, and beams."
+      },
+      "coach": {
+        "text": "She lets you move her elbow, sticks her tongue out in concentration, and clips the peg. The whoop startles the next table. \"I touched it! You touched it, technically, because you moved me, but I'm taking half.\" She tries once more without help and misses. \"Half was enough glory. Don't tell anyone I only clipped it. Tell them I conquered it.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_inn_quiet_evening",
     "npcKey": "molly",
     "activityType": "hangout",
     "placeKey": "royal-pigeon-inn",
-    "text": "Molly seems unusually quiet as you sit together at the inn. You ask whether something's wrong.\n\n\"Oh, nothing terrible,\" she says. \"Just one of those days when everything feels a bit difficult.\" She smiles apologetically. \"Sorry. I'm not very good company tonight.\" You assure her that she doesn't have to be cheerful all the time. Molly considers this, then gives you a grateful smile. \"Thanks, Antonio. Sometimes I forget that.\""
+    "text": "Molly is unusually quiet over the table at the inn. She smiles when you sit down, but the smile is doing more work than usual. Her hands stay around her cup.",
+    "options": [
+      { "text": "Ask if something's wrong", "nextNode": "ask" },
+      { "text": "Sit with her and don't press", "nextNode": "sit" },
+      { "text": "Try to cheer her up", "nextNode": "cheer" }
+    ],
+    "nodes": {
+      "ask": {
+        "text": "\"Oh, nothing terrible. Just one of those days when everything feels a bit difficult.\" She smiles an apology. \"Sorry. I'm not very good company tonight.\" You tell her she doesn't have to be cheerful all the time. She considers that, then looks grateful in a way that is almost tearful and does not quite spill over. \"Thanks, Antonio. Sometimes I forget that. I'm glad you didn't.\""
+      },
+      "sit": {
+        "text": "She notices the mercy and relaxes by degrees. After a while she says, \"You didn't ask. That's all right. I would have answered.\" A small laugh. \"It's only that I'm tired of being the bright one, and I didn't want to hand you a problem.\" She leans her shoulder against yours for a moment. \"This is enough. Really.\""
+      },
+      "cheer": {
+        "text": "She laughs, because the effort is kind, and then she shakes her head. \"You don't have to fix it. If you fix it, I have to be fine, and I'm not quite.\" She squeezes your hand so you know this is not a scolding. \"Stay while I'm a bit gloomy. That's harder than a joke, and it's the thing I actually wanted.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_fwb_wrestling",
     "npcKey": "molly",
     "activityType": "hangout",
     "relationTags": ["MollyJustForFun"],
-    "text": "Molly challenges you to a playful wrestling match, looking entirely too confident. You barely have time to prepare before she tackles you onto a soft patch of grass.\n\nA few moments later, you're pinned beneath her, both of you laughing. \"Give up?\" she asks triumphantly. You suggest that you might need some encouragement. Molly's grin turns mischievous. \"Oh, I see. Trying to negotiate, are we?\" She leans down and kisses you. \"There. Now give up before I change my mind!\""
+    "text": "Molly challenges you to a playful wrestling match, looking entirely too confident. The grass behind her is soft, and her grin says she has already decided how this ends.",
+    "options": [
+      { "text": "Let her pin you", "nextNode": "pin" },
+      { "text": "Put up a real struggle", "nextNode": "struggle" },
+      { "text": "Ask for a kiss instead of a forfeit", "nextNode": "kiss" }
+    ],
+    "nodes": {
+      "pin": {
+        "text": "She tackles you onto the grass and has you pinned while you are still laughing. \"Give up?\" she asks, triumphant and a little breathless. When you say you might need encouragement, her grin turns mischievous. \"Oh, I see. Negotiating.\" She kisses you, quick and pleased with herself. \"There. Now give up before I decide I like this position too much to be sporting.\""
+      },
+      "struggle": {
+        "text": "You make her work for it. She laughs into your shoulder, delighted, and still ends up on top, hair in her face. \"That was better! I thought you were going to be polite.\" She does not kiss you until you stop trying to throw her, and then she does, warm and unhidden. \"Prize for both of us. Don't tell the wrestling tutor. He would make it a lesson, and I refuse.\""
+      },
+      "kiss": {
+        "text": "She blinks, then flushes in a way that is entirely happy. \"We can do that first. The wrestling can be the excuse afterward.\" She kisses you before either of you reaches the grass, then leans back, shy and not very shy. \"I like when you ask. I like tackling you too. I'm allowed to like both. You started it this time.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_fwb_secret_smile",
     "npcKey": "molly",
     "activityType": "hangout",
     "relationTags": ["MollyJustForFun"],
-    "text": "Molly catches your eye across the room and gives you a smile that's considerably less innocent than usual. When you approach, she greets you with perfect sweetness.\n\n\"Hello, Antonio! Lovely day, isn't it?\" You ask what she's smiling about. \"Oh, nothing!\" She leans closer, lowering her voice. \"Just remembering something rather nice.\" She blushes a little, then giggles at your expression. \"What? I'm allowed to have secrets! Even if you happen to know some of them.\""
+    "text": "Molly catches your eye across the room and gives you a smile considerably less innocent than usual. When you reach her, she greets you with perfect sweetness. \"Hello, Antonio! Lovely day, isn't it?\"",
+    "options": [
+      { "text": "Ask what she's smiling about", "nextNode": "ask" },
+      { "text": "Smile back and say nothing", "nextNode": "smile" },
+      { "text": "Tell her she is not subtle", "nextNode": "subtle" }
+    ],
+    "nodes": {
+      "ask": {
+        "text": "\"Oh, nothing!\" She leans closer and lowers her voice. \"Just remembering something rather nice.\" She blushes, then giggles at your face. \"What? I'm allowed to have secrets. Even if you happen to know some of them.\" Her foot bumps yours under the pretense of accident. She does not bother to pretend twice."
+      },
+      "smile": {
+        "text": "The sweetness cracks. She looks absurdly pleased to be understood without a speech. \"Good. If I say it out loud I'll laugh and ruin it.\" She stays beside you, ordinary to anyone watching, and murmurs, \"Later, if you want. No later if you don't. I'm still glad you came over.\""
+      },
+      "subtle": {
+        "text": "\"I know!\" She covers her mouth and fails to look sorry. \"Emma would have raised one eyebrow and ruined my life. You just said it, which is nicer.\" She bumps your arm. \"I'll try to be mysterious for ten more minutes. Then I'll probably tell you exactly what I was thinking. Mysterious is so much work.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_fwb_massage",
     "npcKey": "molly",
     "activityType": "hangout",
     "relationTags": ["MollyJustForFun"],
-    "text": "Molly complains that her shoulders are sore after a particularly demanding training session. You offer to help, and she accepts with a grateful smile.\n\nAs you begin massaging her shoulders, she closes her eyes and sighs contentedly. \"Oh, that's lovely. You've got surprisingly good hands, Antonio.\" A moment later, she opens one eye and glances back at you. \"Actually, I think I knew that already.\" She laughs at your expression, looking extremely pleased with herself."
+    "text": "Molly rolls one shoulder and winces. \"Training was rude to me today. Everything above my elbows has filed a complaint.\" She looks at you, hopeful and a little shy about the hope.",
+    "options": [
+      { "text": "Rub her shoulders", "nextNode": "rub" },
+      { "text": "Ask her to return the favor after", "nextNode": "return" },
+      { "text": "Offer to sit with her instead", "nextNode": "sit" }
+    ],
+    "nodes": {
+      "rub": {
+        "text": "She accepts with a grateful sound and goes quiet under your hands, which is rare enough to notice. \"Oh, that's lovely. You've got surprisingly good hands, Antonio.\" One eye opens. \"Actually, I think I knew that already.\" She laughs at whatever your face does, extremely pleased with herself, and tips her head so you can reach the knot she was pretending not to dramatize."
+      },
+      "return": {
+        "text": "\"Deal.\" She says it so fast you know she had hoped you would ask. Your turn on her shoulders is thorough. Hers, when it comes, is enthusiastic and slightly too strong until you say so, and then it becomes careful. \"Tell me when it's good. I want it to be good, not just vigorous.\" She kisses the back of your neck when she decides she has earned it."
+      },
+      "sit": {
+        "text": "\"That's allowed too.\" She sounds fond, not rejected. She sits close enough that her arm rests against yours and sighs the soreness out in words instead of hands. \"I like the other thing. I also like not having to turn every ache into an invitation. Thank you for hearing the ache first.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_fwb_cuddling",
     "npcKey": "molly",
     "activityType": "hangout",
     "relationTags": ["MollyJustForFun"],
-    "text": "Molly settles beside you with a contented sigh, resting her head against your shoulder. For a while, neither of you says anything.\n\n\"You know,\" she murmurs eventually, \"I used to think this sort of thing would feel terribly awkward.\" You ask whether it does. \"Not really. It's rather nice, actually.\" She hesitates, then smiles shyly. \"I hope you don't mind. I'm not very good at pretending I don't like someone when I do.\" She snuggles a little closer."
+    "text": "Molly settles beside you and hesitates, which she does not always do. \"Can I...\" She gestures at your shoulder, already blushing at the size of the question.",
+    "options": [
+      { "text": "Let her rest her head there", "nextNode": "rest" },
+      { "text": "Pull her closer", "nextNode": "closer" },
+      { "text": "Hold her hand instead", "nextNode": "hand" }
+    ],
+    "nodes": {
+      "rest": {
+        "text": "She fits there with a contented sigh. For a while neither of you talks. \"I used to think this would feel terribly awkward,\" she murmurs. \"It doesn't. It's rather nice.\" She smiles, shy and sure at the same time. \"I hope you don't mind. I'm not very good at pretending I don't like someone when I do.\" She stays where she is."
+      },
+      "closer": {
+        "text": "She makes a small surprised sound and then settles, warmer, her hand finding your side as if it has done this before and still finds it new. \"Oh. Good. I was going to be polite and you ruined it, which is better.\" She laughs into your collar. \"Tell me if I'm heavy. I'm heavy. I don't actually want you to tell me. Just hold still.\""
+      },
+      "hand": {
+        "text": "She looks at your hand in hers and nods, understanding without a speech. \"This is good too. I jump ahead sometimes.\" Her thumb moves once across your knuckles. \"I like you at this speed as well. Don't worry that I'll be hurt because it isn't the other thing. I'm happy you're here. That's the part I was actually asking.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_fwb_private_joke",
     "npcKey": "molly",
     "activityType": "hangout",
     "relationTags": ["MollyJustForFun"],
-    "text": "Molly makes a perfectly innocent remark about needing more practice, then suddenly catches herself and starts giggling.\n\nYou raise an eyebrow. \"Oh, don't look at me like that!\" she protests, blushing. \"I wasn't thinking anything naughty!\" Her expression makes it abundantly clear that she was. You point this out, and she hides her face in her hands. \"Oh, you're awful!\" A moment later, she peeks through her fingers with a mischievous grin. \"Though perhaps I did have something in mind.\""
+    "text": "Molly makes a perfectly innocent remark about needing more practice, then hears herself and starts giggling. She tries to recover a straight face. The face refuses.",
+    "options": [
+      { "text": "Point out what she was thinking", "nextNode": "point" },
+      { "text": "Pretend you didn't notice", "nextNode": "pretend" },
+      { "text": "Ask what kind of practice", "nextNode": "ask" }
+    ],
+    "nodes": {
+      "point": {
+        "text": "\"Oh, don't look at me like that! I wasn't thinking anything naughty!\" Her expression makes it abundantly clear that she was. When you say so, she hides her face in her hands. \"You're awful.\" A moment later she peeks through her fingers, grinning. \"Though perhaps I did have something in mind. We could practice that. For educational reasons. I'm a student.\""
+      },
+      "pretend": {
+        "text": "She lasts almost a minute, which is heroic, and then pokes your arm. \"You're doing it on purpose. Letting me stew.\" She is flushed and happy about it. \"Fine. I was thinking about you. There. Now the joke is ruined and I feel better.\" She does not look as if the joke is ruined. She looks as if she has been given permission to keep it."
+      },
+      "ask": {
+        "text": "She laughs so hard she has to sit down, then answers with disastrous honesty. \"Not the card kind. Well, also the card kind, or Emma will scold me. But first the other kind.\" She covers her mouth again, too late. \"I can't believe I said that where people could almost hear. Come closer so I only have to say it once more.\""
+      }
+    }
   },
   {
     "topicKey": "molly_hangout_fwb_no_pressure",
     "npcKey": "molly",
     "activityType": "hangout",
     "relationTags": ["MollyJustForFun"],
-    "text": "Molly sits beside you, swinging her legs idly. \"Antonio? Can I ask you something?\"\n\nYou nod, and she hesitates before speaking. \"You're happy with how things are between us, aren't you?\" You reassure her, and she visibly relaxes. \"Good. I just don't want things to get complicated.\" She smiles, a little shyly. \"I like being your friend. And I like... well, the other things too.\" She laughs softly. \"I suppose I'm being rather greedy, aren't I?\""
+    "text": "Molly sits beside you, swinging her legs. \"Antonio? Can I ask you something?\" She looks more serious than the question has any right to be, and she waits until you nod.",
+    "options": [
+      { "text": "Tell her you're happy as things are", "nextNode": "happy" },
+      { "text": "Say you care about her, and this can stay simple", "nextNode": "simple" },
+      { "text": "Admit you don't want it to stay casual", "nextNode": "more" }
+    ],
+    "nodes": {
+      "happy": {
+        "text": "She relaxes all at once. \"Good. I just don't want things to get complicated.\" A shy smile. \"I like being your friend. And I like the other things too.\" She laughs softly. \"I'm being rather greedy, aren't I?\" She leans into you, lighter than she was a moment ago. \"Greedy and glad. Tell me if the glad part ever stops.\""
+      },
+      "simple": {
+        "text": "\"That's what I wanted to hear, I think.\" She turns the words over, careful with them. \"Friend first. The rest is extra, not a trap.\" She bumps your knee with hers. \"I won't make you promise a future. I will make you promise to say so if this stops being kind. I can bear a no. I can't bear guessing.\""
+      },
+      "more": {
+        "text": "She goes still, not frightened, only attentive. \"Oh.\" A breath. \"I like you enough that I won't laugh that away.\" She takes your hand and does not rush the next sentence. \"I don't know if I want a great romance yet. I know I don't want to lose the friend while we find out. Can we go slowly, and tell each other the truth while we do? I can do truth. I'm worse at pretending.\""
+      }
+    }
   }
 ]

@@ -64,6 +64,23 @@ export interface ChatTopic {
   };
 }
 
+/** Player choice on an interactive hangout beat. Omit `nextNode` to end the hangout. */
+export interface ChatTopicOption {
+  /** Button prompt shown to the player. */
+  text: string;
+  /** Open this key in `nodes`. Omit to close the hangout after this choice. */
+  nextNode?: string;
+  effects?: EventEffect[];
+}
+
+/** Later beat reached only via a hangout option `nextNode`. */
+export interface ChatTopicNode {
+  text: string;
+  options?: ChatTopicOption[];
+  /** Applied when this beat opens (before options). */
+  effects?: EventEffect[];
+}
+
 export interface ChatTopicText {
   /** Defaults to topicKey (+ _N if needed) when omitted in authored JSON. */
   key?: string;
@@ -75,6 +92,13 @@ export interface ChatTopicText {
   relationProgress?: Partial<RelationProgress>;
   relationTags?: RelationTag[];
   storyTags?: Record<string, number>;
+  /**
+   * When set, hangout presents this line as a choosable scene event.
+   * Flat hangouts omit `options` and stay single-narration.
+   */
+  options?: ChatTopicOption[];
+  /** Beats opened by option `nextNode` keys. */
+  nodes?: Record<string, ChatTopicNode>;
 }
 
 /** Where to continue an event after the Battle view closes. */

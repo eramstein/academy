@@ -3,146 +3,498 @@
     "topicKey": "ousmane_hangout_compliments",
     "npcKey": "ousmane",
     "activityType": "hangout",
-    "text": "Ousmane proposes a little exercise in social confidence. You are to compliment him, and he will judge the quality of your delivery. You tell him he has a magnificent moustache.\n\n\"Excellent observation. Poor choice of recipient, perhaps, but excellent observation.\" He strokes his moustache thoughtfully. \"Now, the important thing is to sound as though you actually mean it. And if the lady happens to have a magnificent moustache, I would recommend finding something else to praise.\""
+    "text": "Ousmane proposes a little exercise in social confidence. You are to compliment him, and he will judge the quality of your delivery. He waits, one eyebrow raised, already enjoying himself.",
+    "options": [
+      { "text": "Praise his moustache", "nextNode": "moustache" },
+      { "text": "Praise his craft", "nextNode": "craft" },
+      { "text": "Tell him the exercise is ridiculous", "nextNode": "refuse" }
+    ],
+    "nodes": {
+      "moustache": {
+        "text": "\"A magnificent moustache,\" you say, and he strokes it with grave satisfaction. \"Excellent observation. Poor choice of recipient, perhaps, but excellent observation.\" He leans in, suddenly instructional. \"The important thing is to sound as though you mean it. And if the lady happens to have a magnificent moustache, find something else to praise. Quickly.\""
+      },
+      "craft": {
+        "text": "You tell him he is already the best artificer in the workshop. The teasing drops out of his face for a second. \"Careful,\" he says, softer. \"Say that where I can hear it and I might start believing you.\" Then the grin returns. \"Still. That one would work on a person who actually cares about being good at something. Most people do. Try it without sounding like you are reading a certificate.\""
+      },
+      "refuse": {
+        "text": "\"Then you will keep freezing in doorways,\" he says, not unkindly. \"I am not asking you to become me. I am asking you to survive a conversation with a person you like.\" He taps your shoulder. \"We will try again when you are less proud of being terrible at this. I have patience. Unfortunately for you, I also have opinions.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_sales_pitch",
     "npcKey": "ousmane",
     "activityType": "hangout",
-    "text": "Ousmane challenges you to invent the most useless artifact imaginable and then try to sell it to him. You propose a device that tells you whether a door is open. He immediately adopts the manner of a discerning customer.\n\n\"Does it work on doors I can see? Splendid. And can I afford one without selling the door?\" Before long, the two of you have devised an entire catalogue of expensive solutions to nonexistent problems. Ousmane is particularly taken with a self-counting set of counting beads."
+    "text": "Ousmane challenges you to invent the most useless artifact imaginable and then sell it to him. He adopts the manner of a discerning customer, hands folded, already prepared to be unimpressed.",
+    "options": [
+      { "text": "A device that tells you if a door is open", "nextNode": "door" },
+      { "text": "A compass that only points at lunch", "nextNode": "compass" },
+      { "text": "Admit you can't think of anything", "nextNode": "blank" }
+    ],
+    "nodes": {
+      "door": {
+        "text": "\"Does it work on doors I can see? Splendid. And can I afford one without selling the door?\" He turns the imaginary object over in his hands, inventing objections faster than you can answer them. Before long the two of you have a whole catalogue of expensive solutions to nonexistent problems. He is particularly taken with a self-counting set of counting beads."
+      },
+      "compass": {
+        "text": "\"At last,\" he says, \"an instrument honest about its loyalties.\" He pretends to consult it, then looks betrayed when you admit it cannot find the good bread. The pitch collapses into an argument about whether the cafeteria counts as a cardinal direction. He buys three, in theory, and demands a warranty against hunger."
+      },
+      "blank": {
+        "text": "\"A salesman with nothing to sell. Bold.\" He considers you a moment, then supplies the product himself: a bell that rings only when you have already remembered the thing. \"You see? Uselessness is a craft. You were only one idea away from competence. Next time, lie with more confidence. The customer can smell hesitation.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_grandfather_design",
     "npcKey": "ousmane",
     "activityType": "hangout",
-    "text": "Ousmane describes a hypothetical artifact and asks how you would construct it. As you offer suggestions, he sketches an outline in the air with his fingers, occasionally stopping to reconsider a detail.\n\n\"I wonder how my grandfather would have approached this,\" he says. For a moment he seems quite absorbed by the question. Then he shakes his head. \"No, wait. We haven't finished our own design yet. Let Omar have his ideas, and we'll have ours.\" He turns back to you with renewed enthusiasm."
+    "text": "Ousmane describes a hypothetical artifact and asks how you would construct it. His fingers are already sketching an outline in the air, waiting to see whether you will follow or argue.",
+    "options": [
+      { "text": "Start with the shape", "nextNode": "shape" },
+      { "text": "Ask how Omar would have done it", "nextNode": "omar" },
+      { "text": "Admit you're guessing", "nextNode": "guess" }
+    ],
+    "nodes": {
+      "shape": {
+        "text": "He nods and adjusts the invisible join you proposed, stopping once to reconsider a curve. \"Yes. Make it want to be held before you ask it to work.\" The design grows between you, practical and a little proud. He does not mention his grandfather again until the last line is set. \"There. Ours. Let Omar keep his.\""
+      },
+      "omar": {
+        "text": "The name lands harder than you meant it to. Ousmane goes still, studying a detail that is not there. \"He would have made it quieter,\" he says at last. \"And he would have been right, which is the irritating part.\" Then he shakes his head. \"No. We haven't finished our own design yet. Let him have his ideas. We'll have ours.\" He turns back to you with the enthusiasm put carefully back in place."
+      },
+      "guess": {
+        "text": "\"Good,\" he says, delighted. \"A man who knows he is guessing will measure twice. A man who is certain will set the workshop on fire and call it tradition.\" He walks you through the first joint anyway, letting you correct him once, and looks genuinely pleased when you do. \"There. Now it is less of a guess. That is the whole profession, Antonio.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_bad_day",
     "npcKey": "ousmane",
     "activityType": "hangout",
-    "text": "Ousmane asks how your studies are going, and the conversation turns to all the little indignities an aspiring artificer has to endure. He proposes awarding medals for them: the Medal of Distinguished Miscalculation, the Order of the Ruined Ingredient, and so forth.\n\n\"The highest distinction,\" he declares, \"is for the student who makes a complete mess of something and has the courage to try again.\" He mimes pinning a medal to his own chest. \"A very handsome decoration. I expect to earn several.\""
+    "text": "Ousmane asks how your studies are going. He says it lightly, but he is watching your face, ready to turn whatever you answer into a ceremony.",
+    "options": [
+      { "text": "Admit a spectacular failure", "nextNode": "failure" },
+      { "text": "Claim everything is splendid", "nextNode": "splendid" },
+      { "text": "Ask about his worst day", "nextNode": "his" }
+    ],
+    "nodes": {
+      "failure": {
+        "text": "He listens to the ruined ingredient, the miscalculation, the small public shame, and then proposes medals: the Order of the Ruined Ingredient, the Medal of Distinguished Miscalculation. \"The highest distinction,\" he declares, \"is for the student who makes a complete mess and has the courage to try again.\" He mimes pinning one to his own chest. \"A handsome decoration. I expect to earn several. You may borrow the ribbon.\""
+      },
+      "splendid": {
+        "text": "\"Liar,\" he says, fondly. \"Your left eyebrow confesses for you.\" He does not force the details. Instead he awards you the Medal of Strategic Optimism and warns you that the ribbon tarnishes if worn more than one day in a row. \"Come back when something has actually exploded. I give better speeches then.\""
+      },
+      "his": {
+        "text": "He laughs, then doesn't. \"A calculation I trusted because I wanted it to be clever. It was only loud.\" He shrugs the rest away. \"The useful part is what you do after. You clean the bench. You eat. You try a plainer idea.\" He bumps your shoulder. \"If your week is ugly, bring it here. I have practice.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_home",
     "npcKey": "ousmane",
     "activityType": "hangout",
-    "text": "You ask Ousmane what he misses about home. He thinks for a surprisingly long time before answering. \"The voices, I think. You know how you can hear people talking without listening to what they say, and somehow feel at home?\"\n\nHe describes the peculiar pleasure of hearing a familiar accent when one is far abroad. The two of you spend a while comparing expressions from your respective languages. Ousmane is delighted by the idea of learning an Italian expression that no textbook would consider worth teaching."
+    "text": "The talk drifts toward places that are not the Academy. Ousmane looks as if he might answer a real question, if you ask one, or happily dodge it if you don't.",
+    "options": [
+      { "text": "Ask what he misses", "nextNode": "misses" },
+      { "text": "Tell him what you miss about home", "nextNode": "italy" },
+      { "text": "Complain about the food instead", "nextNode": "food" }
+    ],
+    "nodes": {
+      "misses": {
+        "text": "He thinks for a surprisingly long time. \"The voices. You know how you can hear people talking without listening to the words, and somehow feel located?\" He describes the pleasure of a familiar accent far from home, then brightens when you offer an Italian phrase no textbook would bother with. He repeats it until the consonants behave, delighted to be taught something small."
+      },
+      "italy": {
+        "text": "He listens without turning it into a joke, which is how you know he is paying attention. \"A street you could walk with your eyes closed,\" he says, translating your story into his own. \"Yes. I have one of those.\" You trade expressions after that, the useless vivid ones. He stores yours as if it were a tool he intends to use."
+      },
+      "food": {
+        "text": "\"A safe complaint. I respect it.\" He joins you in slandering the cabbage, then admits he misses a pepper stew that would clear the cafeteria in under a minute. The homesickness stays at the edge of the joke, close enough to see. He does not push it further, and neither do you."
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_storytelling",
     "npcKey": "ousmane",
     "activityType": "hangout",
-    "text": "Ousmane proposes a storytelling game. Each of you supplies a sentence, and the other has to continue the story without contradicting anything that came before.\n\nWhat begins as a respectable account of an artificer seeking his fortune soon becomes the tale of a man who accidentally enchants his own trousers. Ousmane insists on treating the unfortunate gentleman's predicament with great dramatic solemnity. By the time the trousers are elected mayor, neither of you is particularly capable of speaking."
+    "text": "Ousmane proposes a storytelling game. Each of you supplies a sentence, and the other must continue without contradicting anything that came before. He gestures for you to begin.",
+    "options": [
+      { "text": "An artificer seeking his fortune", "nextNode": "fortune" },
+      { "text": "A man who enchanted his own trousers", "nextNode": "trousers" },
+      { "text": "Refuse to start; make him go first", "nextNode": "first" }
+    ],
+    "nodes": {
+      "fortune": {
+        "text": "He accepts the respectable opening and then ruins it with courtesy. The artificer finds a fortune, loses it to a polite goose, and recovers his dignity only by appointing the goose treasurer. Ousmane narrates each disaster with solemn administrative detail. By the time the treasury honks, neither of you can finish a sentence."
+      },
+      "trousers": {
+        "text": "He treats the enchanted trousers with great dramatic gravity, as if the garment's political career were inevitable. You try to restore dignity. He will not allow it. By the time the trousers are elected mayor, he is wiping his eyes and accusing you of starting a constitutional crisis. \"You gave me the sentence,\" he says. \"I merely respected it.\""
+      },
+      "first": {
+        "text": "\"Cowardice, but strategic.\" He opens with a librarian who can only whisper truths, and then looks at you to continue. Whatever you add, he treats it as binding law. The story ends with the librarian elected to a council that is not allowed to hear him. Ousmane bows. \"You see? Starting is the only hard part. The nonsense takes care of itself.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_quiet_company",
     "npcKey": "ousmane",
     "activityType": "hangout",
-    "text": "For once, Ousmane doesn't have much to say. You spend a while in his company without trying particularly hard to entertain one another. He seems grateful for the absence of demands.\n\nEventually he gives you a small smile. \"I rather like this, Antonio. People generally expect me to have something amusing to say.\" You tell him that you can manage without a performance. \"Good,\" he replies, settling more comfortably. \"Because the management has declared a short interval.\""
+    "text": "For once, Ousmane doesn't fill the silence. He sits with you as if the usual performance has been set down somewhere out of reach. The quiet is not uncomfortable. It is simply there.",
+    "options": [
+      { "text": "Sit with him and say nothing", "nextNode": "sit" },
+      { "text": "Ask if he's all right", "nextNode": "ask" },
+      { "text": "Offer a small joke", "nextNode": "joke" }
+    ],
+    "nodes": {
+      "sit": {
+        "text": "You let the interval last. He seems grateful for the absence of demands. Eventually he gives you a small smile. \"I rather like this, Antonio. People generally expect me to have something amusing to say.\" You tell him you can manage without a performance. \"Good,\" he replies, settling more comfortably. \"The management has declared a short interval.\""
+      },
+      "ask": {
+        "text": "He considers the question instead of deflecting it. \"Not unwell. Only tired of being the lively one.\" A breath, then the easier voice returns, thinner than usual. \"Ask me again another day if you want the longer answer. Today I would rather sit. You are good at that. Most people aren't.\""
+      },
+      "joke": {
+        "text": "He laughs, because he is kind, and because the joke is not a bad one. The sound is a little late. \"Thank you. That was a rescue attempt, and I noticed.\" He doesn't pick the bit up and run with it, which is its own sort of trust. \"Stay if you like. You don't have to keep me entertained. I am not a crowd.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_introductions",
     "npcKey": "ousmane",
     "activityType": "hangout",
-    "text": "Ousmane decides to demonstrate the importance of a good introduction. He introduces himself to you three times: first as a pompous dignitary, then as a painfully shy scholar, and finally as a man who appears to have forgotten his own name.\n\n\"You see? Same fellow, three entirely different impressions.\" He invites you to try. Whatever the merits of your performance, he applauds with enthusiasm. \"There! Perfectly respectable. Now forget all the nonsense I just taught you and speak to people normally.\""
+    "text": "Ousmane decides to demonstrate the importance of a good introduction. He performs himself three ways — pompous dignitary, painfully shy scholar, a man who has forgotten his own name — then invites you to try.",
+    "options": [
+      { "text": "Try the pompous dignitary", "nextNode": "pompous" },
+      { "text": "Try the shy scholar", "nextNode": "shy" },
+      { "text": "Introduce yourself as you actually are", "nextNode": "plain" }
+    ],
+    "nodes": {
+      "pompous": {
+        "text": "You inflate your name until it barely fits the room. He applauds with scandalized delight. \"Terrifying. I would lend you money and regret it.\" Then he waves the performance away. \"Useful for a door that needs impressing. Useless for a person you hope to see again. Know which door you are standing in.\""
+      },
+      "shy": {
+        "text": "You make yourself small, and he has to lean in to catch your name. \"Better than I expected,\" he says. \"You disappeared on purpose, which means you can also come back on purpose.\" He straightens your shoulders with two fingers. \"Now do it once more as a man who is allowed to take up space. Not my space. Yours.\""
+      },
+      "plain": {
+        "text": "\"There,\" he says, and the applause is quieter, more pleased. \"Same fellow I already like, no costume required.\" He looks almost proud. \"Forget the nonsense I just taught you, except this: people decide who you are in the first breath. You may as well be the one holding it.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_courtyard_walk",
     "npcKey": "ousmane",
     "activityType": "hangout",
     "placeKey": "courtyard",
-    "text": "You accompany Ousmane on a leisurely circuit of the courtyard. He starts out discussing artificery, wanders into a spirited defense of afternoon naps, and somehow arrives at the subject of European hats.\n\nHe stops to admire a particularly impractical specimen in the distance. \"Imagine the craftsmanship, Antonio. Somebody spent hours making that thing, and somebody else looked in a mirror and said yes.\" He shakes his head in wonder. The next circuit of the courtyard is devoted almost entirely to hats."
+    "text": "You accompany Ousmane on a leisurely circuit of the courtyard. He is mid-thought about artificery, already drifting, and seems happy to be steered or to steer you.",
+    "options": [
+      { "text": "Keep him on the craft", "nextNode": "craft" },
+      { "text": "Ask about the afternoon nap", "nextNode": "nap" },
+      { "text": "Point out a ridiculous hat", "nextNode": "hat" }
+    ],
+    "nodes": {
+      "craft": {
+        "text": "He stays with the work longer than you expected, walking through a joint he has been unhappy with. The courtyard becomes a workshop with better weather. Only at the far gate does he sigh and admit he was about to denounce European hats. \"You saved the lecture. I will collect the debt in naps.\""
+      },
+      "nap": {
+        "text": "He mounts a spirited defense of the afternoon nap as a tool of civilization, complete with suggested hours and a warning against heroic wakefulness. \"A tired artificer invents explosions. A rested one invents lids.\" By the second circuit he has assigned you a nap, a location, and a philosophical justification. Resistance is treated as a symptom."
+      },
+      "hat": {
+        "text": "He stops to admire the impractical specimen as if it were a rival artifact. \"Imagine the craftsmanship. Somebody spent hours making that, and somebody else looked in a mirror and said yes.\" The next circuit is devoted almost entirely to hats: their engineering, their vanity, their tragic relationship with wind. He is happier than the topic deserves."
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_courtyard_balance",
     "npcKey": "ousmane",
     "activityType": "hangout",
     "placeKey": "courtyard",
-    "text": "Ousmane picks up a fallen twig and tries to balance it upright on his palm. He invites you to join him, proclaiming the exercise an important test of concentration for future artificers.\n\nAfter several attempts, he achieves a modest success and immediately ruins it by bowing to his imaginary audience. \"A tragic excess of showmanship,\" he observes, retrieving the twig. You spend a pleasant while attempting increasingly unnecessary variations on the exercise, none of which seems likely to improve your academic prospects."
+    "text": "Ousmane picks up a fallen twig and balances it upright on his palm. He invites you to join him, proclaiming the exercise an important test of concentration for future artificers. The twig does not look convinced.",
+    "options": [
+      { "text": "Try it seriously", "nextNode": "serious" },
+      { "text": "Bow before you've succeeded", "nextNode": "bow" },
+      { "text": "Call the exercise nonsense", "nextNode": "nonsense" }
+    ],
+    "nodes": {
+      "serious": {
+        "text": "You manage a few honest seconds. He whoops softly, as if you have passed a qualifying exam, then ruins his own attempt by bowing to an imaginary audience. \"A tragic excess of showmanship,\" he observes, retrieving the twig. You spend a pleasant while on increasingly unnecessary variations, none of which will improve your grades and all of which improve the hour."
+      },
+      "bow": {
+        "text": "The twig falls at once. He clasps his chest. \"Beaten by a student with no respect for sequence.\" Then he copies you, bow first, balance never, and declares the new school of artificery officially doomed and delightful. \"Concentration is useful. So is knowing when you are being ridiculous on purpose. You already knew. I am relieved.\""
+      },
+      "nonsense": {
+        "text": "\"Correct,\" he says cheerfully. \"It will not get you a commission or a better soul.\" He balances the twig anyway, just long enough to prove he can, and lets it drop. \"Sometimes the point is to be bad at a small thing in front of a friend. The workshop will still be there when we go back to being impressive.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_courtyard_silence",
     "npcKey": "ousmane",
     "activityType": "hangout",
     "placeKey": "courtyard",
-    "text": "A door slams somewhere across the courtyard. Ousmane starts sharply and turns toward the sound. For a few seconds his expression is quite unlike the one you're accustomed to seeing.\n\nHe takes a moment before resuming your conversation. \"Forgive me, Antonio. An old habit.\" You walk on together without pressing him for an explanation. Gradually he becomes more attentive to what you're saying, and by the time you reach the other side of the courtyard, he's asking you questions again."
+    "text": "A door slams somewhere across the courtyard. Ousmane starts sharply and turns toward the sound. For a few seconds his expression is quite unlike the one you are accustomed to seeing.",
+    "options": [
+      { "text": "Keep walking and don't ask", "nextNode": "walk" },
+      { "text": "Ask if that was an old habit", "nextNode": "habit" },
+      { "text": "Talk about something ordinary", "nextNode": "ordinary" }
+    ],
+    "nodes": {
+      "walk": {
+        "text": "You match his pace and leave the question where it fell. He takes a moment before he speaks. \"Forgive me, Antonio. An old habit.\" The rest of the walk is quieter, then gradually not. By the far side of the courtyard he is asking you about your afternoon, and the thanks is in the fact that he does."
+      },
+      "habit": {
+        "text": "He nods, as if you have named it correctly and he would rather you had. \"Yes. Doors. Loud ones.\" He does not offer the war, and you do not reach for it. \"It passes. It passed.\" A little later he adds, without looking over, \"You can ask another time. Not because I owe you the story. Because I think I would tell you.\""
+      },
+      "ordinary": {
+        "text": "You mention the twig, or the hats, or the likelihood of rain — something with no edges. He seizes it with visible relief and builds it back into a conversation. The brightness returns in pieces. When it is mostly there, he says, \"Thank you for the rope,\" and does not explain the metaphor. He doesn't need to."
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_cafeteria_tasting",
     "npcKey": "ousmane",
     "activityType": "hangout",
     "placeKey": "cafeteria",
-    "text": "Ousmane suggests that you approach your meal as a scientific investigation. He tastes a spoonful with the grave concentration of an artificer examining an unfamiliar essence.\n\n\"An interesting composition. The potatoes are firmly established. The other ingredients appear to be maintaining their anonymity.\" You offer your own assessment, and he considers it seriously. Soon you're debating the merits of the cafeteria's cooking as though deciding the fate of a scholarly journal. Ousmane nevertheless finishes every bite."
+    "text": "Ousmane suggests you approach the meal as a scientific investigation. He tastes a spoonful with the grave concentration of an artificer examining an unfamiliar essence, then waits for your report.",
+    "options": [
+      { "text": "Defend the potatoes", "nextNode": "potatoes" },
+      { "text": "Condemn the anonymous rest", "nextNode": "anonymous" },
+      { "text": "Eat without comment", "nextNode": "eat" }
+    ],
+    "nodes": {
+      "potatoes": {
+        "text": "\"An interesting composition,\" he agrees. \"The potatoes are firmly established. The other ingredients appear to be maintaining their anonymity.\" Your defense of the potatoes is entered into the imaginary journal. He argues the seasoning as if a reputation depended on it, then finishes every bite, which rather settles the question."
+      },
+      "anonymous": {
+        "text": "He nods, solemn as a reviewer. \"Courageous. The cabbage will hear of this.\" The two of you debate the cafeteria as though deciding the fate of a scholarly press, complete with a minority opinion from the beans. He still cleans the bowl. \"I can insult a meal and respect the labor. Both are allowed.\""
+      },
+      "eat": {
+        "text": "He watches you refuse the experiment and looks briefly bereft, then delighted. \"A control group. Essential.\" He continues the investigation alone, narrating your silence as a devastating critique. By the end he has awarded the meal a grade and you a commendation for not making it worse by talking."
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_cafeteria_charm",
     "npcKey": "ousmane",
     "activityType": "hangout",
     "placeKey": "cafeteria",
-    "text": "Ousmane receives his meal with such a cheerful expression of gratitude that the woman serving it smiles despite herself. When you sit down together, he notices your amusement.\n\n\"What? She has been standing there serving hungry students for hours. Surely she deserves a pleasant word.\" He looks around at the various faces bent over their meals. \"Everyone comes in wanting something. It costs very little to remember the person giving it to you.\" Then he digs into his lunch with evident satisfaction."
+    "text": "Ousmane receives his meal with such cheerful gratitude that the woman serving it smiles despite herself. When you sit down, he notices your amusement and waits to hear what you make of it.",
+    "options": [
+      { "text": "Tease him for flirting", "nextNode": "flirt" },
+      { "text": "Agree she deserved the kindness", "nextNode": "kind" },
+      { "text": "Admit you wouldn't know what to say", "nextNode": "stuck" }
+    ],
+    "nodes": {
+      "flirt": {
+        "text": "\"Flirting is a hobby. This was manners.\" He is grinning, so the correction doesn't sting. \"Though I will not pretend I dislike being liked.\" He looks back toward the serving line. \"She has been standing there for hours. If a pleasant word makes the next tray lighter, I can spare one. You could too, if you stopped treating speech like a duel.\""
+      },
+      "kind": {
+        "text": "\"Yes.\" He seems glad you saw that part and not only the performance. \"Everyone comes in wanting something. It costs very little to remember the person giving it to you.\" Then he digs into his lunch with evident satisfaction, the sermon already over, the practice continuing in how he eats."
+      },
+      "stuck": {
+        "text": "\"Then borrow mine until you have one.\" He offers a sentence so plain it barely counts as charm: thank you, this looks hot, I hope your shift ends. \"You do not need a speech. You need to notice someone is there.\" He points his spoon at you. \"Try it tomorrow. I will be watching, and I will be insufferable if you succeed.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_cafeteria_napkin",
     "npcKey": "ousmane",
     "activityType": "hangout",
     "placeKey": "cafeteria",
-    "text": "You and Ousmane are halfway through a meal when he becomes fascinated by the way a spoon rests against his bowl. He starts drawing a mechanism on a scrap of paper, using the salt cellar to hold down one corner.\n\nYou point out that his food is getting cold. He looks at the bowl, then at his drawing. \"Ah. The eternal struggle between intellectual ambition and soup.\" He eats a few hurried spoonfuls, then passes you the sketch. You spend the remainder of lunch discussing how to simplify it."
+    "text": "Halfway through the meal, Ousmane becomes fascinated by the way a spoon rests against his bowl. He starts drawing a mechanism on a scrap of paper, the salt cellar pinning one corner. His soup cools, forgotten.",
+    "options": [
+      { "text": "Tell him the food is getting cold", "nextNode": "cold" },
+      { "text": "Improve the sketch", "nextNode": "sketch" },
+      { "text": "Steal a spoonful while he's distracted", "nextNode": "steal" }
+    ],
+    "nodes": {
+      "cold": {
+        "text": "He looks at the bowl, then at the drawing. \"Ah. The eternal struggle between intellectual ambition and soup.\" He eats a few hurried spoonfuls without taking his eyes off the page, then slides the sketch to you. The rest of lunch is a negotiation between hunger and a mechanism that does not care whether anyone eats."
+      },
+      "sketch": {
+        "text": "You turn the paper and strike a line that was only showing off. He makes a small, delighted sound. \"Yes. That. You have just saved it from me.\" The soup is abandoned by mutual consent. By the time the bowl is hopeless, the mechanism is simpler, and he looks at you as if you have passed a private examination."
+      },
+      "steal": {
+        "text": "You get two spoonfuls in before he notices. \"Theft, in a house of learning.\" He does not take the bowl back. He pushes it toward you and keeps drawing. \"Payment for guarding the soup while I was being brilliant. Next time, charge me in bread. I am richer in ideas than in lunch.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_library_titles",
     "npcKey": "ousmane",
     "activityType": "hangout",
     "placeKey": "library",
-    "text": "Ousmane suggests browsing the library for the most forbidding book title you can find. You select a formidable treatise, only to discover that he has found something even less inviting.\n\nHe opens his discovery at random, reads a paragraph, and slowly closes it. \"Antonio, I think the author is angry with me personally.\" You try another book, with rather better results. Before long, the competition has turned into an unexpectedly interesting exploration of subjects neither of you intended to study."
+    "text": "Ousmane suggests browsing for the most forbidding book title you can find. He is already scanning spines with the focus of a man hunting a worthy opponent. He nods for you to choose first.",
+    "options": [
+      { "text": "Pick the thickest treatise", "nextNode": "treatise" },
+      { "text": "Pick something that looks secretly romantic", "nextNode": "romance" },
+      { "text": "Let him go first", "nextNode": "him" }
+    ],
+    "nodes": {
+      "treatise": {
+        "text": "Your volume is formidable. His is worse. He opens it at random, reads a paragraph, and slowly closes it. \"Antonio, I think the author is angry with me personally.\" You try another shelf and find, accidentally, something worth reading. The competition dissolves into a subject neither of you came for, which he declares a victory for curiosity and a loss for the contest."
+      },
+      "romance": {
+        "text": "He reads the title, then the first page, then looks at you with exaggerated betrayal. \"This is a love story wearing a coat of scholarship.\" He refuses to put it back. In a whisper he concedes that the coat is badly tailored and the story is not. \"We came to suffer. You brought me something human. I will allow it, and I will never forgive you in public.\""
+      },
+      "him": {
+        "text": "He produces a title so hostile it might be a threat. One paragraph in, he concedes defeat to the author and to you for having the sense not to touch it. \"Your strategy was cowardice. It was also correct.\" He slides a milder book across. \"Here. We can be brave on a smaller page.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_library_whisper",
     "npcKey": "ousmane",
     "activityType": "hangout",
     "placeKey": "library",
-    "text": "Ousmane tries to tell you an amusing observation in a suitably scholarly whisper. Unfortunately, his enthusiasm has never been particularly compatible with low volume. You signal for him to lower his voice.\n\nHe nods gravely and continues in an exaggerated mime, complete with expressive eyebrows and sweeping gestures of barely suppressed indignation. You have absolutely no idea what the original observation was, but the performance is excellent. He eventually gives up and directs your attention to a book, looking thoroughly pleased with himself."
+    "text": "Ousmane tries to tell you an amusing observation in a scholarly whisper. His enthusiasm has never been compatible with low volume. A few heads turn. He freezes, caught between the joke and the room.",
+    "options": [
+      { "text": "Signal him to lower his voice", "nextNode": "lower" },
+      { "text": "Lean in so he can actually whisper", "nextNode": "lean" },
+      { "text": "Mime the joke back at him", "nextNode": "mime" }
+    ],
+    "nodes": {
+      "lower": {
+        "text": "He nods gravely and continues in an exaggerated mime: eyebrows, a sweeping gesture of barely suppressed indignation, a silent tragedy involving a bookshelf. You have no idea what the original observation was. The performance is excellent. He eventually gives up, points you at a book, and looks thoroughly pleased with himself."
+      },
+      "lean": {
+        "text": "The real whisper, when he manages it, is almost ordinary and much funnier. He tells you the observation in one breath, then sits back as if he has smuggled contraband. \"You see? I can be quiet. I simply prefer not to be alone while doing it.\" A librarian glares. Ousmane offers an innocent smile that convinces nobody and amuses him completely."
+      },
+      "mime": {
+        "text": "He lights up and answers in kind. For a minute the two of you conduct a silent argument of great moral seriousness and no linguistic content. When it collapses, he is wiping his eyes with a sleeve. \"I still don't know if you understood me,\" he whispers, almost successfully. \"I have decided that you did. It is better for my pride.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_workshop_scraps",
     "npcKey": "ousmane",
     "activityType": "hangout",
     "placeKey": "academy_workshop",
-    "text": "Ousmane examines a few discarded pieces of material in the workshop and wonders what could be made from them without using any magical essence. The two of you arrange the pieces into various improbable designs.\n\nEventually you settle on a little stand that could hold a card upright. Ousmane admires the arrangement. \"A magnificent achievement. No rare ingredients, no complicated calculations, and it does precisely what we wanted.\" He looks at the humble object with genuine satisfaction. \"There are days when I wish all artificery were like this.\""
+    "text": "Ousmane turns over a few discarded pieces and wonders what could be made from them without any magical essence. He sets them between you like a dare.",
+    "options": [
+      { "text": "A stand to hold a card upright", "nextNode": "stand" },
+      { "text": "Something grand and useless", "nextNode": "grand" },
+      { "text": "Say the scraps aren't worth it", "nextNode": "worth" }
+    ],
+    "nodes": {
+      "stand": {
+        "text": "The pieces agree, more or less, to become a little stand. Ousmane admires it without irony. \"No rare ingredients, no complicated calculations, and it does precisely what we wanted.\" He looks at the humble object with genuine satisfaction. \"There are days when I wish all artificery were like this. Today can be one of them.\""
+      },
+      "grand": {
+        "text": "Your monument to nothing in particular uses every scrap and solves no problem. He walks around it, delighted and severe. \"Beautiful. Also a lecture in why my grandfather would have sent us to sweep the floor.\" He leaves it standing. \"We will not enchant it. Let it be proud of being only itself.\""
+      },
+      "worth": {
+        "text": "\"Then you have not been poor enough in materials, or proud enough in patience.\" He says it lightly, but he means the second half. He builds a hinge from two offcuts while you watch, ugly and functional. \"Worth is a decision you make after it works. Before that, it is only taste. Taste is a luxury. The hinge is not.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_workshop_elegance",
     "npcKey": "ousmane",
     "activityType": "hangout",
     "placeKey": "academy_workshop",
-    "text": "Ousmane invites you to examine an ordinary mechanical fitting. He shows you how a small change in its shape could make it easier to assemble, and asks whether you can think of another improvement.\n\nYou spend a while comparing possibilities. Some are practical, others rather less so. Ousmane gives each a fair hearing before discarding it. \"The nicest part of this business,\" he says eventually, \"is when the difficult thing becomes simple. Not when it looks simple. When it actually is.\""
+    "text": "Ousmane sets an ordinary mechanical fitting in your hands. He shows you how a small change in its shape would make it easier to assemble, then asks whether you can think of another improvement.",
+    "options": [
+      { "text": "Suggest a plainer shape", "nextNode": "plain" },
+      { "text": "Suggest something that looks impressive", "nextNode": "showy" },
+      { "text": "Ask what Omar would change", "nextNode": "omar" }
+    ],
+    "nodes": {
+      "plain": {
+        "text": "He turns the idea once and keeps it. \"Yes. Fewer places to apologize later.\" You compare a few more possibilities; he discards the ones that only perform simplicity. \"The nicest part of this business is when the difficult thing becomes simple. Not when it looks simple. When it actually is.\""
+      },
+      "showy": {
+        "text": "He gives the flourish a fair hearing, then sets it aside without mockery. \"It would photograph well and assemble badly. I have made that mistake in better light.\" He taps the plain curve he started with. \"Impress the hands that have to put it together. The audience can wait outside.\""
+      },
+      "omar": {
+        "text": "\"He would have removed a piece I am still attached to,\" Ousmane says, after a pause that is not quite melancholy. \"That was his gift. He loved the work more than the cleverness.\" He looks at you, not at the ghost. \"So. What would you remove, if you were trying to be worthy and not merely admired?\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_inn_dice",
     "npcKey": "ousmane",
     "activityType": "hangout",
     "placeKey": "royal-pigeon-inn",
-    "text": "Ousmane proposes a game of dice, with nothing at stake except the right to boast outrageously. Every throw is accompanied by a completely unjustified explanation of his supposed expertise.\n\nWhen the dice refuse to cooperate, he examines them with wounded dignity. \"These gentlemen are clearly unfamiliar with my reputation.\" You try your luck, and he provides an equally elaborate commentary on your throw. The game rapidly becomes secondary to the increasingly ridiculous speeches made in honor of utterly ordinary numbers."
+    "text": "Ousmane proposes dice, with nothing at stake except the right to boast outrageously. He sets the cup between you and waits to see what kind of liar you intend to be.",
+    "options": [
+      { "text": "Announce a brilliant strategy, then throw", "nextNode": "strategy" },
+      { "text": "Accuse the dice before you throw", "nextNode": "accuse" },
+      { "text": "Let him boast first", "nextNode": "him" }
+    ],
+    "nodes": {
+      "strategy": {
+        "text": "Your strategy is nonsense and your throw is ordinary. He provides an equally elaborate commentary, promoting the result to legend. When his own dice refuse him, he examines them with wounded dignity. \"These gentlemen are unfamiliar with my reputation.\" The numbers stop mattering. The speeches do not."
+      },
+      "accuse": {
+        "text": "\"Prejudice, before the evidence. A scholar's instinct.\" He cross-examines the dice on your behalf, finds them guilty, and then rolls a result so dull it offends him personally. You both drink to the injured number. By the end he has awarded you the cup for slander and himself the cup for losing with style."
+      },
+      "him": {
+        "text": "He accepts the opening as a stage. Every throw arrives with an unjustified theory of destiny, ancestry, and wrist. When the dice disagree, he mourns them like colleagues. \"Your silence is doing a great deal of work,\" he says, pleased. \"A man who lets his friend be ridiculous in public is a good friend. Also a strategist. I see you.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_inn_people",
     "npcKey": "ousmane",
     "activityType": "hangout",
     "placeKey": "royal-pigeon-inn",
-    "text": "You sit with Ousmane at the inn and watch the comings and goings of the patrons. He suggests inventing perfectly innocent occupations for some of the more enigmatic visitors.\n\nA solemn gentleman becomes a specialist in the repair of miniature clocks; another, a distinguished authority on the cultivation of enormous turnips. Ousmane is halfway through explaining the latter's international reputation when the man turns and reveals a thoroughly ordinary basket of vegetables. \"You see?\" Ousmane whispers triumphantly. \"The evidence is mounting.\""
+    "text": "You sit with Ousmane and watch the patrons. He suggests inventing perfectly innocent occupations for the more enigmatic ones. A solemn gentleman near the door is the obvious first subject.",
+    "options": [
+      { "text": "A repairer of miniature clocks", "nextNode": "clocks" },
+      { "text": "An authority on enormous turnips", "nextNode": "turnips" },
+      { "text": "A spy who is bad at it", "nextNode": "spy" }
+    ],
+    "nodes": {
+      "clocks": {
+        "text": "Ousmane equips the man with a clientele of anxious nobles and a tragic feud with springs. You add a magnifying lens he keeps losing. The story is nearly respectable when the gentleman sneezes and checks a perfectly normal pocket watch. \"You see?\" Ousmane whispers. \"Even the evidence is tiny.\""
+      },
+      "turnips": {
+        "text": "He is halfway through the man's international reputation when the stranger turns and reveals a thoroughly ordinary basket of vegetables. Ousmane does not flinch. \"The evidence is mounting.\" He raises his cup to agricultural greatness. The man, oblivious, becomes a legend for the rest of the evening and never has to know."
+      },
+      "spy": {
+        "text": "\"Cruel,\" Ousmane says, delighted. \"Look at him. He has checked the door twice and the soup once. A professional would have done it the other way around.\" You build the spy a handler, a code, and a terrible cover as a turnip merchant. Ousmane allows the cover. \"Every good lie needs a vegetable. Write that down. Don't write that down.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_inn_evening",
     "npcKey": "ousmane",
     "activityType": "hangout",
     "placeKey": "royal-pigeon-inn",
-    "text": "Over a meal at the inn, Ousmane asks what you would do if you had an entire month free of classes and examinations. The question gradually expands into a discussion of what the two of you actually want from life beyond the Academy.\n\n\"I spend so much time thinking about what I want to make,\" he admits, \"that I sometimes forget to imagine the man who will be making it.\" He considers this over another mouthful. \"I hope he has the good sense to eat with his friends from time to time.\""
+    "text": "Over the meal, Ousmane asks what you would do with an entire month free of classes and examinations. He asks it as a game, but he is listening for the answer underneath.",
+    "options": [
+      { "text": "Go home for a while", "nextNode": "home" },
+      { "text": "Stay and craft with him", "nextNode": "craft" },
+      { "text": "Do nothing, on purpose", "nextNode": "nothing" }
+    ],
+    "nodes": {
+      "home": {
+        "text": "He nods as if the answer were obvious and still worth saying. \"Yes. Go be a son, or a neighbor, or whoever they remember. The Academy will still be here, demanding to be impressed.\" He is quiet over the next bite. \"I spend so much time thinking about what I want to make that I forget to imagine the man making it. I hope he goes home sometimes too.\""
+      },
+      "craft": {
+        "text": "\"Dangerous offer. I would accept it and then refuse to let you sleep.\" The month appears between you fully scheduled: a plain mechanism, a difficult one, and one afternoon wasted on purpose. \"I want to be worthy of the name I inherited,\" he says, almost lightly. \"It would be easier with someone who tells me when I am only showing off.\""
+      },
+      "nothing": {
+        "text": "He laughs, then looks relieved. \"A whole month of not proving anything. I don't know if I would survive it. I would like to find out.\" He considers the bottom of his cup. \"If you ever take that month, invite me to the part where nothing happens. I am told I am exhausting. I would like a witness to the exception.\""
+      }
+    }
   },
   {
     "topicKey": "ousmane_hangout_inn_toast",
     "npcKey": "ousmane",
     "activityType": "hangout",
     "placeKey": "royal-pigeon-inn",
-    "text": "Ousmane raises his cup and proposes a toast to the most underrated people at the Academy. You nominate the cafeteria staff; he adds the people who clean up after unsuccessful artificery experiments.\n\nThe list grows steadily more elaborate until it includes whoever sharpens the pencils and the unfortunate person responsible for explaining timetables. \"And to us,\" he concludes. \"For having the good judgment to appreciate civilization while benefiting so shamelessly from it.\" You clink cups, having accomplished nothing of academic importance whatsoever."
+    "text": "Ousmane raises his cup and proposes a toast to the most underrated people at the Academy. He looks at you to name the first of them.",
+    "options": [
+      { "text": "The cafeteria staff", "nextNode": "cafeteria" },
+      { "text": "Whoever cleans up failed experiments", "nextNode": "cleanup" },
+      { "text": "His grandfather", "nextNode": "omar" }
+    ],
+    "nodes": {
+      "cafeteria": {
+        "text": "He accepts the nomination with enthusiasm and adds the people who clean up after unsuccessful artificery. The list grows: whoever sharpens the pencils, the unfortunate soul who explains timetables. \"And to us,\" he concludes, \"for appreciating civilization while benefiting so shamelessly from it.\" You clink cups, having accomplished nothing of academic importance."
+      },
+      "cleanup": {
+        "text": "\"The true faculty,\" he says, and means it more than the joke requires. He describes, briefly, a bench he once left in a state he is not proud of, and the person who made it usable again without a speech. \"To them, and to the sense to say thank you before we make the next mess.\" The cups meet. He looks, for a moment, like a man keeping a promise."
+      },
+      "omar": {
+        "text": "The name changes the toast. Ousmane holds the cup a little higher and does not rush the silence. \"To Omar Tempeli, who was better than the stories, which is a difficult thing to be.\" He drinks, then smiles at you, smaller than usual. \"And to the rest of us, who are still allowed to become someone a grandchild might mention without lying.\""
+      }
+    }
   }
 ]
