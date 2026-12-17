@@ -1,0 +1,426 @@
+[
+  {
+    "id": "asthmatic_goblin",
+    "name": "Asthmatic Goblin",
+    "imageFileName": "asthmatic_goblin",
+    "cost": 2,
+    "colors": [
+      {
+        "color": "red",
+        "count": 1
+      }
+    ],
+    "poolKeys": ["farid", "base"],
+    "type": "unit",
+    "power": 1,
+    "maxHealth": 1,
+    "retaliate": 0,
+    "unitTypes": ["greenskin"],
+    "abilities": [
+      {
+        "trigger": {
+          "type": "On Deploy",
+          "range": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "addCounters",
+              "args": {
+                "counterType": "rage",
+                "counterValue": 3
+              },
+              "range": {
+                "self": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rager",
+    "name": "Rager",
+    "imageFileName": "rager",
+    "cost": 3,
+    "colors": [
+      {
+        "color": "red",
+        "count": 2
+      }
+    ],
+    "poolKeys": ["farid", "base"],
+    "type": "unit",
+    "power": 2,
+    "maxHealth": 2,
+    "retaliate": 0,
+    "unitTypes": ["greenskin"],
+    "abilities": [
+      {
+        "trigger": {
+          "type": "On Deploy",
+          "range": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "addCounters",
+              "args": {
+                "counterType": "rage",
+                "counterValue": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goblin_king",
+    "name": "Goblin King",
+    "imageFileName": "goblin_king",
+    "cost": 3,
+    "colors": [
+      {
+        "color": "red",
+        "count": 2
+      }
+    ],
+    "poolKeys": ["farid", "base"],
+    "type": "unit",
+    "power": 2,
+    "maxHealth": 2,
+    "retaliate": 0,
+    "unitTypes": ["greenskin"],
+    "abilities": [
+      {
+        "trigger": {
+          "type": "Static"
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "staticStats",
+              "args": {
+                "power": 1,
+                "maxHealth": 1,
+                "range": {
+                  "allies": true,
+                  "unitType": "greenskin"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kobold_candle_enjoyer",
+    "name": "Kobold Candle Enjoyer",
+    "imageFileName": "kobold_candle_enjoyer",
+    "cost": 3,
+    "colors": [
+      {
+        "color": "red",
+        "count": 3
+      }
+    ],
+    "poolKeys": ["farid", "base"],
+    "type": "unit",
+    "power": 6,
+    "maxHealth": 6,
+    "retaliate": 3,
+    "unitTypes": ["greenskin"],
+    "abilities": [
+      {
+        "trigger": {
+          "type": "On Deploy",
+          "range": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "summon",
+              "args": {
+                "summonedUnit": {
+                  "id": "candle",
+                  "name": "Candle",
+                  "imageFileName": "candle",
+                  "cost": 0,
+                  "colors": [],
+                  "type": "unit",
+                  "power": 0,
+                  "maxHealth": 1,
+                  "retaliate": 0,
+                  "abilities": [
+                    {
+                      "trigger": {
+                        "type": "On Death",
+                        "range": {
+                          "self": true
+                        }
+                      },
+                      "actions": [
+                        {
+                          "effect": {
+                            "name": "damageUnit",
+                            "args": {
+                              "damage": 6,
+                              "range": {
+                                "all": true,
+                                "unitType": "greenskin"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "randomPositions": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shev_dragon",
+    "name": "Shev Dragon",
+    "imageFileName": "shev_dragon",
+    "cost": 9,
+    "colors": [
+      {
+        "color": "red",
+        "count": 3
+      }
+    ],
+    "poolKeys": ["farid", "base"],
+    "type": "unit",
+    "power": 5,
+    "maxHealth": 5,
+    "retaliate": 0,
+    "keywords": {
+      "flying": true
+    },
+    "abilities": [
+      {
+        "trigger": {
+          "type": "Activated"
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "damageUnit",
+              "args": {
+                "damage": 5
+              }
+            },
+            "targets": [
+              {
+                "type": "unit",
+                "count": 1
+              }
+            ]
+          }
+        ],
+        "cost": 3,
+        "exhausts": true
+      }
+    ]
+  },
+  {
+    "id": "baby_troll",
+    "name": "Baby Troll",
+    "imageFileName": "baby_troll",
+    "cost": 4,
+    "colors": [
+      {
+        "color": "red",
+        "count": 2
+      }
+    ],
+    "poolKeys": ["farid", "base"],
+    "type": "unit",
+    "power": 1,
+    "maxHealth": 1,
+    "retaliate": 1,
+    "unitTypes": ["monster"],
+    "abilities": [
+      {
+        "trigger": {
+          "type": "After Moving",
+          "range": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "damageUnit",
+              "args": {
+                "damage": 2,
+                "range": {
+                  "ennemies": true
+                },
+                "randomTargets": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flame_wall",
+    "name": "Flame Wall",
+    "imageFileName": "flame_wall",
+    "cost": 6,
+    "colors": [
+      {
+        "color": "red",
+        "count": 2
+      }
+    ],
+    "poolKeys": ["farid", "base"],
+    "type": "spell",
+    "actions": [
+      {
+        "effect": {
+          "name": "damageUnit",
+          "args": {
+            "damage": 5,
+            "range": {
+              "sameRow": true
+            }
+          }
+        },
+        "targets": [
+          {
+            "type": "unit",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_lightning",
+    "name": "Arc Lightning",
+    "imageFileName": "arc_lightning",
+    "cost": 2,
+    "colors": [
+      {
+        "color": "red",
+        "count": 3
+      }
+    ],
+    "poolKeys": ["farid", "base"],
+    "type": "spell",
+    "actions": [
+      {
+        "effect": {
+          "name": "damageUnit",
+          "args": {
+            "damage": 2
+          }
+        },
+        "targets": [
+          {
+            "type": "unit",
+            "count": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "enraged_shaman",
+    "name": "Enraged Shaman",
+    "imageFileName": "enraged_shaman",
+    "cost": 5,
+    "colors": [
+      {
+        "color": "red",
+        "count": 1
+      }
+    ],
+    "poolKeys": ["farid", "base"],
+    "type": "unit",
+    "power": 2,
+    "maxHealth": 4,
+    "retaliate": 1,
+    "unitTypes": ["human"],
+    "abilities": [
+      {
+        "trigger": {
+          "type": "On Death",
+          "range": {
+            "allies": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "addCounters",
+              "args": {
+                "counterType": "rage",
+                "counterValue": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rage_elemental",
+    "name": "Rage Elemental",
+    "imageFileName": "rage_elemental",
+    "cost": 2,
+    "colors": [
+      {
+        "color": "red",
+        "count": 5
+      }
+    ],
+    "poolKeys": ["farid", "base"],
+    "type": "unit",
+    "power": 0,
+    "maxHealth": 0,
+    "retaliate": 0,
+    "unitTypes": ["elemental"],
+    "abilities": [
+      {
+        "trigger": {
+          "type": "On Deploy",
+          "range": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "staticStats",
+              "args": {
+                "power": 1,
+                "maxHealth": 1,
+                "retaliate": 1,
+                "dynamicValue": "rage counters"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

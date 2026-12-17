@@ -33,6 +33,7 @@ Argument keys are listed in builder order. Omit a key marked default when the va
 | `buildings` | units of type building |
 | `units with status` | units that have any status |
 | `energy counters` | energy counters on your units |
+| `rage counters` | rage counters on all units |
 | `turns` | battle turn, halved and rounded up |
 | `cards in hand` | your hand size |
 | `allied units` | your units |

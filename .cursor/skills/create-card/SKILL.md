@@ -148,7 +148,7 @@ Leave out an argument that equals the builder default: `damagePlayer.opposingPla
 
 `temporaryEffect` is "this turn" / "until end of turn". Its `effect` object holds the same keyword keys plus `power` and `retaliate`.
 
-Dynamic values, exact strings: `cards in hand`, `units`, `units in graveyards`, `ennemy units`, `buildings`, `units with status`, `energy counters`, `turns`, `allied units`, `max health`, `retaliate`. A type filter is an object: `{ "value": "allied units", "args": { "unitType": "plant" } }`. The written number is multiplied by that value (`power: 1` + `cards in hand` → +1 per card).
+Dynamic values, exact strings: `cards in hand`, `units`, `units in graveyards`, `ennemy units`, `buildings`, `units with status`, `energy counters`, `rage counters`, `turns`, `allied units`, `max health`, `retaliate`. A type filter is an object: `{ "value": "allied units", "args": { "unitType": "plant" } }`. The written number is multiplied by that value (`power: 1` + `cards in hand` → +1 per card).
 
 ## Examples
 

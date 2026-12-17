@@ -276,7 +276,7 @@ export const npcs: Record<string, Npc> = {
     },
     gender: CharacterGender.Female,
     school: SchoolName.Academy,
-    favoriteColors: [CardColor.Black],
+    favoriteColors: [CardColor.Red],
     bio: `Elsa Falkenstein attends the Academy the way other young nobles take the waters: as an occupation, not a necessity. She expects, in due course, to inherit the family estate, and she has never been required to work, nor even to succeed. Twenty-four and already practiced in disdain, she carries herself as if the rooms she enters were slightly beneath her. The haughtiness is not entirely a pose. She grew up alone in a house that offered rank instead of affection, and she learned early that pride could pass for armor. Beneath it, however, she is lonely in a way she cannot name. She would like friends—true ones, not courtiers—but she has never been taught how to ask, and her manner drives away the very people she secretly hopes will stay. Those who endure the frost may find, at last, a young woman who has spent her life waiting to be wanted, and who still does not know how to begin.`,
     age: 24,
     favoritePlaces: {
@@ -399,7 +399,7 @@ export const npcs: Record<string, Npc> = {
     },
     gender: CharacterGender.Female,
     school: SchoolName.Academy,
-    favoriteColors: [CardColor.Red],
+    favoriteColors: [CardColor.Black],
     bio: `Vaiana Chen grew up among ledgers and cargo, the daughter of merchants who recognized a rarer talent than trade and refused to let it go unused. She did not want to study magic. She was pushed into it by parents who saw her gifts more clearly than she wished to, and who treated genius as an obligation. At twenty-two she remains what she has always been: a prodigy without appetite, capable of work that startles her teachers and unwilling, most days, to be startled herself. Games interest her more than glory; she has a tomboy's ease with contests, dirt, and dare, and she would rather win a wager than a prize. She is introverted but not shy. Silence, for her, is a preference, not a fear, and she will not be walked over by anyone who mistakes her quiet for compliance. Those who try find a young woman who can be pushed into a school, but not, it seems, into caring.`,
     age: 22,
     favoritePlaces: {

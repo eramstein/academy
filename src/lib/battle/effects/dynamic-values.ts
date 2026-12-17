@@ -9,6 +9,7 @@ export enum DynamicValue {
   Buildings = 'buildings',
   UnitsWithStatus = 'units with status',
   EnergyCounters = 'energy counters',
+  RageCounters = 'rage counters',
   Turns = 'turns',
   CardsInHand = 'cards in hand',
   Allies = 'allied units',
@@ -97,6 +98,9 @@ export const DynamicValues: Record<DynamicValue, (ctx: DynamicValueContext) => n
     return bs.units
       .filter((u) => u.ownerPlayerId === playerId)
       .reduce((acc, u) => acc + (u.counters.energy || 0), 0);
+  },
+  [DynamicValue.RageCounters]: () => {
+    return bs.units.reduce((acc, u) => acc + (u.counters.rage || 0), 0);
   },
   [DynamicValue.Turns]: () => {
     return Math.ceil(bs.turn / 2);
