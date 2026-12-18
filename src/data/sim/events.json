@@ -12762,11 +12762,3872 @@
           }
         ],
         "title": "Settling the wager",
-        "emotion": "neutral"
+        "emotion": "neutral",
+        "effects": [
+          {
+            "effect": {
+              "type": "add_story_tag",
+              "parameters": {
+                "tag": "farid_practice_match"
+              }
+            }
+          }
+        ]
       }
     },
     "characterArc": "farid",
     "emotion": "proud"
+  },
+  {
+    "key": "farid_funeral_committee",
+    "title": "The Funeral Committee",
+    "invitationText": "Farid is sorting his Hordes cards into two peculiar little piles.",
+    "text": "Farid beckons you over to his table. Before him is a selection of red cards, which he has divided into two piles of very unequal size.\n\n\"These,\" he says, indicating the larger pile, \"are going to die. These others are going to be exceedingly upset about it.\"\n\nHe explains that several of his creatures have the ability to grow temporarily stronger whenever one of their comrades dies. If enough creatures perish during the same turn, the survivors could deliver a truly devastating attack. Farid has named his new deck _The Funeral Committee_.\n\n\"The only difficulty, at present, is that I occasionally find myself without a committee.\"\n\n{{proposal}}\n\nFarid spreads the cards out between you. Judging by the number of creatures he intends to lose, a certain amount of thought will have to go into the proceedings.",
+    "passages": {
+      "proposal": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_favor_owed",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "\"Remember that little wager of ours? Well, I've found a use for my favor. I need a second pair of eyes before I try this against someone. Help me sort out the deck and we'll call it even.\""
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_wager_won",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "\"I thought I might consult the distinguished gentleman who cost me a hundred gold. You have apparently got some good ideas, and I'd like a few of them working in my interests for a change.\""
+          }
+        ],
+        "fallback": "\"I could do with a second opinion before I take this into a match. It's amazing how much more ingenious a plan seems when there's nobody around to ask awkward questions.\""
+      }
+    },
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 3
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "periods": ["afternoon", "evening"]
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_known_trait",
+          "parameters": {
+            "characterKey": "farid",
+            "title": "High-risk combinations",
+            "description": "He particularly enjoys red decks and elaborate, high-risk combinations that can produce spectacular victories."
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "farid_memory_funeral_committee",
+            "type": "memory",
+            "text": "\"Do you remember the Funeral Committee?\" Farid asks, smiling. \"I still think that was a splendid name for a deck. Most people neglect that important part of deck building. Quite apart from what the cards actually do, you ought to have something suitably impressive to announce when you win.\"",
+            "knownByNpcKeys": ["farid"]
+          }
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Let's work out who needs to survive.",
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_favor_owed",
+              "value": 1
+            }
+          }
+        ],
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You suggest separating the creatures purely intended as sacrifices from those he actually wants to attack with. Farid starts rearranging his cards, selecting a few sturdier enrage creatures to keep on the board while you identify the more expendable ones.\n\n\"Yes, that would give us a second creature capable of doing something with all that rage.\" He removes a card from the pile, studies it regretfully, and puts it aside. \"A shame. I was particularly looking forward to its death.\"\n\nOnce you're satisfied with the new selection, Farid pulls out his spare cards and offers you one in thanks."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_favor_owed",
+              "amount": -1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Let's work out who needs to survive.",
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_favor_owed",
+              "value": -1
+            }
+          }
+        ],
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You suggest separating the creatures purely intended as sacrifices from those he actually wants to attack with. Farid starts rearranging his cards, selecting a few sturdier enrage creatures to keep on the board while you identify the more expendable ones.\n\n\"Yes, that would give us a second creature capable of doing something with all that rage.\" He removes a card from the pile, studies it regretfully, and puts it aside. \"A shame. I was particularly looking forward to its death.\"\n\nOnce you're satisfied with the new selection, Farid pulls out his spare cards and offers you one in thanks."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Why not make the opponent do some of the work?",
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_favor_owed",
+              "value": 1
+            }
+          }
+        ],
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You suggest using the opponent's strongest defenders to kill the weaker creatures. Send the expendable troops against those defenders first, let the retaliation do its work, then attack with the enraged survivors in a less heavily defended row.\n\nFarid looks from one pile to the other. He takes a moment to consider the idea, then breaks into a grin. \"Oh, I like that. We could even encourage him to put more defenders there. The more formidable his defenses, the more useful they become to us.\"\n\nThe two of you spend a little while exploring different attack sequences. By the time you're finished, Farid looks positively impatient to find someone to play against. He insists that you choose one of his spare cards before you go."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 2
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_favor_owed",
+              "amount": -1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_funeral_accomplice",
+              "type": "memory",
+              "text": "Farid chuckles. \"I've always liked your suggestion for the Funeral Committee, you know. There is something particularly satisfying about finding a use for somebody else's strongest cards.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Why not make the opponent do some of the work?",
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_favor_owed",
+              "value": -1
+            }
+          }
+        ],
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You suggest using the opponent's strongest defenders to kill the weaker creatures. Send the expendable troops against those defenders first, let the retaliation do its work, then attack with the enraged survivors in a less heavily defended row.\n\nFarid looks from one pile to the other. He takes a moment to consider the idea, then breaks into a grin. \"Oh, I like that. We could even encourage him to put more defenders there. The more formidable his defenses, the more useful they become to us.\"\n\nThe two of you spend a little while exploring different attack sequences. By the time you're finished, Farid looks positively impatient to find someone to play against. He insists that you choose one of his spare cards before you go."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 2
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_funeral_accomplice",
+              "type": "memory",
+              "text": "Farid chuckles. \"I've always liked your suggestion for the Funeral Committee, you know. There is something particularly satisfying about finding a use for somebody else's strongest cards.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "I have time to take a quick look.",
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_favor_owed",
+              "value": 1
+            }
+          }
+        ],
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You haven't got time to go through the entire deck, but you notice that a surprising number of Farid's would-be casualties are rather expensive creatures. At this rate, he may spend half the match assembling an army whose only function is to disappear.\n\n\"Yes, I suppose paying a fortune for the privilege of losing a creature is rather perverse,\" he concedes. Together, you find a couple of cheaper alternatives.\n\n\"That'll do nicely. Much appreciated, Antonio.\" He gathers the cards you have set aside and offers you a choice from his spares."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_favor_owed",
+              "amount": -1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "I have time to take a quick look.",
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_favor_owed",
+              "value": -1
+            }
+          }
+        ],
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You haven't got time to go through the entire deck, but you notice that a surprising number of Farid's would-be casualties are rather expensive creatures. At this rate, he may spend half the match assembling an army whose only function is to disappear.\n\n\"Yes, I suppose paying a fortune for the privilege of losing a creature is rather perverse,\" he concedes. Together, you find a couple of cheaper alternatives.\n\n\"That'll do nicely. Much appreciated, Antonio.\" He gathers the cards you have set aside and offers you a choice from his spares."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Not right now, I'm afraid.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"Fair enough,\" says Farid, gathering up his cards. \"I'll find another accomplice.\"\n\nHe returns to considering the merits of one particular creature, muttering something about a very promising life expectancy of approximately one turn."
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "farid",
+    "place": "cafeteria"
+  },
+  {
+    "key": "farid_last_rites_please",
+    "title": "Last Rites, Please",
+    "invitationText": "Farid is looking for an opponent to try out his new red deck.",
+    "text": "Farid is waiting at one of the practice tables, shuffling his cards. He gestures towards the empty seat opposite him.\n\n{{introduction}}\n\n\"There is a particular combination I'd very much like to try. I'd explain how it works, but then you'd spend the entire match preventing me from doing it.\"\n\nHe considers this for a moment, then smiles. \"Actually, I rather hope you do.\"",
+    "passages": {
+      "introduction": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_funeral_committee",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "\"Fibonacci! The Funeral Committee is ready to begin its deliberations. Would you care to attend?\""
+          }
+        ],
+        "fallback": "\"I've been experimenting with enrage. The idea is to lose a considerable number of creatures and make a few surviving ones very, very angry.\" He taps his deck. \"I call it the Funeral Committee.\""
+      }
+    },
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 6
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Let the proceedings commence.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You take your seat and get out your deck. Farid wishes you a good match with genuine enthusiasm."
+            }
+          },
+          {
+            "type": "start_match",
+            "parameters": {
+              "opponentKey": "farid"
+            }
+          }
+        ],
+        "nextNode": "post_match"
+      },
+      {
+        "text": "Maybe another time.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"A pity. I've got a rather splendid collection of doomed creatures waiting to make their acquaintance with yours.\"\n\nFarid gathers his deck and looks around for another opponent."
+            }
+          }
+        ]
+      }
+    ],
+    "nodes": {
+      "post_match": {
+        "text": "{{matchReaction}}\n\nFarid leaves his cards on the table and picks through a few of them. \"I've been thinking about the timing of the whole thing. I wonder if I could have arranged the attacks differently. Have you got a minute?\"",
+        "passages": {
+          "matchReaction": {
+            "variants": [
+              {
+                "triggers": [
+                  {
+                    "triggerType": "last_match_won",
+                    "parameters": {}
+                  }
+                ],
+                "text": "Farid looks at the board and exhales through his nose. \"Well played, Fibonacci. I had a magnificent turn planned at one point. You were rather inconsiderate about it.\"\n\nHe grins as he shakes your hand."
+              },
+              {
+                "triggers": [
+                  {
+                    "triggerType": "last_match_lost",
+                    "parameters": {}
+                  }
+                ],
+                "text": "Farid sits back, looking extremely pleased with himself. \"Now, wasn't that a most enjoyable match?\" He glances at you. \"From my seat, certainly.\"\n\nHe shakes your hand and begins gathering the cards."
+              }
+            ],
+            "fallback": "Farid surveys the board thoughtfully. \"An intriguing little experiment. Not quite what I had planned, but all the more interesting for it.\""
+          }
+        },
+        "effects": [
+          {
+            "effect": {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "farid",
+                "relationParameter": "rivalry",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_story_tag",
+              "parameters": {
+                "tag": "farid_practice_match"
+              }
+            }
+          }
+        ],
+        "optionTemplates": [
+          {
+            "text": "Let's go over the match.",
+            "effects": [
+              {
+                "type": "narrate",
+                "parameters": {
+                  "text": "The two of you reconstruct a few positions from the match. You work out that the important part isn't merely how many of Farid's creatures die, but how many of the survivors still have an attack available when the enrage bonuses kick in. Losing three creatures is of remarkably little use if the rather angry fellow they leave behind has already attacked.\n\nFarid takes out two of his cheap units and rearranges them on the table. \"So if I make these two attack first, I might get another death out of the exchange before this one does anything. Oh, that's lovely.\"\n\nYou spend a little longer discussing the possibilities, and come away with a much better understanding of red essence interactions yourself."
+                }
+              },
+              {
+                "type": "change_relation",
+                "parameters": {
+                  "characterKey": "farid",
+                  "relationParameter": "respect",
+                  "amount": 1
+                }
+              },
+              {
+                "type": "add_story_tag",
+                "parameters": {
+                  "tag": "farid_deck_building",
+                  "amount": 1
+                }
+              },
+              {
+                "type": "add_story_tag",
+                "parameters": {
+                  "tag": "farid_helped_enrage_timing"
+                }
+              },
+              {
+                "type": "teach_color",
+                "parameters": {
+                  "color": "red",
+                  "amount": 10
+                }
+              },
+              {
+                "type": "add_chat_topic",
+                "parameters": {
+                  "key": "farid_memory_last_rites",
+                  "type": "memory",
+                  "text": "\"You know what I appreciated about our little Funeral Committee experiment?\" Farid asks. \"We ended up spending nearly as much time going over the match as we did playing it. There are opponents who simply pack up their cards and leave. Rather a waste of an interesting match, if you ask me.\"",
+                  "knownByNpcKeys": ["farid"]
+                }
+              }
+            ]
+          },
+          {
+            "text": "Let's leave the dead in peace for today.",
+            "effects": [
+              {
+                "type": "narrate",
+                "parameters": {
+                  "text": "Farid laughs. \"Very well. They've served their purpose.\"\n\nHe puts his cards away, promises you a rematch and asks what you make of the name of the deck. Apparently, this is a matter of almost equal importance to its performance."
+                }
+              },
+              {
+                "type": "change_relation",
+                "parameters": {
+                  "characterKey": "farid",
+                  "relationParameter": "friendship",
+                  "amount": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "characterArc": "farid"
+  },
+  {
+    "key": "farid_ball_game",
+    "text": "Molly and a handful of students have laid out a makeshift playing field on the Academy grounds, using their satchels to mark out two goals. The game is proceeding with considerable enthusiasm, if without much discernible organization. Wherever the ball goes, nearly everybody follows.\n\n\"Look at that,\" Farid remarks as you approach him. \"They've got the entire left side of the field to themselves, and not one of them is using it.\"\n\nMolly, who has just emerged from a rather crowded dispute over possession of the ball, overhears him. \"You're right! Will you play on that side for us?\"\n\nFarid considers the invitation for approximately half a second before taking off his jacket. \"Certainly. Antonio, are you joining us? Or would you prefer to be on the losing side?\"\n\n\"Or you could just watch,\" Molly adds, laughing.",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 5
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Join Farid and Molly's team.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid's idea works rather well. By spreading out and passing the ball between you, you manage to draw most of the opposing team to one side of the field. Farid sends a neat pass into the open space, and Molly races after it to score.\n\nUnfortunately, a few minutes later, Farid discovers the principal difference between Hordes and this particular game: his own units do not require him to accompany them when they move.\n\n\"Molly!\" he calls, bent forward with his hands on his knees. \"I think we ought to consolidate our position for a moment.\"\n\n\"All right!\" she replies cheerfully, running past him. \"Come on, then!\"\n\nYou're still laughing when you set off after her. By the end of the game, even Molly is red-faced, although she's still got enough energy to run after the ball one last time. Farid accepts a drink of water, then begins explaining an alternative arrangement of the team that he would like to try next time."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "molly",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "level_attribute",
+            "parameters": {
+              "attribute": "vitality",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_ball_game_teammates",
+              "type": "memory",
+              "text": "\"We weren't half bad at that ball game, you know,\" Farid says. \"Molly's an excellent teammate. I did have some difficulty persuading her that pausing to breathe was a legitimate tactical maneuver.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "molly_memory_farid_ball_game",
+              "type": "memory",
+              "text": "Molly grins. \"It was quite fun playing ball with you and Farid. He had some really good ideas! I don't think he expected us to run quite as much, though.\"",
+              "knownByNpcKeys": ["molly"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Play on the opposing team.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid wastes no time putting his theory into practice. Having heard his advice from the sidelines, however, you make a point of covering the open space he is so keen to exploit. He spots what you're doing and changes his approach, calling for Molly to send the ball back across the field instead. It turns out to be a rather lively contest.\n\nTowards the end of the game, you find Farid guarding you with considerably more determination than breath left in his lungs.\n\n\"Fibonacci,\" he manages, \"I have always admired your persistence. Today, somewhat less so.\"\n\nYou manage to get past him, although Molly intercepts the ball shortly afterwards. When the game ends, Farid comes over to shake your hand. He's still catching his breath, but there's a broad grin on his face.\n\n\"That was good fun. Give me a few weeks to get used to this business of running and we'll do it again.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "rivalry",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "level_attribute",
+            "parameters": {
+              "attribute": "vitality",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_ball_game_opponents",
+              "type": "memory",
+              "text": "\"I rather enjoyed playing against you on the field,\" Farid remarks. \"Next time, I'd appreciate it if you restricted yourself to anticipating my brilliant tactics and refrained from actually making me chase you.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Stay on the sidelines and provide expert commentary.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You appoint yourself the official commentator. Farid's decision to spread his team out is announced as a brilliant development in the history of the game, and his first successful pass receives a suitably enthusiastic reception.\n\nA little later, as he stops to catch his breath, you inform the spectators that Farid's forces are making a strategic withdrawal. Farid raises a finger in your direction.\n\n\"A temporary regrouping, if you please.\"\n\nMolly doubles over laughing before remembering that she's supposed to be chasing the ball. When the game is over, Farid comes to sit beside you, looking rather pleased with his afternoon.\n\n\"I'd forgotten how much fun this is,\" he says. \"Although I do reserve the right to review your account of the proceedings.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_ball_game_commentary",
+              "type": "memory",
+              "text": "Farid gives you an amused look. \"If we ever hold another ball game, I think we ought to employ you as commentator again. With one important proviso: I get to approve the terminology whenever I need a rest.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      }
+    ],
+    "title": "The Athletic Application of Strategic Theory",
+    "invitationText": "Molly is organizing a ball game, and Farid is offering some advice from the sidelines.",
+    "characterArc": "farid",
+    "place": "academy-courtyard",
+    "image": "farid_ball_game.jpg",
+    "imageSize": "large"
+  },
+  {
+    "key": "farid_an_excellent_idea",
+    "title": "An Excellent Idea, Followed by Another",
+    "invitationText": "Farid is working on a rather ambitious collection of card designs.",
+    "text": "You find Farid hunched over the workbench, surrounded by cards and several sheets of paper. He is drawing a little arrow between two creatures when he notices you.\n\n\"Antonio! Look at this. If our opponent puts three creatures in this row, and we manage to draw these two cards before the fifth turn, we can do something quite extraordinary.\"\n\nYou look over the other sheets. There are several entirely different decks in various stages of conception, two of which appear to have acquired names before acquiring cards.\n\n\"What I'd really like,\" Farid explains, \"is to build a deck that leaves my opponent with absolutely no idea what's going to happen next.\"\n\n{{observation}}\n\nHe pulls out a chair for you and hands you a pencil. \"Come on. Think of something ridiculous. We'll worry about making it work afterwards.\"",
+    "passages": {
+      "observation": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "character_present",
+                "parameters": {
+                  "characterKey": "emma"
+                }
+              }
+            ],
+            "text": "\"Well,\" Emma remarks, glancing at the papers as she passes, \"at least your opponent won't be alone in that predicament.\"\n\nFarid laughs. \"Precisely! It's an advantage I intend to exploit.\""
+          }
+        ],
+        "fallback": "Farid surveys the bewildering assortment of diagrams. \"Admittedly, at this stage, neither do I.\""
+      }
+    },
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 8
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "afternoon"
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "What if you didn't know which creatures you were going to summon?",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You suggest a deck that summons creatures at random, leaving both players to discover what appears on the board. The challenge would be to find a useful role for whatever turns up.\n\nFarid puts down his pencil. \"Oh, that's interesting. We could have cards that make good use of a strong creature, and others that benefit from losing a weak one. Even the disappointing summons might be worth something.\"\n\nSoon, the two of you have produced an entirely new sheet of diagrams. Farid offers you one of his spare cards in thanks, still halfway through explaining another variation on your idea."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "level_crafting_skill",
+            "parameters": {
+              "skill": "inspiration",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_unexpected_summons",
+              "type": "memory",
+              "text": "\"I rather liked that afternoon we spent discussing random summons,\" Farid says. \"There is something delightful about the idea of playing a card and being every bit as curious as your opponent to see what it does.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Why would your opponent put all his creatures in that row?",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid explains that the resulting attack would be devastating, which isn't quite an answer to your question. You suggest testing that particular interaction with just one enemy creature first. If it works, they can worry about the more elaborate version afterwards.\n\nHe stares at the diagram for a moment, then crosses out several arrows. \"Actually, if we threaten this row as well, he might have a very good reason to move another creature over here.\"\n\nYou spend a little while working out ways in which the combination might arise naturally during a match. Farid is sufficiently pleased with the result to offer you a card from his spares."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 2
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "level_crafting_skill",
+            "parameters": {
+              "skill": "inspiration",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "I think this one should be called _The Grand Conspiracy of the Third Row_.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid considers the title with admirable seriousness. \"The Grand Conspiracy of the Third Row,\" he repeats, writing it at the top of the page. \"Yes. That gives the whole thing rather more dignity than it deserves.\"\n\nHe shows you another design that could also benefit from a name. You spend a pleasant few minutes naming decks that, at least for the moment, neither of you has the faintest idea how to build."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_grand_conspiracy",
+              "type": "memory",
+              "text": "Farid chuckles. \"I've still got a sheet of paper with the words 'The Grand Conspiracy of the Third Row' written on it. Whatever becomes of the deck, Antonio, I maintain that we did some excellent work on the title.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_memory_grand_conspiracy"
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "farid",
+    "emotion": "happy"
+  },
+  {
+    "key": "farid_saturday_handicap",
+    "title": "The Saturday Handicap",
+    "invitationText": "Farid is doing some exercises on the Academy grounds.",
+    "text": "You encounter Farid on the Academy grounds, just as he finishes a short run. He looks rather pleased with himself, although he takes a moment to catch his breath before greeting you.\n\n{{introduction}}\n\nHe has, naturally, devised a system of points for running around the Academy grounds. One point for each lap, an additional point for reaching the gate before one's opponent, and a handicap to be determined according to the players' respective abilities.\n\n\"Although I've just realized that the person with the longer stride has a rather considerable advantage. I'll have to give that some thought.\"\n\nFarid takes a drink of water and looks at you with a smile. \"Actually, would you care to join me on Saturday mornings? We could make a regular thing of it. I find this considerably more entertaining when there's somebody else about.\"",
+    "passages": {
+      "introduction": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_ball_game",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "\"That little ball game with Molly was something of a revelation. It's difficult to implement a sound strategic plan when you can no longer breathe. I intend to correct that particular deficiency.\""
+          }
+        ],
+        "fallback": "\"I've been spending rather too much time sitting in front of Hordes boards. It's getting to the point where walking up the library stairs constitutes a significant athletic achievement.\""
+      }
+    },
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 7
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "evening"
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "All right. Saturday mornings it is!",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"Splendid!\" Farid says, offering you his hand. \"There'll be no need to drag ourselves out of bed quite as early as Molly does, thank goodness.\"\n\nHe suggests meeting on the Academy grounds and leaving themselves enough time for a decent breakfast afterwards. The finer points of his scoring system can, apparently, wait until Saturday."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 2
+            }
+          },
+          {
+            "type": "schedule_activity",
+            "parameters": {
+              "activity": {
+                "type": "sports",
+                "participants": ["player", "farid"],
+                "placeKey": "academy-courtyard"
+              },
+              "schedule": {
+                "date": {
+                  "dayOfWeek": 6,
+                  "period": "morning"
+                },
+                "recurrence": {
+                  "daysOfWeek": [6],
+                  "period": "morning"
+                }
+              }
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_saturday_agreement",
+              "type": "memory",
+              "text": "\"I'm rather glad you agreed to train with me, Antonio,\" Farid says. \"It's nice having something to look forward to that doesn't involve sitting across a Hordes board. Although I make no promises about not discussing Hordes while we run.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "I can't commit to every Saturday, but I'll join you today.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid is quite happy to have your company. You set off together and spend a little while running around the Academy grounds, experimenting with his rather elaborate scoring system. It becomes increasingly difficult to keep track of the points while also keeping track of the conversation.\n\nBy the last lap, Farid has abandoned the arithmetic altogether. You slow down and walk back together, discussing a few of the more amusing things that have happened in class.\n\n\"Much more enjoyable than doing that on my own,\" he remarks. He offers you one of his spare Hordes cards in thanks for the company."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_training_once",
+              "type": "memory",
+              "text": "\"Remember when we went running together?\" Farid asks. \"We had an excellent little scoring system, right up until we got distracted by the conversation. I suspect that was the better part of the exercise anyway.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Thanks, but I've got other plans.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"Fair enough. I'll have to find another means of providing myself with opposition.\"\n\nFarid gives you a friendly wave and sets off in the direction of the Academy gate."
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "farid",
+    "place": "academy-courtyard"
+  },
+  {
+    "key": "farid_a_new_direction",
+    "title": "A New Direction",
+    "invitationText": "Farid is examining a new collection of Hordes cards at one of the cafeteria tables.",
+    "text": "You find Farid sitting at a table in the cafeteria, sorting through a collection of rather unfamiliar cards.\n\n{{previousDeck}}\n\nHis latest interest is in cards that summon random creatures. If everything goes well, he explains, he could find himself with a rather formidable army for a modest expenditure of mana. If everything goes badly, he could find himself with three creatures of very little conceivable use.\n\n\"The wonderful thing about it,\" he says, \"is that my opponent can study my deck beforehand and still have no idea what he'll be facing.\"\n\nHe has christened the deck _The Uninvited Guests_. The difficulty, as he sees it, isn't so much the uncertainty of the summons as finding something interesting to do with them. He pushes a handful of cards towards you.\n\n\"What do you reckon? I need more ways of getting the whole thing started, and preferably something to keep me alive until it becomes entertaining.\"",
+    "passages": {
+      "previousDeck": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_funeral_committee",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "Noticing your interest, Farid grins. \"Ah, the Funeral Committee? A most educational experiment. I've put it aside for the moment. Something rather interesting has occurred to me in the meantime.\""
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_last_rites_please",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "Noticing your interest, Farid grins. \"Ah, the Funeral Committee? A most educational experiment. I've put it aside for the moment. Something rather interesting has occurred to me in the meantime.\""
+          }
+        ],
+        "fallback": "\"I've been experimenting with enrage decks for the past few days,\" Farid explains. \"Very interesting, but I've stumbled upon something I find even more promising.\""
+      }
+    },
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 14
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Keep a few cards that are useful regardless of what you summon.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You suggest including a few inexpensive creatures and direct damage cards that can help Farid hold a row or deal with an immediate threat, whatever his summons happen to produce.\n\nFarid looks through his cards again. Several of his more extravagant combinations require a particular type of creature to appear, and he reluctantly sets a few of those cards aside.\n\n\"Yes, I see what you're getting at. I want to be surprised by what I summon, not by the fact that I haven't survived long enough to summon it.\"\n\nTogether, you work out a more flexible selection of cards. Farid is quite pleased with the result and offers you a choice from his spares."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 2
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Why not invite the Funeral Committee to the party?",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You suggest bringing some of the enrage creatures into his new deck. A particularly powerful summon could form the basis of an offensive. Less impressive creatures, on the other hand, could be sacrificed to fuel an entirely different attack.\n\nFarid stops sorting his cards. \"Wait. So a disappointing summon might actually be the better result, depending on what I've already played?\"\n\nHe pulls out a handful of cards from his old deck. Within minutes, he's imagining a match in which his opponent is faced with the rather unpleasant decision of whether or not to kill the creatures that have appeared.\n\n\"Oh, this is going to be fun. I look forward to seeing how you get yourself out of it.\"\n\nHe offers you one of his spare cards, apparently quite happy to contribute to the strength of his future opponent."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "rivalry",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_uninvited_funeral",
+              "type": "memory",
+              "text": "\"I rather liked your idea of combining summoning and enrage,\" Farid remarks. \"There is something delightful about being sincerely pleased to summon a thoroughly mediocre creature.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "I hope you've given your guests suitably distinguished names.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid takes the suggestion entirely seriously. He produces an illustration of a particularly unimpressive little goblin and introduces him to you as His Excellency the Ambassador.\n\n\"If he happens to turn up at a crucial moment,\" Farid explains, \"I shall at least be able to give him a warm welcome.\"\n\nYou spend a while discussing some of the other guests Farid might find himself entertaining. By the time you leave, the deck has acquired considerably more personality, if not necessarily more power."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_uninvited_ambassador",
+              "type": "memory",
+              "text": "\"I've been thinking about His Excellency the Ambassador,\" Farid tells you. \"A splendid title for a creature whose arrival is unlikely to improve anybody's situation.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "farid",
+    "place": "cafeteria"
+  },
+  {
+    "key": "farid_fifty_matches_apparently",
+    "title": "Fifty Matches, Apparently",
+    "invitationText": "Farid is explaining the merits of his latest deck to Emma.",
+    "text": "\"...and then, entirely by chance, I summon precisely the creature I need. My unfortunate opponent has just spent the preceding turn preparing for something completely different. You should have seen his face!\"\n\nFarid is recounting a particularly memorable victory with _The Uninvited Guests_, his new summoning deck. Emma listens with genuine interest.\n\n\"And how often does that happen?\"\n\n\"Well, it happened on that particular occasion.\"\n\n\"Yes, Farid. I gathered that.\"\n\nHe laughs and shows her the cards in question. Emma suggests trying a series of different summoning outcomes and making a note of how many produce a reasonable position.\n\n\"Fifty ought to give us some idea.\"\n\n\"Fifty matches?\"\n\n\"Fifty summons. I do have other things to do.\"\n\nFarid is quite willing to test the deck, although he would rather discover what can be done with an awkward summon than simply count it as a failure. Emma concedes that this is a perfectly reasonable observation. They look at you, apparently hoping for a third opinion.",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 16
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "move",
+          "parameters": {
+            "placeKey": "library",
+            "characterKeys": ["emma"]
+          }
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Let's try several different summons and see what we can do with each.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You arrange a few representative board positions and test the possible summons against them. Emma makes a note of which outcomes leave Farid in a promising position, while you and Farid consider alternative uses for the less fortunate results.\n\nAt one point, Emma is about to mark a particularly feeble creature as a failure when Farid points out that it could occupy a vacant row and give him time to deal with a more dangerous unit elsewhere.\n\n\"Ah, yes,\" Emma says, reconsidering the position. \"That might actually work. Provided you've got something worthwhile to do with the extra turn.\"\n\nTogether, you identify a handful of cards that could help in several of these situations. Farid is delighted to discover that some of his apparently disappointing summons are worth considerably more than he had thought.\n\nEmma looks over her notes. \"Well. Your deck is still quite ridiculous, but I must admit it's rather more interesting than I expected.\"\n\nFarid beams. \"I'll take that as a compliment.\"\n\n\"It was intended as one.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "emma",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_helped_summoning_tests"
+            }
+          },
+          {
+            "type": "teach_color",
+            "parameters": {
+              "color": "red",
+              "amount": 10
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_summoning_experiment",
+              "type": "memory",
+              "text": "\"Do you remember that little experiment with Emma?\" Farid asks. \"I'm particularly fond of the moment when one of my thoroughly unremarkable creatures earned a revision in her notes.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "emma_memory_farid_summoning_tests",
+              "type": "memory",
+              "text": "Emma smiles. \"I rather enjoyed testing Farid's summoning deck with you. He has an admirable ability to look at an unfortunate position and see an opportunity. The challenge, of course, is persuading him to prepare for the unfortunate positions in the first place.\"",
+              "knownByNpcKeys": ["emma"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Why don't we test it in a real match?",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"An excellent suggestion!\" Farid declares, gathering up his cards.\n\nEmma closes her notebook. \"Very well. I'll watch. But I insist on hearing about the ideas that don't work as well as the ones that do.\"\n\nThe three of you settle at a practice table, and Farid shuffles his deck with considerable enthusiasm."
+            }
+          },
+          {
+            "type": "start_match",
+            "parameters": {
+              "opponentKey": "farid",
+              "opponentDeckKey": "the_uninvited_guests"
+            }
+          }
+        ],
+        "nextNode": "post_match"
+      },
+      {
+        "text": "I'll leave you two to it.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Emma nods and resumes examining the cards.\n\n\"Now, Farid, suppose you summon something completely useless.\"\n\n\"Surely you mean something whose usefulness we have yet to discover?\"\n\nYou leave them to their discussion. They should be quite capable of keeping each other occupied for the rest of the afternoon."
+            }
+          }
+        ]
+      }
+    ],
+    "nodes": {
+      "post_match": {
+        "text": "After the match, Emma asks Farid to reconstruct a position in which a random summon might make a considerable difference. The three of you consider what he could do if the creature that appeared were nothing like the one he wanted.\n\nYou suggest that even a weak creature could be useful in an undefended row, buying time for Farid to prepare an attack somewhere else. Farid considers the idea, then begins moving cards around the table.\n\n\"Yes! And instead of wasting resources trying to rescue it, I could concentrate everything on the attack on this side.\"\n\nEmma studies the resulting position and adds a few lines to her notes. \"That's actually quite a good answer to my original question. It's not merely a matter of what you summon, but how many useful decisions you're still able to make afterwards.\"\n\nThe discussion continues for a little while. By the time you part company, you have a much better understanding of how to exploit the unpredictable nature of red magic.",
+        "effects": [
+          {
+            "effect": {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "farid",
+                "relationParameter": "rivalry",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "farid",
+                "relationParameter": "respect",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_story_tag",
+              "parameters": {
+                "tag": "farid_deck_building",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_story_tag",
+              "parameters": {
+                "tag": "farid_helped_summoning_tests"
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "teach_color",
+              "parameters": {
+                "color": "red",
+                "amount": 10
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "farid_memory_summoning_match",
+                "type": "memory",
+                "text": "\"I liked going over the possibilities after our summoning match,\" Farid tells you. \"A creature doesn't necessarily have to be impressive to be useful. Of course, all else being equal, I'd still prefer it to be impressive.\"",
+                "knownByNpcKeys": ["farid"]
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_story_tag",
+              "parameters": {
+                "tag": "farid_practice_match"
+              }
+            }
+          }
+        ],
+        "optionTemplates": []
+      }
+    },
+    "characterArc": "farid",
+    "image": "farid_fifty_matches_apparently.jpg",
+    "place": "library",
+    "imageSize": "large"
+  },
+  {
+    "key": "farid_most_unnecessary_victory",
+    "title": "The Most Unnecessary Victory",
+    "invitationText": "Farid and Ousmane are organizing a rather unusual Hordes competition at the inn.",
+    "text": "You find Farid and Ousmane occupying one of the larger tables at the Royal Pigeon Inn. Several students have gathered around them, and Ousmane is holding a tankard with the solemnity of a magistrate presiding over a difficult case.\n\n\"Antonio!\" Farid calls. \"You've arrived just in time. I've instituted a prize for the most entertaining play of the evening.\"\n\n\"An important distinction,\" Ousmane explains. \"Victory alone is not considered sufficient. The committee wishes to be surprised, impressed, or, failing that, thoroughly amused.\"\n\n\"The committee being Ousmane,\" Farid adds. \"I have put up a hundred and fifty gold for any student who manages to satisfy his exacting criteria.\"\n\nFarid shows you his latest version of _The Uninvited Guests_. He is quite eager to see what the deck will produce under these rather agreeable circumstances.",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 19
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "evening"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "move",
+          "parameters": {
+            "placeKey": "royal-pigeon-inn",
+            "characterKeys": ["ousmane"]
+          }
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "I think your guests and I ought to become acquainted.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"By all means!\" Farid says, clearing a space for your cards.\n\nOusmane settles back to observe the match. \"Gentlemen, I remind you that an unnecessarily complicated victory is worth considerably more to this committee than a straightforward one.\""
+            }
+          },
+          {
+            "type": "start_match",
+            "parameters": {
+              "opponentKey": "farid",
+              "opponentDeckKey": "the_uninvited_guests"
+            }
+          }
+        ],
+        "nextNode": "post_match"
+      },
+      {
+        "text": "Let's see if we can come up with something worth demonstrating.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You and Farid arrange a few cards on the table and set about devising a particularly awkward position for his deck to deal with. You suggest keeping a few resources in reserve until he knows what his random summons have produced, leaving him free to choose a different course of action depending on the outcome.\n\nFarid works through the possibilities with growing enthusiasm. Before long, you've found several interesting ways of playing out the position. He gives you a choice from his spare cards in thanks.\n\nOusmane leans over to look at your arrangement. \"Now then, gentlemen. Is there anything in all this that merits the attention of the committee?\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          }
+        ],
+        "nextNode": "judging"
+      },
+      {
+        "text": "I think I'll just enjoy the spectacle.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You settle in with a drink and leave the more ambitious students to their cards. Ousmane maintains a thoroughly serious expression while Farid offers an increasingly elaborate account of what he hopes his next match will look like.\n\nIt turns into a very pleasant evening. Farid is particularly pleased whenever someone produces an idea he hadn't thought of himself, irrespective of how well it actually works."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          }
+        ]
+      }
+    ],
+    "nodes": {
+      "post_match": {
+        "text": "Farid is in excellent spirits as the two of you go over the match. You compare a few of the crucial decisions and consider how his response might have changed if one of his summons had produced a different creature.\n\nYou suggest that it might be worth keeping an inexpensive damage spell in reserve until he knows what has appeared. It could help him exploit a promising opening or deal with a threat his summons are ill-equipped to handle.\n\nFarid likes the idea and offers you one of his spare cards. Ousmane puts down his tankard and looks between you.\n\n\"Well, Antonio? Have you anything to submit to the committee?\"",
+        "effects": [
+          {
+            "effect": {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "farid",
+                "relationParameter": "rivalry",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "farid",
+                "relationParameter": "friendship",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_story_tag",
+              "parameters": {
+                "tag": "farid_deck_building",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "offer_card_gifts",
+              "parameters": {
+                "count": 3,
+                "poolKeys": ["farid", "base"]
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_story_tag",
+              "parameters": {
+                "tag": "farid_practice_match"
+              }
+            }
+          }
+        ],
+        "optionTemplates": [
+          {
+            "text": "Hear what the committee has to say.",
+            "nextNode": "judging"
+          }
+        ],
+        "emotion": "happy"
+      },
+      "judging": {
+        "text": "Ousmane folds his hands on the table. \"I shall consider a demonstration of some ingenuity. It needn't have won a match. Life is full of ingenious ideas that come to unfortunate ends.\"\n\nFarid makes an appreciative noise.",
+        "optionTemplates": [
+          {
+            "text": "Demonstrate an ingenious play for the committee.",
+            "attributeCheck": {
+              "attribute": "intelligence",
+              "difficulty": "medium",
+              "successEffects": [
+                {
+                  "type": "narrate",
+                  "parameters": {
+                    "text": "You arrange a few cards on the table and demonstrate a sequence of plays that turns an apparently unpromising position into a rather nasty surprise for the opponent.\n\nOusmane considers the position, then works through the sequence himself. Farid spots the final implication a moment before he does and bursts out laughing.\n\n\"Oh, that's beautiful. I wish I'd thought of that.\"\n\nOusmane raises his tankard. \"The committee has reached a decision. A most unnecessary victory indeed!\"\n\nFarid hands you a pouch of gold with a broad grin. He looks almost as pleased as if he'd come up with the idea himself."
+                  }
+                },
+                {
+                  "type": "add_gold",
+                  "parameters": {
+                    "amount": 150
+                  }
+                },
+                {
+                  "type": "add_chat_topic",
+                  "parameters": {
+                    "key": "farid_memory_unnecessary_victory_prize",
+                    "type": "memory",
+                    "text": "\"That little prize at the Royal Pigeon was money well spent,\" Farid tells you. \"Although I do find it rather inconvenient when somebody else comes up with the ideas I wish I'd had myself.\"",
+                    "knownByNpcKeys": ["farid"]
+                  }
+                },
+                {
+                  "type": "add_chat_topic",
+                  "parameters": {
+                    "key": "farid_lore_unnecessary_victory_prize",
+                    "type": "lore",
+                    "text": "\"I heard you won Farid's prize for the most entertaining Hordes play at the Royal Pigeon,\" your companion remarks, amused. \"Apparently, Ousmane took his duties as judge very seriously indeed.\"",
+                    "useOnlyOnce": true
+                  }
+                }
+              ],
+              "failureEffects": [
+                {
+                  "type": "narrate",
+                  "parameters": {
+                    "text": "You attempt to demonstrate your combination, but Ousmane points out a perfectly ordinary response from the opposing player that would bring the whole enterprise to a rather premature conclusion.\n\nFarid studies the position. \"Ah. That is inconvenient.\"\n\n\"An interesting idea nonetheless,\" Ousmane declares. \"I shall reserve judgment until somebody works out how to get past that little difficulty.\"\n\nFarid is already considering how the combination might be salvaged. There is still plenty to enjoy about the evening, even without the prize."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "text": "I'll leave the competition to the others.",
+            "effects": [
+              {
+                "type": "narrate",
+                "parameters": {
+                  "text": "\"A man of modest ambitions,\" Ousmane remarks approvingly.\n\nFarid laughs and orders another drink. The evening continues in much the same agreeable fashion."
+                }
+              }
+            ]
+          }
+        ],
+        "emotion": "happy"
+      }
+    },
+    "characterArc": "farid",
+    "emotion": "happy",
+    "place": "royal-pigeon-inn"
+  },
+  {
+    "key": "farid_highly_selective_curriculum",
+    "title": "A Highly Selective Curriculum",
+    "invitationText": "Farid is studying a rather eclectic selection of books in the library.",
+    "text": "You find Farid sitting at a library table with four open books and a growing collection of notes. He looks up as you approach and indicates the chair beside him.\n\n\"I came here to read a chapter on red essences. Somewhere along the way I became interested in the conditions under which a card can activate an ability, and that led me to another book. Three books later, here I am.\"\n\nHe shows you a particularly interesting passage and explains the sort of card he would like to create. He has discovered a few ways in which his idea might actually be feasible, although each seems to raise an entirely new question.\n\n\"I quite enjoy studying like this. The trouble with doing it alone is that I have nobody to tell me when an idea is particularly good or particularly stupid.\"\n\nFarid considers you for a moment. \"Are you free on Thursday evenings? We could study together regularly. No obligation to stick to the curriculum, of course. I think they make us do quite enough of that during the week.\"",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 16
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "evening"
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Thursday evenings sound good to me.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"Excellent!\" Farid says, looking genuinely pleased. \"We'll take turns bringing something interesting to work on. A card, an unusual crafting technique, a question we haven't managed to answer... whatever takes our fancy.\"\n\nHe glances at his collection of books. \"Although we may have to establish some sort of limit on the number of books we start reading before we finish the first one.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "schedule_activity",
+            "parameters": {
+              "activity": {
+                "type": "study",
+                "participants": ["player", "farid"],
+                "placeKey": "library"
+              },
+              "schedule": {
+                "date": {
+                  "dayOfWeek": 4,
+                  "period": "evening"
+                },
+                "recurrence": {
+                  "daysOfWeek": [4],
+                  "period": "evening"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "text": "I can't promise every Thursday, but let's study together now.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid readily agrees and moves a couple of books aside to make room for you.\n\nYou spend some time exploring the interaction between different red essence abilities. One of your ideas sends Farid back to an earlier chapter, where he discovers a detail he had previously overlooked. In return, he shows you a few particularly useful passages from his own reading.\n\nBy the time you finish, there are several promising ideas in his notes and considerably more questions than when you started.\n\n\"That was a productive evening,\" Farid says. He offers you one of his spare cards, which he thinks might be useful in your own experiments."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_selective_curriculum",
+              "type": "memory",
+              "text": "\"I rather enjoyed studying with you,\" Farid remarks. \"We began with one question and ended up with about seven. I've always thought that was a good indication of an interesting evening.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Thanks, but I'll have to pass.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"No problem. I suspect I'll still have plenty of questions should you ever change your mind.\"\n\nFarid returns to his books, pausing to make another note in the margin of his paper."
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "farid",
+    "emotion": "happy",
+    "place": "library"
+  },
+  {
+    "key": "farid_a_favor_freely_given",
+    "title": "A Favor Freely Given",
+    "invitationText": "Farid has something to discuss with you about your recent league match.",
+    "text": "Farid waves you over as you enter the cafeteria.\n\n\"I heard about your match, Antonio. Tough luck.\"\n\nHe asks you a few questions about how it went, listening with considerably more attention than you've come to expect from someone who is usually so eager to discuss his own matches.\n\n\"You know, I used to make a rather silly mistake whenever I found myself in a bad position. I'd devote all my resources to saving the row in which I was losing, as though my opponent would politely ignore everything else on the board.\"\n\nHe takes out a few cards and illustrates an alternative: threatening an undefended row could force the opponent to divert resources, while accepting the loss of a creature might allow you to make a more favorable exchange elsewhere.\n\n\"I've got a few spare cards that might be useful to you, actually. Would you like one?\"",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 14
+        }
+      },
+      {
+        "triggerType": "league_matches_lost",
+        "parameters": {
+          "count": 1
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "I'd appreciate your advice. Let's look at my deck.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You take out your deck, and the two of you spend a little while examining your options. Farid is particularly good at finding opportunities in positions where the obvious course of action seems to be defending yourself.\n\nHe suggests a few cards that might give you greater flexibility, then offers you a choice from his collection. You ask what he wants in exchange.\n\n\"Nothing.\" He looks at you with mild surprise. \"Is my reputation really quite that bad?\"\n\nHe smiles and pushes the cards towards you."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 2
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_freely_given",
+              "type": "memory",
+              "text": "\"You know, Antonio, I rather enjoyed going over your deck with you. It's a pleasant change to spend some time thinking about how to make somebody else's cards more dangerous. Although I may come to regret it next time we play.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "How about a rematch? I'd rather learn by playing against you.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid's face lights up. \"Now there's a proposition I can wholeheartedly endorse.\"\n\nHe insists that you choose one of his spare cards before your next match.\n\n\"Take something useful. I'd hate to hear that you lost because you didn't have a particular card. And if you beat me with it...\" He pauses, looking rather pleased at the prospect. \"Well, that would be quite funny, actually.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "rivalry",
+              "amount": 2
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_friendly_rematch",
+              "type": "memory",
+              "text": "Farid grins. \"I hope you're putting that card I gave you to good use, Fibonacci. Preferably against somebody else, but I understand that one can't always have everything one wants.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Thanks, Farid. I think I'll work it out on my own.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"Fair enough,\" Farid says, putting his cards away. \"Sometimes it's more satisfying to discover these things for yourself.\"\n\nHe offers you a smile. \"In any case, one lost match is hardly the end of the world. There are plenty more to look forward to.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "farid",
+    "place": "cafeteria"
+  },
+  {
+    "key": "farid_a_letter_with_a_familiar_seal",
+    "title": "A Letter with a Familiar Seal",
+    "invitationText": "Farid is studying a letter with unusual interest.",
+    "text": "You find Farid in the library, reading a notice from the Academy's administration.\n\n\"Ah, Antonio. It appears we're about to benefit from some illustrious company.\"\n\nHe hands you the notice. The Academy has arranged for a senior student from Farid's former school to spend a week here, sharing the institution's methods for deck construction, testing and competitive preparation.\n\n\"I know him rather well, actually. We used to train together.\"\n\nFarid leans back in his chair.\n\n\"Excellent player. Very disciplined. Give him a hundred cards and a week, and he'll tell you precisely which forty you ought to use. Give him another week and he'll tell you why the other sixty were a waste of your time.\"\n\nHe looks at the notice again.\n\n\"I wonder what he'd make of my decks these days.\"\n\nThere is something in his expression that suggests this is more than idle curiosity.",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 23
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "afternoon"
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "You should show him what you've been working on.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"Oh, I fully intend to.\"\n\nFarid's familiar grin returns.\n\n\"The difficulty will be deciding which deck to show him. I'd like to see that particular expression he makes when something happens that wasn't supposed to happen.\"\n\nHe folds the notice and slips it into his pocket.\n\n\"I believe I have some work to do.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          }
+        ]
+      },
+      {
+        "text": "Were you two friends?",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"Very good friends, for quite a long time.\"\n\nFarid is silent for a moment.\n\n\"We were both hoping to represent the school in the tournament. He was selected. I wasn't.\"\n\n\"Was he the better player?\" you ask.\n\n\"Possibly. On certain days, certainly. Though I would have appreciated being given a little more opportunity to establish the contrary.\"\n\nHe turns the letter over in his hands.\n\n\"We said a few things to each other afterwards. Some of them were even true. I left shortly thereafter, and we haven't spoken since.\"\n\nHe gives you a faint smile.\n\n\"The irritating thing is that I used to rather look forward to playing against him.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_known_trait",
+            "parameters": {
+              "characterKey": "farid",
+              "title": "Former training partner",
+              "description": "Farid once trained alongside the student who was selected for his former school's tournament team instead of him. Their friendship deteriorated shortly before Farid left the institution."
+            }
+          }
+        ]
+      },
+      {
+        "text": "Well, perhaps the visit will prove interesting.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"Yes,\" Farid replies, still looking at the notice. \"I suspect it will.\"\n\nHe seems content to be left to his thoughts, and you leave him to his reading."
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "farid",
+    "place": "library"
+  },
+  {
+    "key": "farid_something_rather_more_ambitious",
+    "title": "Something Rather More Ambitious",
+    "invitationText": "Farid is eager to show you his experiments with Arabian cards.",
+    "text": "Farid greets you with unusual enthusiasm and makes room for you at his workbench. Among the familiar red cards, you notice a considerable number of blue ones.\n\n\"Fibonacci! I've been experimenting with Arabian cards. I must confess I've developed a newfound appreciation for blue. Not that I've grown any fonder of predictability, mind you. Quite the opposite.\"\n\nHe arranges several cards on the table. His idea is to use random summons to create unexpected situations, then take advantage of them through blue's ability to manipulate the board and draw additional cards.\n\n\"Imagine summoning a magnificent creature in precisely the wrong row. Previously, I'd have had to accept that as one of life's little tragedies. Now, I might actually be able to do something about it.\"\n\nHe shows you several possible combinations, each leading to a different outcome depending on which creatures are summoned and what cards he subsequently draws.\n\n\"I'm calling it _The Ministry of Unforeseen Consequences_.\"\n\nJudging by the number of unfinished designs covering his workbench, the Ministry already has a substantial administrative backlog.",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 28
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Let's find some blue cards that make your summons more versatile.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You examine the possible summoning outcomes together. Rather than trying to find a different answer for every creature, you suggest looking for spells that can prove useful in several different situations.\n\nBoard manipulation could help redirect an unexpectedly powerful creature towards a vulnerable row, while additional card draw might provide the means to exploit a less impressive summon. You also consider how to develop both color thresholds without delaying Farid's aggressive openings too much.\n\nFarid enthusiastically revises his notes.\n\n\"Excellent. We're not making the deck more predictable. We're making its unpredictability more profitable. An important distinction!\"\n\nHe offers you a handful of moxes from his experimental supplies."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 2
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_resource",
+            "parameters": {
+              "resourceType": "moxes",
+              "amount": 5
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_unforeseen_consequences",
+              "type": "memory",
+              "text": "\"You know, Fibonacci, I used to consider blue a rather unnecessarily sensible color. I've since discovered that there's something immensely satisfying about creating a problem with red and solving it with blue.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Perhaps we should decide which of these ideas to prototype first.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid reluctantly agrees to limit himself to a single experiment. Together, you sort through his designs, comparing their potential, crafting requirements and the difficulties involved in actually putting the necessary cards into play.\n\nOne particularly extravagant concept catches your attention. It has several promising outcomes, requires comparatively few new cards and leaves sufficient room for further experimentation.\n\n\"Right. We'll start with that one,\" Farid declares, setting the other designs aside.\n\nHe looks at them for a moment.\n\n\"Of course, that doesn't mean I won't eventually make the others.\"\n\nPleased to have settled on something, he shares some of his crafting materials with you."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_resource",
+            "parameters": {
+              "resourceType": "moxes",
+              "amount": 5
+            }
+          }
+        ]
+      },
+      {
+        "text": "I look forward to seeing the Ministry in action.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"As do I! Preferably with an audience. It would be a terrible shame to discover a magnificent combination with nobody there to appreciate it.\"\n\nHe returns to his designs, humming cheerfully. Before you leave, you notice him reaching for yet another blank sheet of paper."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "farid",
+    "emotion": "happy",
+    "place": "academy-workshop"
+  },
+  {
+    "key": "farid_three_ways_to_make_an_entrance",
+    "title": "Three Ways to Make an Entrance",
+    "invitationText": "Farid has prepared three rather unconventional openings for his new deck.",
+    "text": "You find Farid arranging his Arabian cards into three distinct groups. He has finally assembled a playable version of _The Ministry of Unforeseen Consequences_ and is now considering how best to introduce it to the world.\n\n\"I have three possible openings. This one is quite powerful. This one is considerably more elegant, although it requires a somewhat cooperative opening hand. And this one...\"\n\nHe studies the third group of cards with evident affection.\n\n\"...is probably a mistake.\"\n\nYou ask why he hasn't removed it.\n\n\"Well, imagine if it works.\"\n\nWith the visit from his former school approaching, Farid is particularly keen to perfect his creation. He would like to demonstrate that his time at the Academy has been spent doing something more interesting than reproducing the methods he was taught elsewhere.\n\n\"I don't necessarily need him to think I'm a better player,\" Farid explains. \"I'd settle for making him put his cards down and ask me what on earth I've just done.\"",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 30
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Let's see what happens in an actual match.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"By all means! The Ministry is now accepting its first diplomatic visitors.\"\n\nFarid gathers his cards and shuffles his deck."
+            }
+          },
+          {
+            "type": "start_match",
+            "parameters": {
+              "opponentKey": "farid",
+              "opponentDeckKey": "the_ministry_of_unforeseen_consequences"
+            }
+          }
+        ],
+        "nextNode": "match_review"
+      },
+      {
+        "text": "Let's give your third opening a second possible ending.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Rather than persuading Farid to abandon his most extravagant opening, you investigate what he could do if its initial combination fails. Together, you look for an alternative card that could contribute to the intended sequence while remaining useful in other circumstances.\n\nThe exercise takes you in a somewhat unexpected direction. By combining a red effect with blue board manipulation, you discover another promising interaction that neither of you had originally considered.\n\nFarid examines the revised design with satisfaction.\n\n\"Marvellous. We've taken a perfectly unreasonable idea and given it a second opportunity to be unreasonable.\"\n\nHe offers you a card from his collection in appreciation."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 2
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "level_crafting_skill",
+            "parameters": {
+              "skill": "inspiration",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Have you considered making a formal announcement before playing?",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid is immediately receptive to the idea. The two of you spend a few minutes devising an appropriately grand introduction for his deck.\n\n\"'Ladies and gentlemen, the Ministry regrets to inform you that the situation is no longer under control.'\"\n\nHe considers this for a moment.\n\n\"Perhaps I should save that for the second turn.\"\n\nBy the time you leave, Farid has made considerably more progress on his opening speech than on his opening hand."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_ministry_announcement",
+              "type": "memory",
+              "text": "Farid greets you with unusual solemnity. \"The Ministry wishes to thank you for your continued support. Its activities remain largely experimental, and its commitment to winning should not be mistaken for a guarantee.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      }
+    ],
+    "nodes": {
+      "match_review": {
+        "text": "After the match, Farid invites you to go over a few of the situations that arose. You reconstruct one of the more interesting turns, examining what other opportunities might have presented themselves with a different sequence of plays.\n\nThe discussion gives you an idea for a more versatile combination. Farid reaches for his notebook, and what begins as a simple match review soon turns into an enthusiastic discussion about card design.\n\n\"You see, this is precisely what I enjoy about this deck. Even when I've finished playing a match, I can discover another way I might have played it.\"\n\nHe thanks you for the exercise and offers you a card from his collection.",
+        "effects": [
+          {
+            "effect": {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "farid",
+                "relationParameter": "rivalry",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "farid",
+                "relationParameter": "respect",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_story_tag",
+              "parameters": {
+                "tag": "farid_deck_building",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "level_crafting_skill",
+              "parameters": {
+                "skill": "inspiration",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "offer_card_gifts",
+              "parameters": {
+                "count": 3,
+                "poolKeys": ["farid", "base"]
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_story_tag",
+              "parameters": {
+                "tag": "farid_practice_match"
+              }
+            }
+          }
+        ],
+        "optionTemplates": []
+      }
+    },
+    "characterArc": "farid",
+    "emotion": "happy",
+    "place": "academy-workshop"
+  },
+  {
+    "key": "farid_an_extremely_distinguished_visitor",
+    "title": "An Extremely Distinguished Visitor",
+    "invitationText": "Farid is about to greet a visitor from his former school.",
+    "text": "The Academy's distinguished visitor has arrived. You accompany Farid across the courtyard, where he assures you that he intends to maintain an entirely professional attitude towards his former training partner.\n\n\"Farid!\"\n\nThe visitor greets him with a broad smile and a hearty embrace. Farid's preparations for a dignified handshake prove somewhat inadequate.\n\n\"Still terrorizing respectable Hordes players, I hope?\"\n\nIntroductions are made, and the visitor seems delighted to discover that you regularly play against Farid.\n\n\"Has he told you about the deck he built with nine different ways to win?\"\n\n\"An exceptionally versatile creation,\" Farid interjects.\n\n\"And eleven different ways to lose.\"\n\n\"Most of those were statistically insignificant.\"\n\nWithin minutes, the two are reminiscing about memorable matches, eccentric professors and a particularly successful practical joke involving their old instructor's collection of meticulously organized cards. Farid seems to have quite forgotten his determination to remain professionally indifferent.\n\nEventually, the visitor explains that he will be conducting a few informal sessions on deck evaluation and competitive preparation during his stay.\n\n\"You should come, Farid. I'm sure we could all benefit from hearing why my methods are fundamentally misguided.\"\n\n\"Well, if you insist.\"\n\nFarid catches himself smiling and makes a somewhat belated effort to look serious.",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 35
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "What was it like training together at your old school?",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "The visitor explains how they used to prepare for competitive matches together. He would spend hours studying possible openings and evaluating the efficiency of different cards, while Farid had an extraordinary talent for discovering interactions that nobody had thought to account for.\n\n\"He was terribly useful,\" the visitor admits. \"Whenever I thought I'd considered every possibility, he'd turn up with something absurd that proved otherwise.\"\n\n\"And whenever I discovered something brilliant,\" Farid adds, \"he would very helpfully explain why it only worked once in seventeen matches.\"\n\n\"Someone had to.\"\n\nYou listen to a few more of their stories. Whatever happened between them, you get the distinct impression that they once made a rather formidable team."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          }
+        ]
+      },
+      {
+        "text": "You should see some of Farid's latest creations.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"Oh? What are you working on these days?\"\n\n\"Arabian cards, mostly,\" Farid replies with carefully maintained nonchalance. \"A few experiments with summoning and board manipulation. Nothing particularly conventional.\"\n\n\"Good. I'd be disappointed if it were.\"\n\nThe visitor asks Farid a few increasingly technical questions about his deck. Farid answers with growing enthusiasm before abruptly deciding that he would rather keep some of its details a surprise.\n\n\"You'll have to see it in action.\"\n\n\"I look forward to it.\"\n\nThere is a familiar competitive sparkle in both men's eyes."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          }
+        ]
+      },
+      {
+        "text": "I'll leave you two to catch up.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You excuse yourself, leaving the two former friends to their reunion.\n\nAs you cross the courtyard, you hear Farid vigorously disputing the visitor's account of a match they apparently played several years ago.\n\nSome things, it seems, have not changed at all."
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "farid",
+    "emotion": "neutral",
+    "image": "farid_an_extremely_distinguished_visitor.jpg",
+    "place": "academy-courtyard",
+    "imageSize": "large"
+  },
+  {
+    "key": "farid_an_elegant_theory",
+    "title": "An Elegant Theory",
+    "invitationText": "Farid is demonstrating his latest deck during one of the visiting student's sessions.",
+    "text": "You arrive just in time to hear Farid explain how his new Arabian deck, _The Ministry of Unforeseen Consequences_, can produce a rather devastating attack. His former training partner studies the cards laid out on the practice table.\n\n\"That's very clever. What happens if you summon something else?\"\n\n\"I'm glad you asked,\" Farid replies, reaching for another card. \"In that case, I can do something entirely different.\"\n\nHis friend listens to the alternative with interest. Then he selects a considerably less impressive creature from the possible summons and places it on the board. Farid considers it for a moment. \"Ah. Yes. That fellow.\"\n\nThey both laugh, though Farid is rather reluctant to concede the point. He explains that his deck is designed to exploit several different positions, not to reproduce the same opening with admirable regularity. His friend agrees that testing only for the intended combination would miss much of what makes it interesting.\n\n\"But you still have to survive the occasions when nothing particularly interesting happens, Farid.\"\n\n\"An unfortunate limitation of the rules, I grant you.\"\n\nThe visitor proposes an informal demonstration match towards the end of his stay. A few of the students have already gathered around the table, and he suspects they would enjoy seeing the deck in action. Farid accepts with such alacrity that you wonder whether he had been waiting for the invitation all along.\n\n\"That gives me a few days,\" he says, turning back to his cards. \"What do you think, Antonio?\"",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 36
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Let's start with the creature he just put on the board.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You examine the unfortunate little creature. It is too weak to mount a serious attack in its current row, but a blue movement effect could put it in a vacant one, where it could at least threaten the opposing land. Meanwhile, Farid could devote his remaining resources to a more promising position. You suggest including a few cards that serve this purpose rather than relying on a spectacular summon to make them useful.\n\nFarid tries the arrangement in a couple of different positions. His friend suggests a further adjustment, and Farid makes a note of it. \"Very well. I shall have to afford this little gentleman considerably more respect in future.\"\n\nHe offers you a choice from his spare cards and some moxes for your own crafting experiments."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 2
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_helped_elegant_theory"
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          },
+          {
+            "type": "add_resource",
+            "parameters": {
+              "resourceType": "moxes",
+              "amount": 10
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_elegant_theory_awkward_summon",
+              "type": "memory",
+              "text": "\"I've been giving some thought to that rather unpromising creature we discussed,\" Farid tells you. \"It occurs to me that an opponent who thinks the worst is over may be particularly susceptible to a surprise. I rather like that.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Why not exploit how predictable his own deck is?",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You ask the visitor how he would ordinarily respond to an early attack. He illustrates a few defensive arrangements, explaining the advantages of each. You suggest that Farid could use red to establish a credible threat in one row, then use blue movement and card draw to develop an attack elsewhere if the visitor commits his defenders to the first.\n\nFarid looks delighted. \"Oh, I do like that. Particularly since we've just had the courtesy of telling him about it.\"\n\n\"Yes,\" his friend replies, smiling. \"I shall endeavor to remember.\"\n\nFarid spends the next few minutes considering how to make the maneuver useful with several different summons. Pleased with the discussion, he offers you a card from his spares and a handful of moxes."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "rivalry",
+              "amount": 1
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_story_tag",
+            "parameters": {
+              "tag": "farid_helped_elegant_theory"
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          },
+          {
+            "type": "add_resource",
+            "parameters": {
+              "resourceType": "moxes",
+              "amount": 10
+            }
+          }
+        ]
+      },
+      {
+        "text": "I think a simpler deck would be more effective.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You point out that every card devoted to an unusual combination is one less card that Farid can rely on in an ordinary position. His friend nods, and Farid gives the suggestion some thought.\n\n\"Quite possibly. But I've got a perfectly decent collection of ordinary decks already. I'd like to see what I can make of this one before I start taking all the interesting bits out of it.\"\n\nHe turns over a card that he has so far been rather reluctant to remove and studies it again."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          }
+        ]
+      },
+      {
+        "text": "I'll leave you to your preparations.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid nods and resumes his demonstration. By the time you leave the table, his friend has proposed another awkward position, prompting Farid to retrieve an entirely new handful of cards."
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "farid",
+    "place": "academy-workshop"
+  },
+  {
+    "key": "farid_the_other_version_of_the_story",
+    "title": "The Other Version of the Story",
+    "invitationText": "Farid and the visiting student have found a quiet table at the Royal Pigeon Inn.",
+    "text": "{{conversation}}",
+    "passages": {
+      "conversation": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "relation_parameter",
+                "parameters": {
+                  "characterKey": "farid",
+                  "relationParameter": "friendship",
+                  "value": 4
+                }
+              }
+            ],
+            "text": "Farid is sitting with his former training partner in a quiet corner of the inn. He beckons you over as you pass their table. There's a certain tension between them, although neither seems particularly eager to leave.\n\n\"Antonio, perhaps you can help us settle something,\" Farid says. \"I was just explaining why I had no great desire to spend another year playing decks somebody else had approved of.\"\n\nHis friend sets down his glass. \"And I understood that. I agreed with a surprising amount of what you said about the selection process. But did you really have to make that speech about me?\"\n\nFarid looks uncomfortable. \"It wasn't really a speech.\"\n\n\"It had an audience, Farid. They applauded.\"\n\nFarid cannot quite dispute either point. His friend reminds him that he had argued for Farid's inclusion on the team, even if he had reservations about some of his proposed decks.\n\n\"I wanted you on the team. I just wanted you to test a few of those combinations before we went into a tournament. And then I spent the rest of the week listening to people congratulate me on being the least objectionable substitute for you.\"\n\nFarid frowns. \"I didn't know you'd spoken to the teachers about me.\"\n\n\"You didn't ask.\"\n\nFor a little while, neither of them says anything. The visitor eventually leans forward. \"Look, I don't expect you to change your mind about the school. But do you honestly think I got my place because the teachers lacked imagination?\"\n\nFarid has no immediate reply. He turns to you. \"Well, Antonio? You've heard both of us. What do you make of all this?\""
+          }
+        ],
+        "fallback": "You notice Farid at a quiet table with the visiting student. They are speaking in low voices, and you decide not to interrupt. A little later, as the visitor takes his leave, Farid notices you and offers you a rather distracted smile.\n\n\"Ah, Antonio. Sorry about that. We had something to discuss from our days at the old school.\"\n\nHe looks down at his glass for a moment. Whatever the two of them were discussing, it doesn't seem to have been about cards."
+      }
+    },
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 37
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "evening"
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "You can disagree with the school's decision without making it his fault.",
+        "triggers": [
+          {
+            "triggerType": "relation_parameter",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "value": 4
+            }
+          }
+        ],
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid listens to you, then looks at his friend. \"You know perfectly well I think you're a superb player. I've probably learned more from you than from half our instructors.\"\n\n\"Then I would rather have heard that at the time.\"\n\n\"Yes,\" Farid says quietly. \"I should have said it. I was angry with the teachers and I knew I could get a laugh out of everyone by making fun of the person they'd selected. It was a rotten thing to do. I'm sorry.\"\n\nHis friend nods. \"Thank you.\"\n\nYou stay with them for a little while longer. Eventually, the conversation turns to one of their old matches. Farid makes a point of letting his friend tell this particular story, even when he reaches a detail that is distinctly unfavorable to him."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 2
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_other_version_friendship",
+              "type": "memory",
+              "text": "\"I appreciated what you said at the inn,\" Farid tells you. \"I'd spent so much time thinking about what the teachers had done that I'd rather neglected to think about what I'd done. Thank you for the distinction, Antonio.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "I think he earned his place. That doesn't mean the selection process was fair.",
+        "triggers": [
+          {
+            "triggerType": "relation_parameter",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "value": 4
+            }
+          }
+        ],
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid takes a moment to consider your answer. \"I still think they were far too concerned with finding players who wouldn't do anything unexpected. A tournament is precisely where I'd have thought a little imagination might be useful.\"\n\nHis friend smiles faintly. \"We're unlikely to settle that one over a drink.\"\n\n\"No, probably not.\" Farid looks at him. \"But I know how hard you worked for that place. I knew it then, too. I had no business implying otherwise in front of everyone. I'm sorry about that.\"\n\nThe visitor seems satisfied. Farid, for his part, still has a great deal to say about tournament selection, and you spend the next little while discussing what constitutes a good team. The conversation is considerably less strained now."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 2
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_other_version_opinion",
+              "type": "memory",
+              "text": "\"I've been thinking about our discussion at the inn,\" Farid remarks. \"I still think they made the wrong decision. But I'm glad you gave me your honest opinion. I did ask for it, after all.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Some things are better discussed between old friends.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You excuse yourself without asking Farid to explain anything further. He gives you a small, appreciative smile. \"Thank you, Antonio. I'll see you later.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "farid",
+    "place": "royal-pigeon-inn"
+  },
+  {
+    "key": "farid_a_very_educational_match",
+    "title": "A Very Educational Match",
+    "invitationText": "Farid and his former training partner are about to play their exhibition match.",
+    "text": "A small crowd has gathered around one of the Academy's practice tables. Farid is arranging his cards while his former training partner finishes shuffling. There are no officials, no stakes and no particularly good reason for either of them to be nervous. Farid nevertheless appears to have devoted an extraordinary amount of care to his preparations.\n\n{{preparations}}\n\nHis friend looks across the table. \"Shall we?\"\n\n\"By all means,\" Farid replies. \"I've been looking forward to this for quite some time.\"",
+    "passages": {
+      "preparations": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_an_elegant_theory",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "Farid notices you and holds up his deck. \"I've made a few more adjustments since our little discussion. I think you'll find I've got a rather interesting answer to several of the problems we identified. Whether our distinguished visitor will appreciate it remains to be seen.\""
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_fifty_matches_apparently",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "\"Ah, Antonio!\" Farid waves you over. \"Remember what we were doing with those awkward summons? I've been applying much the same principle to this deck. I should be able to do something useful with most of what turns up. Something entertaining, too, with a little luck.\""
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_last_rites_please",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "Farid smiles as you approach. \"Do you remember the Funeral Committee? I've been paying rather more attention to the order in which I do things ever since our discussion. It turns out that's quite important when you haven't the faintest idea what you'll summon next.\""
+          }
+        ],
+        "fallback": "Farid catches your eye and taps his deck. \"The Ministry of Unforeseen Consequences, in all its glory. I can't promise you an elegant match, but I think I can promise you an interesting one.\""
+      }
+    },
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 40
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "afternoon"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_story_tag",
+          "parameters": {
+            "tag": "farid_showcase_resolved"
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_story_tag",
+          "parameters": {
+            "tag": "farid_showcase_won"
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": 6
+            }
+          }
+        ]
+      },
+      {
+        "effect": {
+          "type": "level_up_character",
+          "parameters": {
+            "characterKey": "farid"
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": 6
+            }
+          }
+        ]
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "farid_lore_exhibition_won",
+            "type": "lore",
+            "text": "\"Have you heard how Farid's exhibition match went? He beat the visiting student with that rather peculiar deck of his. Apparently his opponent spent quite a while afterwards asking him how it worked.\"",
+            "useOnlyOnce": true
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": 6
+            }
+          }
+        ]
+      },
+      {
+        "effect": {
+          "type": "add_story_tag",
+          "parameters": {
+            "tag": "farid_showcase_impressed"
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": 3
+            }
+          },
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": -6
+            }
+          }
+        ]
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "farid_lore_exhibition_impressed",
+            "type": "lore",
+            "text": "\"Farid nearly beat the visiting student in their exhibition match. He lost in the end, but some of his combinations made quite an impression. Apparently the two of them had plenty to discuss afterwards.\"",
+            "useOnlyOnce": true
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": 3
+            }
+          },
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": -6
+            }
+          }
+        ]
+      },
+      {
+        "effect": {
+          "type": "add_story_tag",
+          "parameters": {
+            "tag": "farid_showcase_failed"
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": -3
+            }
+          }
+        ]
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "farid_lore_exhibition_failed",
+            "type": "lore",
+            "text": "\"The visiting student beat Farid rather convincingly in their exhibition. It seems Farid's new deck produced a few more unforeseen consequences than he'd bargained for. I shouldn't be surprised if he's already working on a rematch.\"",
+            "useOnlyOnce": true
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": -3
+            }
+          }
+        ]
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "I wouldn't miss this for the world.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid grins. \"Excellent. I shall endeavor to provide a suitable spectacle.\"\n\nYou find a place beside the table as the two players draw their opening hands."
+            }
+          }
+        ],
+        "nextNode": "exhibition_result"
+      },
+      {
+        "text": "Good luck, Farid. I've got a few things to attend to myself.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"Thank you, Antonio. I'll tell you how it went if I see you later. Assuming, of course, that the matter is worth discussing.\"\n\nYou leave them to their match."
+            }
+          }
+        ]
+      },
+      {
+        "text": "I'd like to see how your deck fares against his.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"So would I,\" Farid admits with a laugh.\n\nYou settle near the board, curious to see what the two players make of each other's strategies."
+            }
+          }
+        ],
+        "nextNode": "exhibition_result"
+      }
+    ],
+    "nodes": {
+      "exhibition_result": {
+        "text": "{{matchResult}}",
+        "passages": {
+          "matchResult": {
+            "variants": [
+              {
+                "triggers": [
+                  {
+                    "triggerType": "story_tag",
+                    "parameters": {
+                      "tag": "farid_showcase_won",
+                      "value": 1
+                    }
+                  }
+                ],
+                "text": "The first few turns are rather unremarkable. The visitor develops his position with admirable precision, countering Farid's more obvious threats and leaving him very little room to maneuver. Then an unexpected summon appears in a row where neither player had much reason to expect anything interesting to happen. Farid studies the new position and begins to smile.\n\nWith a succession of blue manipulation effects and a timely burst of red damage, he turns the attack his opponent had been preparing for into a rather elaborate distraction. A few turns later, his friend examines the board, laughs in disbelief and offers Farid his hand. The students around the table break into applause.\n\nFarid is beaming. His friend promptly retrieves several of the discarded cards. \"Wait. Did you actually build the deck with that possibility in mind?\"\n\n\"Among others,\" Farid replies, with a thoroughly unsuccessful attempt at modesty."
+              },
+              {
+                "triggers": [
+                  {
+                    "triggerType": "story_tag",
+                    "parameters": {
+                      "tag": "farid_showcase_impressed",
+                      "value": 1
+                    }
+                  }
+                ],
+                "text": "For much of the match, the visiting student seems to be in control. Farid eventually catches him off guard by turning an awkward summon into the basis of an entirely unexpected attack. For a few glorious turns, it looks as though _The Ministry of Unforeseen Consequences_ might justify every extravagant claim its creator has made on its behalf.\n\nHis opponent manages to recover, however, and wins by a narrow margin. Farid leans back with a groan before shaking his hand.\n\n\"That was beautifully done,\" his friend says. \"Especially that business with the summon. How many different ways have you got of setting that up?\"\n\nFarid, who looked distinctly unhappy a moment ago, is suddenly very eager to explain. It seems that losing the match has not entirely spoiled his afternoon."
+              }
+            ],
+            "fallback": "Unfortunately, the Ministry has a particularly unproductive afternoon. Several of the creatures Farid summons are quite unsuited to the positions in which they appear. He manages a few ingenious maneuvers, but each one seems to leave him with another problem to solve. His opponent, meanwhile, steadily makes progress in the other rows.\n\nWhen the match ends, Farid looks ruefully at his cards. His friend shakes his hand with a smile. \"I must admit, I was unable to anticipate quite a lot of that.\"\n\n\"Yes, well. On several occasions neither was I.\"\n\nThe visitor points out a couple of cards that might have made a difference and offers him a rematch some other time. Farid is already taking another look at his deck. \"Oh, absolutely. I think next time I'll give myself rather more to work with.\""
+          }
+        },
+        "effects": [
+          {
+            "effect": {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "farid",
+                "relationParameter": "friendship",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "farid",
+                "relationParameter": "respect",
+                "amount": 1
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "farid_memory_exhibition_witness",
+                "type": "memory",
+                "text": "\"I was glad you came to watch our little exhibition,\" Farid says. \"It's rather a peculiar experience to play against somebody who knows all your old habits. Particularly when you've been cultivating a few new ones.\"",
+                "knownByNpcKeys": ["farid"]
+              }
+            }
+          },
+          {
+            "effect": {
+              "type": "add_story_tag",
+              "parameters": {
+                "tag": "farid_memory_exhibition_witness"
+              }
+            }
+          }
+        ],
+        "optionTemplates": [
+          {
+            "text": "That was certainly worth watching.",
+            "effects": [
+              {
+                "type": "narrate",
+                "parameters": {
+                  "text": "Farid smiles. \"I'm glad you enjoyed it, Antonio. I certainly haven't run out of ideas for this deck.\"\n\nHe turns back to his friend, who is still examining the cards on the table."
+                }
+              }
+            ]
+          },
+          {
+            "text": "Let's go over some of those combinations.",
+            "effects": [
+              {
+                "type": "narrate",
+                "parameters": {
+                  "text": "The two duelists make room for you at the table. You discuss a few of the positions that arose during the match, looking at the choices each of them had available and the ways Farid might exploit similar circumstances in future.\n\nFarid is particularly interested in hearing how the deck looked from the other side of the board. Once his friend has finished explaining, he turns to you. \"And now, Fibonacci, I suppose you'll be incorporating all this into your preparations for our next match.\"\n\nHe looks rather pleased at the prospect."
+                }
+              },
+              {
+                "type": "change_relation",
+                "parameters": {
+                  "characterKey": "farid",
+                  "relationParameter": "rivalry",
+                  "amount": 1
+                }
+              },
+              {
+                "type": "add_chat_topic",
+                "parameters": {
+                  "key": "farid_memory_exhibition_analysis",
+                  "type": "memory",
+                  "text": "\"I rather enjoyed going over the exhibition with you afterwards,\" Farid remarks. \"It's a useful thing, hearing what a deck looks like from the other side of the table. Even if it does mean finding out that some of one's more subtle intentions were perfectly obvious.\"",
+                  "knownByNpcKeys": ["farid"]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "characterArc": "farid",
+    "emotion": "happy",
+    "place": "academy-workshop"
+  },
+  {
+    "key": "farid_exhibition_offscreen",
+    "title": "Farid's Exhibition, Offscreen",
+    "text": "",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 41
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "evening"
+        }
+      },
+      {
+        "triggerType": "story_tag",
+        "parameters": {
+          "tag": "farid_a_very_educational_match",
+          "value": -1
+        }
+      },
+      {
+        "triggerType": "story_tag",
+        "parameters": {
+          "tag": "farid_showcase_won",
+          "value": -1
+        }
+      },
+      {
+        "triggerType": "story_tag",
+        "parameters": {
+          "tag": "farid_showcase_impressed",
+          "value": -1
+        }
+      },
+      {
+        "triggerType": "story_tag",
+        "parameters": {
+          "tag": "farid_showcase_failed",
+          "value": -1
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_story_tag",
+          "parameters": {
+            "tag": "farid_showcase_resolved"
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_story_tag",
+          "parameters": {
+            "tag": "farid_showcase_won"
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": 6
+            }
+          }
+        ]
+      },
+      {
+        "effect": {
+          "type": "level_up_character",
+          "parameters": {
+            "characterKey": "farid"
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": 6
+            }
+          }
+        ]
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "farid_lore_exhibition_won",
+            "type": "lore",
+            "text": "\"Have you heard how Farid's exhibition match went? He beat the visiting student with that rather peculiar deck of his. Apparently his opponent spent quite a while afterwards asking him how it worked.\"",
+            "useOnlyOnce": true
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": 6
+            }
+          }
+        ]
+      },
+      {
+        "effect": {
+          "type": "add_story_tag",
+          "parameters": {
+            "tag": "farid_showcase_impressed"
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": 3
+            }
+          },
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": -6
+            }
+          }
+        ]
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "farid_lore_exhibition_impressed",
+            "type": "lore",
+            "text": "\"Farid nearly beat the visiting student in their exhibition match. He lost in the end, but some of his combinations made quite an impression. Apparently the two of them had plenty to discuss afterwards.\"",
+            "useOnlyOnce": true
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": 3
+            }
+          },
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": -6
+            }
+          }
+        ]
+      },
+      {
+        "effect": {
+          "type": "add_story_tag",
+          "parameters": {
+            "tag": "farid_showcase_failed"
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": -3
+            }
+          }
+        ]
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "farid_lore_exhibition_failed",
+            "type": "lore",
+            "text": "\"The visiting student beat Farid rather convincingly in their exhibition. It seems Farid's new deck produced a few more unforeseen consequences than he'd bargained for. I shouldn't be surprised if he's already working on a rematch.\"",
+            "useOnlyOnce": true
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": -3
+            }
+          }
+        ]
+      }
+    ],
+    "optionTemplates": [],
+    "characterArc": "farid",
+    "silent": true
+  },
+  {
+    "key": "farid_showcase_resolved_from_match",
+    "title": "Farid's Exhibition Resolved, From the Match",
+    "text": "",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 41
+        }
+      },
+      {
+        "triggerType": "story_tag",
+        "parameters": {
+          "tag": "farid_a_very_educational_match",
+          "value": 1
+        }
+      },
+      {
+        "triggerType": "story_tag",
+        "parameters": {
+          "tag": "farid_showcase_resolved",
+          "value": -1
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_story_tag",
+          "parameters": {
+            "tag": "farid_showcase_resolved"
+          }
+        }
+      }
+    ],
+    "optionTemplates": [],
+    "characterArc": "farid",
+    "silent": true
+  },
+  {
+    "key": "farid_showcase_resolved_from_offscreen",
+    "title": "Farid's Exhibition Resolved, From the Offscreen Result",
+    "text": "",
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 41
+        }
+      },
+      {
+        "triggerType": "story_tag",
+        "parameters": {
+          "tag": "farid_exhibition_offscreen",
+          "value": 1
+        }
+      },
+      {
+        "triggerType": "story_tag",
+        "parameters": {
+          "tag": "farid_showcase_resolved",
+          "value": -1
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_story_tag",
+          "parameters": {
+            "tag": "farid_showcase_resolved"
+          }
+        }
+      }
+    ],
+    "optionTemplates": [],
+    "characterArc": "farid",
+    "silent": true
+  },
+  {
+    "key": "farid_a_most_satisfying_receipt",
+    "title": "A Most Satisfying Receipt",
+    "invitationText": "Farid is sorting through his notes from the exhibition match.",
+    "text": "{{visitor}}\n\n{{exhibition}}\n\nFarid looks down at his collection of notes with a rather contented smile. \"You know, I spent quite a long time imagining how satisfying it would be to send them news of something I'd achieved here. It hadn't really occurred to me that I'd be looking forward to hearing what he made of it.\"\n\nHe starts gathering the relevant sheets. \"Anyway, I think I'll send him the details of a few cards. It'll be interesting to see what he does with them. And if he happens to improve one of my designs, all the more reason to come back and show me.\"\n\n{{credit}}\n\n{{honorarium}}",
+    "passages": {
+      "visitor": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "day",
+                "parameters": {
+                  "day": 41
+                }
+              }
+            ],
+            "text": "You find Farid and his former training partner in the workshop. The visitor is about to leave the Academy and is asking Farid to send him the details of some of his more unusual card designs. They exchange a few parting remarks, shake hands warmly, and agree to keep in touch.\n\n\"Do try to write legibly,\" the visitor says as he picks up his bag.\n\n\"I'll endeavor not to make things unnecessarily difficult for you,\" Farid promises. His friend gives him a skeptical smile and takes his leave."
+          }
+        ],
+        "fallback": "Farid is in the workshop, leafing through a sheaf of notes. He looks up as you approach. \"Ah, Antonio. I've got a little correspondence to attend to. Our distinguished visitor asked me to send him the details of a few of my cards before he left. Apparently he'd quite like us to keep exchanging ideas.\"\n\nHe indicates a slip of paper with his friend's postal address written on it. \"He did make a rather pointed remark about my handwriting, but I think we can overlook that.\""
+      },
+      "exhibition": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_showcase_won",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "\"He'd particularly like to know how I put together the combination that beat him. I must say, I've derived an almost unreasonable amount of pleasure from being asked that question.\""
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_showcase_impressed",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "\"He wants to have a go at reproducing one of the combinations from our match. Rather gratifying, considering that he beat me. I still intend to win the next one, naturally.\""
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_showcase_failed",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "\"After the performance I gave, I rather expected him to recommend a completely different deck. Instead, he's asked me to let him know how it develops. I think he's genuinely curious to see whether I can make the thing work. So am I, for that matter.\""
+          }
+        ]
+      },
+      "credit": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_helped_elegant_theory",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "Farid turns to you. \"I've made sure he knows you helped me with the Arabian deck. I'll include the work we did together in what I send him. It would be a bit much to claim all the credit for myself, even by my standards.\""
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_helped_summoning_tests",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "\"Incidentally, I've told him about some of the work we did on those random summons. Particularly the business of finding something useful to do with the ones we hadn't wanted in the first place. I've found that quite valuable.\""
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_helped_enrage_timing",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "\"I also mentioned that little experiment of ours with the Funeral Committee. The part about the timing of the attacks, particularly. It seems quite a long time ago now, doesn't it?\""
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_deck_building",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "\"And thank you for the help you've given me with my experiments, Antonio. I've made a point of mentioning it to him, too.\""
+          }
+        ],
+        "fallback": "He puts the selected notes aside, evidently quite pleased to have another reason to continue his experiments."
+      },
+      "honorarium": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_deck_building",
+                  "value": 6
+                }
+              }
+            ],
+            "text": "\"Oh, and before I forget.\" Farid produces a purse, a small selection of cards and a pearl. \"The Academy paid me an honorarium for the demonstration. Three hundred gold for you, and I'd like you to have one of these cards. The pearl is from my own collection. You've spent a considerable amount of time helping me with all this, and I think you ought to have something to show for it.\"\n\nHe pushes the gifts towards you, smiling. \"Preferably something more substantial than the pleasure of my company.\""
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_deck_building",
+                  "value": 3
+                }
+              }
+            ],
+            "text": "\"Oh, and the Academy paid me an honorarium for the demonstration. It seems only fair that you should have a share.\"\n\nFarid offers you a purse containing three hundred gold, along with a small selection of his spare cards. \"For your contributions to my experiments, Antonio. Thank you.\""
+          }
+        ],
+        "fallback": "Farid settles back into his chair, evidently in no hurry to get on with his correspondence just yet."
+      }
+    },
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 41
+        }
+      },
+      {
+        "triggerType": "story_tag",
+        "parameters": {
+          "tag": "farid_showcase_resolved",
+          "value": 1
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_gold",
+          "parameters": {
+            "amount": 300
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": 3
+            }
+          }
+        ]
+      },
+      {
+        "effect": {
+          "type": "offer_card_gifts",
+          "parameters": {
+            "count": 3,
+            "poolKeys": ["farid", "base"]
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": 3
+            }
+          }
+        ]
+      },
+      {
+        "effect": {
+          "type": "add_resource",
+          "parameters": {
+            "resourceType": "farid_pearls",
+            "amount": 1
+          }
+        },
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": 6
+            }
+          }
+        ]
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "So, what's next for the Ministry?",
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": 3
+            }
+          }
+        ],
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid tells you about a few ideas he's been looking into. Some concern the Arabian deck, while others are liable to turn into entirely different projects. It seems unlikely that his collection of unfinished experiments will diminish significantly in the near future.\n\n\"I have to admit, I'm rather enjoying myself here,\" he says. \"There's always somebody doing something interesting. And nobody seems particularly horrified when I turn up with an idea I haven't quite worked out yet.\"\n\nThe two of you spend a little longer discussing the possibilities. Farid seems in exceptionally good spirits."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 2
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_most_satisfying_receipt",
+              "type": "memory",
+              "text": "\"We've got quite a lot to look forward to here, you know,\" Farid remarks. \"I find I'm no longer quite as interested in what the people at my old school are working on as I am in what we're going to come up with next. Though I'll still be reading the letters, naturally.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "So, what's next for the Ministry?",
+        "triggers": [
+          {
+            "triggerType": "story_tag",
+            "parameters": {
+              "tag": "farid_deck_building",
+              "value": -3
+            }
+          }
+        ],
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid tells you about a few ideas he's been looking into. Some concern the Arabian deck, while others are liable to turn into entirely different projects. It seems unlikely that his collection of unfinished experiments will diminish significantly in the near future.\n\n\"I have to admit, I'm rather enjoying myself here,\" he says. \"There's always somebody doing something interesting. And nobody seems particularly horrified when I turn up with an idea I haven't quite worked out yet.\"\n\nHe shows you a few of his spare cards and offers you one, in case it gives you some ideas for experiments of your own."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 2
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "respect",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_most_satisfying_receipt",
+              "type": "memory",
+              "text": "\"We've got quite a lot to look forward to here, you know,\" Farid remarks. \"I find I'm no longer quite as interested in what the people at my old school are working on as I am in what we're going to come up with next. Though I'll still be reading the letters, naturally.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Well, perhaps you should start preparing for your next match against me.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid looks up from his notes, delighted. \"Oh, I haven't forgotten you, Fibonacci. I was merely giving you the opportunity to become complacent.\"\n\nHe suggests that the next time you play, you should both bring something the other hasn't seen before. From the look on his face, you suspect he may already have something in mind.\n\n\"It's a pleasure to have a worthy opponent who's conveniently located within walking distance.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "rivalry",
+              "amount": 2
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_next_challenge",
+              "type": "memory",
+              "text": "\"You haven't forgotten our little challenge, I trust?\" Farid grins. \"I'm very much in favor of a long and prosperous rivalry. Particularly one that provides a good excuse for making more cards.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "farid",
+    "emotion": "happy",
+    "place": "academy-workshop"
+  },
+  {
+    "key": "farid_a_pleasantly_unproductive_evening",
+    "title": "A Pleasantly Unproductive Evening",
+    "invitationText": "Farid has saved you a seat at the Royal Pigeon Inn.",
+    "text": "Farid waves you over as you enter the Royal Pigeon Inn. There is a spare chair beside him, and for once the table is mercifully free of cards, diagrams and other implements of competitive endeavor.\n\n\"Ah, Fibonacci. Come and have a drink. I've absolutely nothing of importance to discuss with you.\"\n\n{{reminiscence}}\n\nThe conversation drifts from one subject to another, occasionally interrupted by the arrival of something to eat. Farid turns out to have a number of opinions on matters that have nothing whatsoever to do with artificery. The inn's choice of cheese, for instance, seems to meet with his unqualified approval.\n\n{{friendship}}\n\nJust as you're thinking of calling it a night, Farid stops in the middle of a sentence. You recognize the expression on his face. He rummages through his pockets, eventually produces a scrap of paper and writes rather zealously across the top of it:\n\n_The Most Honourable Society for the Compulsory Relocation of Inconvenient Persons and Other Creatures._\n\n\"Antonio. How much do you know about abilities that trigger when a creature moves? In particular, if the creature's being moved by something else?\"\n\nIt appears that a perfectly pleasant and unproductive evening may yet result in a deck.",
+    "passages": {
+      "reminiscence": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_ball_game",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "Somehow the two of you end up talking about the ball game Molly organized. Farid maintains that he was quite right about the tactics, although he admits that following several of his own suggestions left him in a rather unfortunate physical condition. \"It's an extraordinary thing, Antonio. You can spend all afternoon moving your forces around a Hordes board without once having to sit down and catch your breath.\""
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_memory_grand_conspiracy",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "Farid reminds you of the afternoon you spent devising _The Grand Conspiracy of the Third Row_. He still has the title written down, and is rather proud of it. \"One of these days I shall manage to make a deck that does justice to the name. Fortunately, the name itself requires no further work.\""
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_memory_exhibition_witness",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "You spend a little while discussing the recent visit. Farid confesses that he had forgotten how competitive his old friend could be over even the most inconsequential matters. Apparently, the two of them once spent an entire lunch break trying to work out who could peel an apple in the longest uninterrupted strip. Farid maintains that his defeat was due to an inferior apple."
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "story_tag",
+                "parameters": {
+                  "tag": "farid_practice_match",
+                  "value": 1
+                }
+              }
+            ],
+            "text": "The conversation turns to one of your previous matches. Farid seems particularly amused by the fact that, by now, you both have a fairly good idea of the sort of nonsense the other is capable of. \"It does rather raise the question of what we're going to have to do in order to surprise each other in future.\""
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "matches_won",
+                "parameters": {
+                  "characterKey": "farid",
+                  "count": 1
+                }
+              }
+            ],
+            "text": "The conversation turns to one of your previous matches. Farid seems particularly amused by the fact that, by now, you both have a fairly good idea of the sort of nonsense the other is capable of. \"It does rather raise the question of what we're going to have to do in order to surprise each other in future.\""
+          },
+          {
+            "triggers": [
+              {
+                "triggerType": "matches_lost",
+                "parameters": {
+                  "characterKey": "farid",
+                  "count": 1
+                }
+              }
+            ],
+            "text": "The conversation turns to one of your previous matches. Farid seems particularly amused by the fact that, by now, you both have a fairly good idea of the sort of nonsense the other is capable of. \"It does rather raise the question of what we're going to have to do in order to surprise each other in future.\""
+          }
+        ],
+        "fallback": "Farid leans back in his chair and begins telling you about an argument he overheard in town concerning which of two identical-looking pastries was the better value. He had been rather tempted to intervene on the grounds that neither party had thought to weigh them. Fortunately, he was hungry enough to have other priorities."
+      },
+      "friendship": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "relation_parameter",
+                "parameters": {
+                  "characterKey": "farid",
+                  "relationParameter": "friendship",
+                  "value": 6
+                }
+              }
+            ],
+            "text": "\"You know,\" Farid says at one point, looking around the inn, \"I'm rather glad I came here. I didn't altogether expect to enjoy myself this much.\"\n\nHe smiles at you and raises his glass. \"Good company, too. Even on the occasions when we haven't got anything particularly important to say.\""
+          }
+        ],
+        "fallback": "Farid stretches his legs under the table. \"We ought to do this more often, Antonio. There is something to be said for the occasional evening that doesn't require either of us to demonstrate our intellectual superiority.\""
+      }
+    },
+    "triggers": [
+      {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 42
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "evening"
+        }
+      },
+      {
+        "triggerType": "story_tag",
+        "parameters": {
+          "tag": "farid_showcase_resolved",
+          "value": 1
+        }
+      },
+      {
+        "triggerType": "relation_parameter",
+        "parameters": {
+          "characterKey": "farid",
+          "relationParameter": "friendship",
+          "value": 4
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "All right. Tell me what you have in mind.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid describes a few possibilities for combining movement-triggered abilities with blue manipulation effects. He is particularly interested in finding out whether a card moved by another ability might generate an unexpected benefit. It takes him considerably less time to explain the general concept than it took to decide what to call it.\n\nAs he gets his cards out, he discovers one he thinks you might find useful and offers it to you.\n\n\"Here. Perhaps you'll come up with something even more ridiculous than what I've just described.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 2
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 3,
+              "poolKeys": ["farid", "base"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "Save it for tomorrow. I'm getting another round.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Farid looks at his scrap of paper, then at the empty glasses.\n\n\"An excellent decision. The Society can have its inaugural meeting tomorrow.\"\n\nHe folds the paper away and resumes the conversation you were having before the Society came into existence. Neither of you ends up leaving quite as early as you had intended."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 2
+            }
+          },
+          {
+            "type": "add_chat_topic",
+            "parameters": {
+              "key": "farid_memory_pleasantly_unproductive",
+              "type": "memory",
+              "text": "\"I rather enjoyed that thoroughly unproductive evening of ours,\" Farid tells you. \"It turns out the Academy has taught us quite enough things to discuss without having to invent a new deck every time we sit down.\"",
+              "knownByNpcKeys": ["farid"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "I demand a match before you get any further with this.",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"Oh, that's rather unscrupulous of you, Fibonacci!\" Farid declares, looking thoroughly delighted. \"Trying to seize the fleeting opportunity during which I haven't got an entirely new deck to inflict upon you.\"\n\nHe takes the suggestion entirely seriously and promises you a match in the near future. Then he adds a few more words to the title of his proposed deck. Apparently, your advantage may be more fleeting than you'd hoped."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "rivalry",
+              "amount": 2
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "farid",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "farid",
+    "emotion": "happy",
+    "place": "royal-pigeon-inn"
   },
   {
     "key": "ousmane_art_of_conversation",

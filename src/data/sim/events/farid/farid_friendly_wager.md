@@ -38,6 +38,9 @@ Node: wager_result
 Title: Settling the wager
 Emotion: neutral
 
+On enter:
+- Add story tag farid_practice_match.
+
 Passages:
 
 result

@@ -20,6 +20,7 @@ import {
   rebuildWorkingEventTemplates,
   type EventTrigger,
 } from './events';
+import { countPlayerLeagueMatchLosses } from './league';
 import { completeCraftedArtifact } from './actions/craft-artifact';
 import { getWeekDay, WEEK_DAYS } from './time';
 
@@ -54,6 +55,7 @@ export type SceneChange =
     }
   | { kind: 'matches'; characterKey: string; field: 'won' | 'lost'; count: number; label: string }
   | { kind: 'leagues'; characterKey: string; count: number; label: string }
+  | { kind: 'league_matches_lost'; count: number; label: string }
   | { kind: 'traits'; characterKey: string; count: number; label: string }
   | { kind: 'last_match'; won: boolean; label: string }
   | {
@@ -663,6 +665,13 @@ function triggerToChange(trigger: EventTrigger): SceneChange | null {
         count: trigger.parameters.count,
         label: `${who(trigger.parameters.characterKey)} league wins ≥ ${trigger.parameters.count}`,
       };
+    case EventTriggerType.LeagueMatchesLost:
+      if (trigger.parameters.count < 1) return null;
+      return {
+        kind: 'league_matches_lost',
+        count: trigger.parameters.count,
+        label: `League match losses ≥ ${trigger.parameters.count}`,
+      };
     case EventTriggerType.KnownTraits:
       if (trigger.parameters.count < 1) return null;
       return {
@@ -806,6 +815,15 @@ function applySceneChange(change: SceneChange): string | null {
       const have = gs.league.pastWinners.filter((key) => key === change.characterKey).length;
       if (have >= change.count) return null;
       for (let i = have; i < change.count; i++) gs.league.pastWinners.push(change.characterKey);
+      return change.label;
+    }
+    case 'league_matches_lost': {
+      const have = countPlayerLeagueMatchLosses();
+      if (have >= change.count) return null;
+      const character = Object.values(gs.characters)[0];
+      if (!character) return 'No character to record a league loss against';
+      character.matchesRecord ??= { won: 0, lost: 0 };
+      character.matchesRecord.lost += change.count - have;
       return change.label;
     }
     case 'traits': {
@@ -964,6 +982,8 @@ function triggerSignature(trigger: EventTrigger): string {
       return `lost:${trigger.parameters.characterKey}:${trigger.parameters.count}`;
     case EventTriggerType.LeaguesWon:
       return `league:${trigger.parameters.characterKey}:${trigger.parameters.count}`;
+    case EventTriggerType.LeagueMatchesLost:
+      return `league_lost:${trigger.parameters.count}`;
     case EventTriggerType.KnownTraits:
       return `traits:${trigger.parameters.characterKey}:${trigger.parameters.count}`;
     case EventTriggerType.LastMatchWon:

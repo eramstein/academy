@@ -47,6 +47,21 @@ export function getPossibleLeagueOpponents(): Character[] {
   );
 }
 
+/**
+ * Career league losses for the player. NPC `matchesRecord.lost` survives a season
+ * reset; current-season `league.records.player` is used as a fallback for older saves.
+ */
+export function countPlayerLeagueMatchLosses(): number {
+  let fromRecords = 0;
+  for (const character of Object.values(gs.characters)) {
+    fromRecords += character.matchesRecord?.lost ?? 0;
+  }
+  const seasonLosses = (gs.league?.records?.[PLAYER_KEY] ?? []).filter(
+    (record) => !record.won
+  ).length;
+  return Math.max(fromRecords, seasonLosses);
+}
+
 export function recordLeagueMatchResult(won: boolean) {
   if (!gs.ongoingBattle) {
     return;

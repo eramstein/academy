@@ -118,7 +118,7 @@ export interface OngoingBattle {
   resumeFollowUps?: string[];
   /** Place being gated by a guardian fight; set instead of an NPC opponent. */
   guardianPlaceKey?: string;
-  /** Ephemeral card pool for guardian decks (guardians are not in `gs.characters`). */
+  /** Ephemeral card pool for guardian or authored story decks. */
   opponentCollection?: CardTemplate[];
   /** Display name when the opponent is not an NPC (e.g. place guardians). */
   opponentDisplayName?: string;

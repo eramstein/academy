@@ -699,6 +699,7 @@ function sealUniqueResources(
   applyUniqueResourcesFromSelection(draft, parameters.resources);
   templateParameters.colors = draft.colors.map((entry) => entry.color);
   if (isUnitCard(draft)) {
+    templateParameters.power = draft.power;
     templateParameters.hp = draft.maxHealth;
     templateParameters.retaliate = draft.retaliate;
     templateParameters.keywords = draft.keywords;

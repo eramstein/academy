@@ -84,6 +84,22 @@ const deckKeys = [...read('src/lib/sim/effects/decks.ts').matchAll(/deckKey === 
   (m) => m[1]
 );
 
+const npcDecksDir = path.join(root, 'src/data/sim/npc_decks');
+const npcDeckKeys = fs.existsSync(npcDecksDir)
+  ? fs
+      .readdirSync(npcDecksDir)
+      .filter((name) => name.endsWith('.json'))
+      .flatMap((name) => {
+        const stem = name.replace(/\.json$/, '');
+        try {
+          const parsed = JSON.parse(fs.readFileSync(path.join(npcDecksDir, name), 'utf-8'));
+          return [stem, parsed?.key].filter((key) => typeof key === 'string' && key.trim());
+        } catch {
+          return [stem];
+        }
+      })
+  : [];
+
 const artifactsDir = path.join(root, 'src/data/sim/artifacts');
 const artifactPatternKeys = fs.existsSync(artifactsDir)
   ? fs
@@ -295,6 +311,11 @@ function checkTrigger(where, trigger) {
       break;
     case 'leagues_won':
       checkOneOf(where, 'characterKey', params.characterKey, characterKeys);
+      if (typeof params.count !== 'number' || !Number.isInteger(params.count) || params.count < 1) {
+        errors.push(`${where}: count must be an integer ≥ 1`);
+      }
+      break;
+    case 'league_matches_lost':
       if (typeof params.count !== 'number' || !Number.isInteger(params.count) || params.count < 1) {
         errors.push(`${where}: count must be an integer ≥ 1`);
       }
@@ -769,6 +790,13 @@ function checkEffect(where, effect) {
       checkOneOf(where, 'opponentKey', parameters.opponentKey, npcKeys);
       if (parameters.playerDeckKey !== undefined && typeof parameters.playerDeckKey !== 'string') {
         errors.push(`${where}: playerDeckKey must be a string`);
+      }
+      if (parameters.opponentDeckKey !== undefined) {
+        if (typeof parameters.opponentDeckKey !== 'string' || !parameters.opponentDeckKey.trim()) {
+          errors.push(`${where}: opponentDeckKey must be a non-empty string`);
+        } else {
+          checkOneOf(where, 'opponentDeckKey', parameters.opponentDeckKey, npcDeckKeys);
+        }
       }
       if (parameters.isLeagueMatch !== undefined && typeof parameters.isLeagueMatch !== 'boolean') {
         errors.push(`${where}: isLeagueMatch must be a boolean`);

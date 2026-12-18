@@ -1,4 +1,4 @@
-import type { Ante, Deck, Npc } from '../_model';
+import type { Ante, CardTemplate, Deck, Npc } from '../_model';
 import { bs, saveStateToLocalStorage } from '../_state';
 import { gs } from '../_state/main.svelte';
 import { getRandomFromArray } from '../_utils/random';
@@ -20,7 +20,8 @@ export async function initOngoingBattle(
   deck: Deck,
   requestedFoeDeck?: Deck,
   isLeagueMatch: boolean = false,
-  ante?: Ante
+  ante?: Ante,
+  foeCollection?: CardTemplate[]
 ) {
   const foeDeck = requestedFoeDeck || pickNpcDeck(foe.key);
   gs.ongoingBattle = {
@@ -29,8 +30,9 @@ export async function initOngoingBattle(
     opponentDeck: foeDeck,
     isLeagueMatch,
     ...(ante ? { ante } : {}),
+    ...(foeCollection ? { opponentCollection: foeCollection } : {}),
   };
-  initBattle(foe.key, deck, foeDeck);
+  initBattle(foe.key, deck, foeDeck, foeCollection);
   // Persist before any battle turns so reload does not drop back to a pre-match scene
   // with actions already cleared.
   saveStateToLocalStorage();
@@ -45,7 +47,9 @@ export function recordBattleResult(won: boolean) {
     recordLeagueMatchResult(won);
   }
   const isGuardian = !!gs.ongoingBattle.guardianPlaceKey;
-  if (!isGuardian) {
+  // A post-match event node already narrates the result; skip the generic win/loss line.
+  const resumesEventNode = !!gs.ongoingBattle.resume;
+  if (!isGuardian && !resumesEventNode) {
     void narrateMatchResult(won, gs.ongoingBattle.opponentKey);
   }
   if (bs.players.length > 0) {

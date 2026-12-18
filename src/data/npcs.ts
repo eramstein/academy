@@ -29,6 +29,7 @@ function createDefaultNpc(): Omit<Npc, 'key' | 'name' | 'attributes' | 'gender' 
       [ResourceType.Silver]: 0,
       [ResourceType.Moxes]: 0,
       [ResourceType.MollysBeads]: 0,
+      [ResourceType.FaridPearls]: 0,
       [ResourceType.SchlupakMushrooms]: 0,
       [ResourceType.Dreamspheres]: 0,
       [ResourceType.SchlupakSpores]: 0,

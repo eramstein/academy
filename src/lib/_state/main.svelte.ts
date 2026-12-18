@@ -53,6 +53,11 @@ export const loadGameStateFromLocalStorage = async (id: string) => {
       }
       gs.storyTags = storyTags;
       delete (gs as { events?: unknown }).events;
+      // Older saves predate later resource types (e.g. Farid's Pearls).
+      gs.player.resources = {
+        ...defaultGameState.player.resources,
+        ...gs.player.resources,
+      };
       // Older saves predate player focus.
       if (typeof gs.player.focus !== 'number') {
         gs.player.focus = defaultGameState.player.focus;

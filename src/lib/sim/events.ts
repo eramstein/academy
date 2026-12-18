@@ -28,6 +28,7 @@ import { SceneActionTemplates } from './actions';
 import { getActivityIllustrationRefs, probeFirstExistingImage } from './activity-image';
 import { getCharactersAtScene } from './characters';
 import { resolveRelationTag, updateRelationArc } from './effects/relations';
+import { countPlayerLeagueMatchLosses } from './league';
 import { getCurrentScheduledActivity } from './schedule';
 import { getWeekDay } from './time';
 
@@ -64,6 +65,8 @@ export interface EventTriggerParameters {
   [EventTriggerType.MatchesLost]: { characterKey: string; count: number };
   /** Character appears at least `count` times in `league.pastWinners`. */
   [EventTriggerType.LeaguesWon]: { characterKey: string; count: number };
+  /** Player has lost at least `count` league matches (career total). */
+  [EventTriggerType.LeagueMatchesLost]: { count: number };
   /**
    * `gs.storyTags[tag]` vs `value` (auto-stamped event keys or `add_story_tag`).
    * Positive `value` = at least; `value: -1` = absent (missing or 0);
@@ -485,6 +488,8 @@ function doesTriggerMatch(trigger: EventTrigger, eventKey: string): boolean {
       return checkMatchesLost(trigger);
     case EventTriggerType.LeaguesWon:
       return checkLeaguesWon(trigger);
+    case EventTriggerType.LeagueMatchesLost:
+      return checkLeagueMatchesLost(trigger);
     case EventTriggerType.StoryTag:
       return checkStoryTag(trigger);
     case EventTriggerType.RelationTag:
@@ -562,6 +567,12 @@ function checkLeaguesWon(
     (winnerKey) => winnerKey === characterKey
   ).length;
   return wins >= count;
+}
+
+function checkLeagueMatchesLost(
+  trigger: Extract<EventTrigger, { triggerType: EventTriggerType.LeagueMatchesLost }>
+): boolean {
+  return countPlayerLeagueMatchLosses() >= trigger.parameters.count;
 }
 
 function checkStoryTag(

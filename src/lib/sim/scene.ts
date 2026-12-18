@@ -81,7 +81,7 @@ Optionless events resolve immediately (narrate + effects) and do not hold the sc
 An option nextNode (or a skill-check successNode / failureNode) opens another beat of the same event
 instead of ending it. That beat does not stamp the event again.
 A start_match effect defers nextNode and follow_up_event until the Battle view closes
-(see resumeEventAfterBattle).
+(see resumeEventAfterBattle). When a nextNode is parked, generic match-result narration is skipped.
 */
 
 const MAX_OPTIONAL_OFFERS = 3;

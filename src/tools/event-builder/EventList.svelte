@@ -152,6 +152,9 @@
       const { characterKey, count } = trigger.parameters;
       return `${trigger.triggerType}: ${characterKey} ≥${count}`;
     }
+    if (trigger.triggerType === EventTriggerType.LeagueMatchesLost) {
+      return `${trigger.triggerType}: ≥${trigger.parameters.count}`;
+    }
     if (trigger.triggerType === EventTriggerType.StoryTag) {
       const { tag, value } = trigger.parameters;
       if (value === -1) return `${trigger.triggerType}: ${tag} absent`;

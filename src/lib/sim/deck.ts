@@ -35,6 +35,52 @@ function getNpcDeckByCharacterKey(characterKey: string): DeckBlueprint | undefin
   return path ? npcDeckModules[path] : undefined;
 }
 
+function normalizeDeckKey(deckKey: string): string {
+  return deckKey.replace(/-/g, '_');
+}
+
+/** Authored `npc_decks` blueprint, matched by JSON `key` or filename stem. */
+export function getNpcDeckBlueprint(deckKey: string): DeckBlueprint | undefined {
+  const wanted = normalizeDeckKey(deckKey);
+  for (const [modulePath, blueprint] of Object.entries(npcDeckModules)) {
+    const fileStem =
+      modulePath
+        .split(/[/\\]/)
+        .pop()
+        ?.replace(/\.json$/, '') ?? '';
+    if (normalizeDeckKey(fileStem) === wanted || normalizeDeckKey(blueprint.key) === wanted) {
+      return blueprint;
+    }
+  }
+  return undefined;
+}
+
+/** Battle-ready deck plus ephemeral collection from an authored NPC deck blueprint. */
+export function loadNpcBattleDeck(
+  deckKey: string
+): { deck: Deck; collection: CardTemplate[] } | undefined {
+  const blueprint = getNpcDeckBlueprint(deckKey);
+  if (!blueprint) return undefined;
+
+  const collection: CardTemplate[] = [];
+  const claim = (template: CardTemplate) => {
+    const card = makeUniqueId(template);
+    collection.push(card);
+    return card;
+  };
+  const cards = blueprint.cards.map(claim);
+  const lands = blueprint.lands.map(claim);
+  return {
+    deck: {
+      key: blueprint.key,
+      name: blueprint.name,
+      cards: cards.map((card) => card.id),
+      lands: lands.map((land) => land.id),
+    },
+    collection,
+  };
+}
+
 export function redeemBaseDeck(baseDeck: DeckBlueprint, character: Character) {
   const cardsWithIds = baseDeck.cards.map((template) => claimDeckCard(template, character));
   const landsWithIds = baseDeck.lands.map((template) => claimDeckCard(template, character));

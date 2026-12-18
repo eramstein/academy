@@ -269,6 +269,7 @@ event selected by the scene scheduler (forced/priority, then period room).
 | `matches_won`        | `{ characterKey, count }`                                          | Wins vs that NPC ≥ `count`.                                                             |
 | `matches_lost`       | `{ characterKey, count }`                                          | Losses vs that NPC ≥ `count`.                                                           |
 | `leagues_won`        | `{ characterKey, count }`                                          | Appearances in `league.pastWinners` ≥ `count`; `characterKey` may be `"player"`.        |
+| `league_matches_lost` | `{ count }`                                                       | Player league losses ≥ `count` (career total from NPC `matchesRecord.lost`).            |
 | `story_tag`          | `{ tag: "molly-f1", value: 1 }`                                    | Positive `value` → `gs.storyTags[tag]` ≥ `value`. `value: -1` = tag absent. `value ≤ -2` → tag inferior to `|value|` (`current < |value|`). Event keys auto-stamp on fire. |
 | `relation_tag`       | `{ characterKey, relationTag }`                                    | NPC has that `RelationTag` on `relationTags`. Optional `value: -1` = tag absent.        |
 | `known_traits`       | `{ characterKey, count }`                                          | NPC `knownTraits.length` ≥ `count`.                                                     |
@@ -299,6 +300,7 @@ event selected by the scene scheduler (forced/priority, then period room).
 | Knows at least N traits about \<NPC\>                              | `known_traits` `{ characterKey, count }`                                |
 | Last / previous match was won                                      | `last_match_won` `{}`                                                   |
 | Last / previous match was lost                                     | `last_match_lost` `{}`                                                  |
+| After a league loss / lost at least N league matches               | `league_matches_lost` `{ count }` (default `count: 1`)                  |
 | Owns / has crafted artifact \<patternKey\>                         | `artifact_owned` `{ patternKey }`                                       |
 | Has / at least N \<resource\> (e.g. magic_dust)                    | `resource_owned` `{ resourceType, value }` (positive = at least)        |
 | Has / at least N gold                                              | `gold_owned` `{ value }` (positive = at least)                          |

@@ -52,6 +52,7 @@ export const defaultGameState: GameState = {
       [ResourceType.Silver]: 2,
       [ResourceType.Moxes]: 2,
       [ResourceType.MollysBeads]: 0,
+      [ResourceType.FaridPearls]: 0,
       [ResourceType.SchlupakMushrooms]: 0,
       [ResourceType.Dreamspheres]: 2,
       [ResourceType.SchlupakSpores]: 0,

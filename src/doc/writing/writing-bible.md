@@ -47,13 +47,23 @@ This document records agreed narrative conventions for Academy's hand-authored R
 
 ## Event Markdown convention
 
-Use this structure for polished event drafts (the IDE workflow handles JSON conversion):
+Use this structure for polished event drafts (the IDE workflow handles JSON conversion).
+
+### Trigger, place and NPC emotion
+
+- **Trigger:** Use a simple minimum day, such as `Day 12+`. Add morning, afternoon or evening only if the period matters to the scene. Include relevant story tags, relationship thresholds, prior events, activity conditions and manual/automatic or once-only activation as appropriate. Do not invent a closing day merely to pace an event; use an end condition only when the story or the user's explicit brief requires it.
+- **Place:** Specify one concrete place key separately, e.g. `**Place:** academy_courtyard`. Do not put an NPC's whereabouts, presence or availability in the trigger. Do not add a player-location trigger to duplicate the Place field.
+- **Scene participants:** Bring other NPCs who are necessary for the scene to that place through explicit root effects (e.g. `- Move NPC molly to academy_courtyard.`). If another NPC becomes necessary only later, move that NPC in the appropriate node's **On enter** or option's **Outcomes** instead. Use the event system's existing movement behavior for the primary NPC; do not make an event depend on chance NPC co-location. Do not move incidental NPCs who are not needed.
+- **NPC emotion:** When appropriate, specify the main NPC's portrait emotion, e.g. `**NPC Emotion:** farid — happy`. Identify the NPC and use an established emotion key where known; otherwise provide a simple descriptive emotion suitable for the available portrait set. Add an emotion to a node when the character's expression meaningfully changes. Omit it when a neutral/default expression or a dedicated scene illustration is sufficient.
+- **Output:** When drafting an individual event in chat, provide the full Markdown source in a fenced Markdown code block so it can be copied directly.
 
 ```markdown
 # Event: [Title]
 
 **Event ID:** `character_event_id`
-**Trigger:** [Conditions in prose]
+**Trigger:** [Day N+, optional period, relevant gameplay/story conditions, activation]
+**Place:** [One existing place key, e.g. academy_courtyard]
+**NPC Emotion:** [NPC key — emotion; omit when not applicable]
 **Invitation:** [One sentence shown with the title when the player can choose to start this event. Omit for silent events.]
 
 ## Text
@@ -74,7 +84,8 @@ Use this structure for polished event drafts (the IDE workflow handles JSON conv
 
 ## Effects
 
-- [Unconditional changes, including character-sheet discoveries and chat topics (memory or lore); omit or say none if not applicable]
+- [Move any other NPCs required by the opening to the event place.]
+- [Other unconditional changes, including character-sheet discoveries and chat topics (memory or lore); omit or say none if not applicable]
 
 ## Options
 
@@ -223,7 +234,7 @@ Emma takes her seat across from you, carefully arranging her cards.
 "Emma Delamain," she introduces herself, offering her hand. "And you must be Antonio Fibonacci. A pleasure."
 ```
 
-**Event activation:** Eligible events play automatically when selected by the event scheduler. Trigger conditions govern availability.
+**Event activation:** Eligible events play automatically when selected by the event scheduler. Trigger conditions govern availability, while the separate Place field specifies the scene location. Character presence is not a trigger requirement; establish necessary participants through NPC movement effects.
 
 Keep the **choice label** distinct from the **post-choice narration**; avoid spoiling outcomes in the label. Event IDs and tags should be stable and consistent across files. This is an editorial format, not a JSON schema.
 
@@ -255,4 +266,4 @@ See `emma.md` for Emma's detailed voice and characterization. Add separate voice
 
 ## Version note
 
-Initial guide compiled from the Emma first-encounter collaboration, October 2026. Expand with approved examples of a serious scene, romantic scene, and adventure scene when available.
+Initial guide compiled from the Emma first-encounter collaboration, October 2026. Updated December 18, 2026: event-place metadata, NPC movement effects instead of presence triggers, minimum-day notation, portrait emotion metadata, and copyable Markdown output. Expand with approved examples of a serious scene, romantic scene, and adventure scene when available.

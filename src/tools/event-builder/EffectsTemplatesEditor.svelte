@@ -170,7 +170,13 @@
       case EventEffectType.UseFocus:
         return { amount: 1 };
       case EventEffectType.StartMatch:
-        return { opponentKey: '', playerDeckKey: '', isLeagueMatch: false, ante: undefined };
+        return {
+          opponentKey: '',
+          playerDeckKey: '',
+          opponentDeckKey: '',
+          isLeagueMatch: false,
+          ante: undefined,
+        };
       case EventEffectType.NewLeagueSeason:
         return { winnerKey: null };
       case EventEffectType.AddPossession:
@@ -618,6 +624,14 @@
                 aria-label="Player deck key"
                 oninput={(e) =>
                   setParameter(i, 'playerDeckKey', (e.currentTarget as HTMLInputElement).value)}
+              />
+              <input
+                class="input arg"
+                value={effect.parameters.opponentDeckKey ?? ''}
+                placeholder="opponent deck (optional)"
+                aria-label="Opponent deck key"
+                oninput={(e) =>
+                  setParameter(i, 'opponentDeckKey', (e.currentTarget as HTMLInputElement).value)}
               />
               <label class="check">
                 <input

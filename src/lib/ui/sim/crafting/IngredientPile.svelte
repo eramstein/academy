@@ -33,6 +33,7 @@
     [ResourceType.MagicDust]: 'Inspiration',
     [ResourceType.Moxes]: 'Erudition',
     [ResourceType.MollysBeads]: 'Unique',
+    [ResourceType.FaridPearls]: 'Unique',
     [ResourceType.SchlupakMushrooms]: 'Unique',
     [ResourceType.SchlupakSpores]: 'Unique',
   };

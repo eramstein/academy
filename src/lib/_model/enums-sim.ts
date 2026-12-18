@@ -152,6 +152,8 @@ export enum EventTriggerType {
   MatchesWon = 'matches_won',
   MatchesLost = 'matches_lost',
   LeaguesWon = 'leagues_won',
+  /** Player has lost at least `count` league matches (career total). */
+  LeagueMatchesLost = 'league_matches_lost',
   StoryTag = 'story_tag',
   /** NPC has (or lacks) a `RelationTag` on `relationTags`. */
   RelationTag = 'relation_tag',
@@ -189,6 +191,7 @@ export enum ResourceType {
   IthildinCrystal = 'ithildin_crystal',
   // Unique resources
   MollysBeads = 'mollys_beads',
+  FaridPearls = 'farid_pearls',
 }
 
 export enum JobType {

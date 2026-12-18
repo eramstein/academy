@@ -70,8 +70,8 @@ const COST_ALIASES: Record<string, ResourceType> = {
   magicDust: ResourceType.MagicDust,
   magic_dust: ResourceType.MagicDust,
   mox: ResourceType.Moxes,
-  mollysBeads: ResourceType.MollysBeads,
   mollys_beads: ResourceType.MollysBeads,
+  farid_pearls: ResourceType.FaridPearls,
   schlupakMushrooms: ResourceType.SchlupakMushrooms,
   schlupak_mushrooms: ResourceType.SchlupakMushrooms,
   schlupakDreamspheres: ResourceType.Dreamspheres,
@@ -104,10 +104,7 @@ export function dreamsphereStock(): number {
   return gs.player.resources?.[ResourceType.Dreamspheres] ?? 0;
 }
 
-export function canPayArtifactCell(
-  color: CardColor,
-  payment: ArtifactCellPayment
-): boolean {
+export function canPayArtifactCell(color: CardColor, payment: ArtifactCellPayment): boolean {
   if (payment === 'dreamsphere') return dreamsphereStock() > 0;
   return (gs.player.colorMasteryPoints?.[color] ?? 0) > 0;
 }
@@ -435,5 +432,6 @@ function amountOnHand(key: 'gold' | ResourceType): number {
 function costLabel(key: 'gold' | ResourceType): string {
   if (key === 'gold') return 'Gold';
   if (key === ResourceType.MollysBeads) return "Molly's Beads";
+  if (key === ResourceType.FaridPearls) return "Farid's Pearls";
   return key.replace(/_/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 }

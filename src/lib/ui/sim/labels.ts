@@ -7,5 +7,6 @@ export function titleWord(value: string): string {
 
 export function resourceLabel(type: ResourceType): string {
   if (type === ResourceType.MollysBeads) return "Molly's Beads";
+  if (type === ResourceType.FaridPearls) return "Farid's Pearls";
   return titleWord(type);
 }

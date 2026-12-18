@@ -57,6 +57,7 @@
       [EventTriggerType.MatchesWon]: { characterKey: '', count: 1 },
       [EventTriggerType.MatchesLost]: { characterKey: '', count: 1 },
       [EventTriggerType.LeaguesWon]: { characterKey: '', count: 1 },
+      [EventTriggerType.LeagueMatchesLost]: { count: 1 },
       [EventTriggerType.StoryTag]: { tag: '', value: 1 },
       [EventTriggerType.RelationTag]: {
         characterKey: '',
@@ -330,6 +331,15 @@
               bind:value={trigger.parameters.count}
               aria-label="Leagues won count"
               title="Requires league.pastWinners appearances ≥ count for this character"
+            />
+          {:else if trigger.triggerType === EventTriggerType.LeagueMatchesLost}
+            <input
+              class="input narrow"
+              type="number"
+              min="1"
+              bind:value={trigger.parameters.count}
+              aria-label="League matches lost count"
+              title="Requires the player to have lost at least this many league matches"
             />
           {:else if trigger.triggerType === EventTriggerType.StoryTag}
             <input

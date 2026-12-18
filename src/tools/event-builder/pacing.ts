@@ -423,6 +423,13 @@ function triggerMatches(trigger: EventTrigger, world: PacingWorld, eventKey: str
     }
     case EventTriggerType.LeaguesWon:
       return (world.leaguesWon[trigger.parameters.characterKey] ?? 0) >= trigger.parameters.count;
+    case EventTriggerType.LeagueMatchesLost: {
+      const losses = Object.values(world.characters).reduce(
+        (sum, npc) => sum + (npc.matchesLost ?? 0),
+        0
+      );
+      return losses >= trigger.parameters.count;
+    }
     case EventTriggerType.StoryTag: {
       const { tag, value } = trigger.parameters;
       const current = world.storyTags[tag] ?? 0;

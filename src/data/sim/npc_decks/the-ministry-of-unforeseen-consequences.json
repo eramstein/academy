@@ -1,0 +1,907 @@
+{
+  "key": "the_ministry_of_unforeseen_consequences",
+  "name": "The Ministry of Unforeseen Consequences",
+  "cards": [
+    {
+      "id": "luring_enchantress",
+      "name": "Luring Enchantress",
+      "type": "unit",
+      "cost": 1,
+      "power": 1,
+      "maxHealth": 1,
+      "retaliate": 0,
+      "colors": [
+        {
+          "color": "blue",
+          "count": 3
+        }
+      ],
+      "unitTypes": ["human"],
+      "abilities": [
+        {
+          "trigger": {
+            "type": "On Deploy",
+            "range": {
+              "self": true
+            }
+          },
+          "actions": [
+            {
+              "effect": {
+                "name": "forceMoveUnit",
+                "args": {}
+              },
+              "targets": [
+                {
+                  "type": "unit_ennemies",
+                  "count": 1
+                },
+                {
+                  "type": "cell_enemy",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "imageFileName": "luring_enchantress"
+    },
+    {
+      "id": "angry_lizard",
+      "name": "Angry Lizard",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "maxHealth": 1,
+      "retaliate": 0,
+      "colors": [
+        {
+          "color": "red",
+          "count": 1
+        }
+      ],
+      "unitTypes": ["beast"],
+      "abilities": [
+        {
+          "trigger": {
+            "type": "On Deploy",
+            "range": {
+              "self": true
+            }
+          },
+          "actions": [
+            {
+              "effect": {
+                "name": "damageUnit",
+                "args": {
+                  "damage": 2
+                }
+              },
+              "targets": [
+                {
+                  "type": "unit",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "imageFileName": "angry_lizard"
+    },
+    {
+      "id": "lightning_bolt",
+      "name": "Lightning Bolt",
+      "type": "spell",
+      "cost": 1,
+      "colors": [
+        {
+          "color": "red",
+          "count": 3
+        }
+      ],
+      "actions": [
+        {
+          "effect": {
+            "name": "damageUnit",
+            "args": {
+              "damage": 3
+            }
+          },
+          "targets": [
+            {
+              "type": "unit"
+            }
+          ]
+        }
+      ],
+      "imageFileName": "lightning_bolt"
+    },
+    {
+      "id": "panicked_student",
+      "name": "Panicked Student",
+      "type": "unit",
+      "cost": 2,
+      "power": 1,
+      "maxHealth": 1,
+      "retaliate": 0,
+      "colors": [
+        {
+          "color": "blue",
+          "count": 1
+        }
+      ],
+      "unitTypes": ["human"],
+      "abilities": [
+        {
+          "trigger": {
+            "type": "On Deploy",
+            "range": {
+              "self": true
+            }
+          },
+          "actions": [
+            {
+              "effect": {
+                "name": "cycleCards",
+                "args": {}
+              },
+              "targets": [
+                {
+                  "type": "hand_card",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "imageFileName": "panicked_student"
+    },
+    {
+      "id": "tricky_move",
+      "name": "Tricky Move",
+      "type": "spell",
+      "cost": 2,
+      "colors": [
+        {
+          "color": "blue",
+          "count": 2
+        }
+      ],
+      "actions": [
+        {
+          "effect": {
+            "name": "swapUnits",
+            "args": {}
+          },
+          "targets": [
+            {
+              "type": "unit",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "imageFileName": "tricky_move"
+    },
+    {
+      "id": "gifted_apprentice",
+      "name": "Gifted Apprentice",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "maxHealth": 2,
+      "retaliate": 0,
+      "colors": [
+        {
+          "color": "red",
+          "count": 1
+        },
+        {
+          "color": "blue",
+          "count": 1
+        }
+      ],
+      "unitTypes": ["human"],
+      "abilities": [
+        {
+          "trigger": {
+            "type": "On Reach",
+            "range": {
+              "self": true
+            }
+          },
+          "actions": [
+            {
+              "effect": {
+                "name": "staticKeyword",
+                "args": {
+                  "abilityName": "gifted1",
+                  "keyword": "moveAndAttack"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "imageFileName": "gifted_apprentice"
+    },
+    {
+      "id": "whirling_dervishes",
+      "name": "Whirling Dervishes",
+      "type": "unit",
+      "cost": 3,
+      "power": 1,
+      "maxHealth": 1,
+      "retaliate": 0,
+      "colors": [
+        {
+          "color": "red",
+          "count": 1
+        },
+        {
+          "color": "blue",
+          "count": 1
+        }
+      ],
+      "abilities": [
+        {
+          "trigger": {
+            "type": "On Card Drawn",
+            "range": {
+              "self": true
+            }
+          },
+          "actions": [
+            {
+              "effect": {
+                "name": "staticStats",
+                "args": {
+                  "power": 1,
+                  "maxHealth": 1
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "imageFileName": "whirling_dervishes"
+    },
+    {
+      "id": "wisdom_of_old",
+      "name": "Wisdom of Old",
+      "type": "spell",
+      "cost": 2,
+      "colors": [
+        {
+          "color": "red",
+          "count": 1
+        },
+        {
+          "color": "blue",
+          "count": 1
+        }
+      ],
+      "actions": [
+        {
+          "effect": {
+            "name": "regrowCard",
+            "args": {}
+          },
+          "targets": [
+            {
+              "type": "graveyard_card",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "imageFileName": "wisdom_of_old"
+    },
+    {
+      "id": "zizany",
+      "name": "Zizany",
+      "type": "spell",
+      "cost": 2,
+      "colors": [
+        {
+          "color": "red",
+          "count": 2
+        },
+        {
+          "color": "blue",
+          "count": 2
+        }
+      ],
+      "actions": [
+        {
+          "effect": {
+            "name": "fight",
+            "args": {
+              "mutual": "true",
+              "sameSidePossible": "true"
+            }
+          },
+          "targets": [
+            {
+              "type": "unit",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "imageFileName": "zizany"
+    },
+    {
+      "id": "flying_carpet",
+      "name": "Flying Carpet",
+      "type": "unit",
+      "cost": 4,
+      "power": 0,
+      "maxHealth": 4,
+      "retaliate": 0,
+      "colors": [
+        {
+          "color": "red",
+          "count": 1
+        },
+        {
+          "color": "blue",
+          "count": 2
+        }
+      ],
+      "keywords": {
+        "flying": true
+      },
+      "abilities": [
+        {
+          "trigger": {
+            "type": "Static",
+            "staticRecompute": ["On Death", "On Deploy", "After Moving"]
+          },
+          "actions": [
+            {
+              "effect": {
+                "name": "staticKeyword",
+                "args": {
+                  "abilityName": "flyingCarpet",
+                  "keyword": "flying",
+                  "range": {
+                    "sameRow": true,
+                    "allies": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "imageFileName": "flying_carpet"
+    },
+    {
+      "id": "fishermans_ifrit",
+      "name": "Fisherman's Ifrit",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "maxHealth": 6,
+      "retaliate": 3,
+      "colors": [
+        {
+          "color": "red",
+          "count": 1
+        },
+        {
+          "color": "blue",
+          "count": 2
+        }
+      ],
+      "unitTypes": ["spirit"],
+      "abilities": [
+        {
+          "trigger": {
+            "type": "On Turn Start",
+            "range": {
+              "self": true
+            }
+          },
+          "actions": [
+            {
+              "effect": {
+                "name": "staticStats",
+                "args": {
+                  "power": 1,
+                  "maxHealth": 1,
+                  "range": {
+                    "ennemies": true,
+                    "sameRow": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "imageFileName": "fishermans_ifrit"
+    },
+    {
+      "id": "unstable_bridge",
+      "name": "Unstable Bridge",
+      "type": "spell",
+      "cost": 4,
+      "colors": [
+        {
+          "color": "red",
+          "count": 1
+        },
+        {
+          "color": "blue",
+          "count": 1
+        }
+      ],
+      "actions": [
+        {
+          "effect": {
+            "name": "bounceUnit",
+            "args": {
+              "range": {
+                "sameRow": true
+              }
+            }
+          },
+          "targets": [
+            {
+              "type": "unit",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "imageFileName": "unstable_bridge"
+    },
+    {
+      "id": "stroke_of_genius",
+      "name": "Stroke of Genius",
+      "type": "spell",
+      "cost": 4,
+      "colors": [
+        {
+          "color": "red",
+          "count": 1
+        },
+        {
+          "color": "blue",
+          "count": 2
+        }
+      ],
+      "actions": [
+        {
+          "effect": {
+            "name": "tutorCard",
+            "args": {}
+          },
+          "targets": [
+            {
+              "type": "deck_card",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "imageFileName": "stroke_of_genius"
+    },
+    {
+      "id": "basic_research",
+      "name": "Basic Research",
+      "type": "spell",
+      "cost": 3,
+      "colors": [
+        {
+          "color": "blue",
+          "count": 1
+        }
+      ],
+      "actions": [
+        {
+          "effect": {
+            "name": "drawCard",
+            "args": {
+              "cardCount": 2
+            }
+          }
+        }
+      ],
+      "imageFileName": "basic_research"
+    },
+    {
+      "id": "teleport",
+      "name": "Teleport",
+      "type": "spell",
+      "cost": 4,
+      "colors": [
+        {
+          "color": "blue",
+          "count": 3
+        }
+      ],
+      "actions": [
+        {
+          "effect": {
+            "name": "forceMoveUnit",
+            "args": {}
+          },
+          "targets": [
+            {
+              "type": "unit_ennemies",
+              "count": 1
+            },
+            {
+              "type": "cell_enemy",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "effect": {
+            "name": "drawCard",
+            "args": {
+              "cardCount": 1
+            }
+          }
+        }
+      ],
+      "imageFileName": "teleport"
+    },
+    {
+      "id": "dunyazad",
+      "name": "Dunyazad",
+      "type": "unit",
+      "cost": 4,
+      "power": 2,
+      "maxHealth": 1,
+      "retaliate": 0,
+      "colors": [
+        {
+          "color": "red",
+          "count": 1
+        },
+        {
+          "color": "blue",
+          "count": 3
+        }
+      ],
+      "unitTypes": ["human"],
+      "keywords": {
+        "moveAndAttack": true
+      },
+      "abilities": [
+        {
+          "trigger": {
+            "type": "After Moving"
+          },
+          "actions": [
+            {
+              "effect": {
+                "name": "bounceUnit",
+                "args": {
+                  "range": {
+                    "sameRow": true,
+                    "allies": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "imageFileName": "dunyazad"
+    },
+    {
+      "id": "kobold_candle_enjoyer",
+      "name": "Kobold Candle Enjoyer",
+      "imageFileName": "kobold_candle_enjoyer",
+      "cost": 3,
+      "colors": [
+        {
+          "color": "red",
+          "count": 3
+        }
+      ],
+      "type": "unit",
+      "power": 6,
+      "maxHealth": 6,
+      "retaliate": 3,
+      "unitTypes": ["greenskin"],
+      "abilities": [
+        {
+          "trigger": {
+            "type": "On Deploy",
+            "range": {
+              "self": true
+            }
+          },
+          "actions": [
+            {
+              "effect": {
+                "name": "summon",
+                "args": {
+                  "summonedUnit": {
+                    "id": "candle",
+                    "name": "Candle",
+                    "imageFileName": "candle",
+                    "cost": 0,
+                    "colors": [],
+                    "type": "unit",
+                    "power": 0,
+                    "maxHealth": 1,
+                    "retaliate": 0,
+                    "abilities": [
+                      {
+                        "trigger": {
+                          "type": "On Death",
+                          "range": {
+                            "self": true
+                          }
+                        },
+                        "actions": [
+                          {
+                            "effect": {
+                              "name": "damageUnit",
+                              "args": {
+                                "damage": 6,
+                                "range": {
+                                  "all": true,
+                                  "unitType": "greenskin"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "randomPositions": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alahmar_djinn",
+      "name": "Al-ahmar Djinn",
+      "type": "unit",
+      "cost": 5,
+      "power": 6,
+      "maxHealth": 6,
+      "retaliate": 2,
+      "colors": [
+        {
+          "color": "red",
+          "count": 3
+        },
+        {
+          "color": "blue",
+          "count": 1
+        }
+      ],
+      "unitTypes": ["spirit"],
+      "keywords": {
+        "ranged": true,
+        "resist": 1
+      },
+      "abilities": [
+        {
+          "trigger": {
+            "type": "On Turn Start",
+            "range": {
+              "self": true
+            }
+          },
+          "actions": [
+            {
+              "effect": {
+                "name": "damagePlayer",
+                "args": {
+                  "damage": 1,
+                  "opposingPlayer": false
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "imageFileName": "alahmar_djinn"
+    },
+    {
+      "id": "desert_storm",
+      "name": "Desert Storm",
+      "type": "spell",
+      "cost": 8,
+      "colors": [
+        {
+          "color": "red",
+          "count": 2
+        },
+        {
+          "color": "blue",
+          "count": 2
+        }
+      ],
+      "actions": [
+        {
+          "effect": {
+            "name": "combine",
+            "args": {
+              "effectTemplates": [
+                {
+                  "name": "applyUnitStatus",
+                  "args": {
+                    "statusType": "stun",
+                    "duration": 1,
+                    "range": {
+                      "sameColumn": true
+                    }
+                  }
+                },
+                {
+                  "name": "damageUnit",
+                  "args": {
+                    "damage": 1,
+                    "range": {
+                      "sameColumn": true
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "targets": [
+            {
+              "type": "unit",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "imageFileName": "desert_storm"
+    },
+    {
+      "id": "lightning_bolt_2",
+      "name": "Lightning Bolt",
+      "type": "spell",
+      "cost": 1,
+      "colors": [
+        {
+          "color": "red",
+          "count": 3
+        }
+      ],
+      "actions": [
+        {
+          "effect": {
+            "name": "damageUnit",
+            "args": {
+              "damage": 3
+            }
+          },
+          "targets": [
+            {
+              "type": "unit"
+            }
+          ]
+        }
+      ],
+      "imageFileName": "lightning_bolt"
+    }
+  ],
+  "lands": [
+    {
+      "id": "mountain",
+      "name": "Mountain",
+      "colors": [
+        {
+          "color": "red",
+          "count": 1
+        }
+      ],
+      "health": 10,
+      "cost": 0,
+      "type": "land",
+      "imageFileName": "mountain"
+    },
+    {
+      "id": "island",
+      "name": "Island",
+      "colors": [
+        {
+          "color": "blue",
+          "count": 1
+        }
+      ],
+      "health": 10,
+      "cost": 0,
+      "type": "land",
+      "imageFileName": "island"
+    },
+    {
+      "id": "market",
+      "name": "Market",
+      "colors": [],
+      "health": 10,
+      "cost": 0,
+      "type": "land",
+      "abilities": [
+        {
+          "trigger": {
+            "type": "Activated"
+          },
+          "actions": [
+            {
+              "effect": {
+                "name": "drawCard",
+                "args": {
+                  "count": 1
+                }
+              }
+            }
+          ],
+          "cost": 1,
+          "exhausts": true
+        }
+      ],
+      "imageFileName": "market"
+    },
+    {
+      "id": "kobold_undercity",
+      "name": "Kobold Undercity",
+      "type": "land",
+      "cost": 0,
+      "colors": [
+        {
+          "color": "red",
+          "count": 1
+        }
+      ],
+      "health": 12,
+      "abilities": [
+        {
+          "trigger": {
+            "type": "On Turn Start"
+          },
+          "actions": [
+            {
+              "effect": {
+                "name": "summon",
+                "args": {
+                  "summonedUnit": {
+                    "id": "kobold_youngling",
+                    "name": "Kobold Youngling",
+                    "type": "unit",
+                    "cost": 0,
+                    "power": 0,
+                    "maxHealth": 1,
+                    "retaliate": 0,
+                    "colors": [
+                      {
+                        "color": "red",
+                        "count": 1
+                      }
+                    ],
+                    "imageFileName": "kobold_youngling"
+                  },
+                  "isRespawn": false,
+                  "randomPositions": "true"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "imageFileName": "kobold_undercity"
+    }
+  ]
+}

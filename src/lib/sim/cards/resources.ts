@@ -16,6 +16,7 @@ export const CARD_CRAFT_RESOURCE_TYPES: ResourceType[] = [
   ResourceType.Silver,
   ResourceType.Moxes,
   ResourceType.MollysBeads,
+  ResourceType.FaridPearls,
   ResourceType.SchlupakMushrooms,
   ResourceType.SchlupakSpores,
 ];
@@ -29,6 +30,7 @@ export const COMMON_RESOURCE_TYPES: ResourceType[] = [
 /** Unique materials for card crafting (at most one unit, one type per craft). */
 export const UNIQUE_RESOURCE_TYPES: ResourceType[] = [
   ResourceType.MollysBeads,
+  ResourceType.FaridPearls,
   ResourceType.SchlupakMushrooms,
   ResourceType.SchlupakSpores,
 ];
@@ -87,6 +89,8 @@ export function applyUniqueResourceEffects(cardTemplate: CardTemplate, resourceT
   switch (resourceType) {
     case ResourceType.MollysBeads:
       return applyMollysBeadsEffects(cardTemplate);
+    case ResourceType.FaridPearls:
+      return applyFaridPearlsEffects(cardTemplate);
     case ResourceType.SchlupakMushrooms:
       return applySchlupakMushroomsEffects(cardTemplate);
     case ResourceType.Dreamspheres:
@@ -136,6 +140,25 @@ function applyMollysBeadsEffects(cardTemplate: CardTemplate) {
       cardTemplate.unitTypes.push(UnitType.Beast);
     }
   }
+}
+
+const FARID_PEARL_BONUSES = ['power', 'maxHealth', 'retaliate'] as const;
+
+function addColorRequirement(cardTemplate: CardTemplate, color: CardColor) {
+  if (!cardTemplate.colors.map((c) => c.color).includes(color)) {
+    cardTemplate.colors.push({ color, count: 1 });
+  } else {
+    cardTemplate.colors.find((c) => c.color === color)!.count++;
+  }
+}
+
+// Farid's pearls add a red requirement and one random unit bonus:
+// +1 power, +1 maxHealth, or +1 retaliate
+function applyFaridPearlsEffects(cardTemplate: CardTemplate) {
+  addColorRequirement(cardTemplate, CardColor.Red);
+  if (!isUnitCard(cardTemplate)) return;
+  const bonus = FARID_PEARL_BONUSES[Math.floor(Math.random() * FARID_PEARL_BONUSES.length)];
+  cardTemplate[bonus]++;
 }
 
 // Schlupak mushrooms: creatures get poisonous +1 and retaliate +1;
