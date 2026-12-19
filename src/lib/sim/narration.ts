@@ -1,4 +1,5 @@
 import {
+  getCardImagePath,
   getEventImagePath,
   getEventImageRefs,
   resolveEventImageFileName,
@@ -205,6 +206,17 @@ export async function narrateMatchResult(won: boolean, opponentKey: string) {
   }
 
   narrateText(won ? 'Victory!' : 'Defeat...', { title, characterKey: opponentKey });
+}
+
+export function narrateLegendaryQuestSuccess(card: CardTemplate, prompt: string) {
+  narrate({
+    id: crypto.randomUUID(),
+    title: card.name,
+    text: `You fulfilled the quest: ${prompt}`,
+    type: NarrationType.LegendaryQuest,
+    imageUrl: getCardImagePath(card.imageFileName),
+    cardTemplates: [card],
+  });
 }
 
 export function narrateCraftingKnowledgeGain(gain: CraftingKnowledgeGain) {

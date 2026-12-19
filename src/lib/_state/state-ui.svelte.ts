@@ -35,6 +35,7 @@ export const defaultUiState: UiState = {
     },
     currentEffectIndex: 0,
     draggingCard: null,
+    legendaryQuestIntro: false,
   },
   modal: {
     visible: false,

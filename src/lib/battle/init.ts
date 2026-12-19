@@ -7,11 +7,13 @@ import {
   type Deck,
   type Land,
 } from '../_model';
-import { bs, gs } from '../_state';
+import { bs, gs, uiState } from '../_state';
 import { resolveDeckCards } from '../sim/deck';
 import { playAiTurn } from './ai/ai';
 import { drawCard, shuffleDeck } from './deck';
 import { initColorsFromLands } from './land';
+import { applyLegendaryChallengeSpells } from './legendary-challenge';
+import { dismissLegendaryQuestIntro } from '../sim/legendaries';
 
 export const defaultBattleState: BattleState = {
   turn: 0,
@@ -83,24 +85,43 @@ export const initBattle = (
   bs.players[0].hand.sort((a, b) => a.cost - b.cost);
   initColorsFromLands(bs.players[0]);
   initColorsFromLands(bs.players[1]);
-  if (!bs.isPlayersTurn) {
+  if (!bs.isPlayersTurn && !uiState.battle.legendaryQuestIntro) {
+    applyLegendaryChallengeSpells();
     playAiTurn();
   }
 };
+
+/** Close the match-start quest popup and let the opponent act if they go first. */
+export function resumeBattleAfterLegendaryIntro() {
+  dismissLegendaryQuestIntro();
+  if (!bs.isPlayersTurn && bs.playerIdWon === null && !uiState.isHeadless) {
+    applyLegendaryChallengeSpells();
+    playAiTurn();
+  }
+}
 
 function loadDeckCards(
   deck: Deck,
   collection: CardTemplate[],
   ownerPlayerId: number
 ): Card[] {
-  return resolveDeckCards(deck.cards, collection).map(
-    (card) =>
-      ({
-        ...card,
-        ownerPlayerId,
-        instanceId: crypto.randomUUID(),
-      }) as Card
-  );
+  return resolveDeckCards(deck.cards, collection).map((card) => {
+    const behavior = ownerPlayerId === 0 ? gs.legendaryCards?.[card.name] : undefined;
+    const activeQuests = behavior?.activeQuests ?? [];
+    return {
+      ...card,
+      ownerPlayerId,
+      instanceId: crypto.randomUUID(),
+      ...(activeQuests.length
+        ? {
+            legendary: {
+              quests: activeQuests.map((offer) => offer.quest),
+              rewards: activeQuests.flatMap((offer) => offer.rewards),
+            },
+          }
+        : {}),
+    } as Card;
+  });
 }
 
 function loadDeckLands(

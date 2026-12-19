@@ -61,7 +61,7 @@ Typical flow:
 
 1. Time / place → `scene.ts` builds the current scene (narration, events, actions).
 2. Player picks an **action** → `sim/actions/` (`_actions.ts` dispatch).
-3. Events fire from catalogs → `sim/events.ts` + **effects** in `sim/effects/` (`_effects.ts` + `EventEffectType`).
+3. Events fire from catalogs → `sim/events.ts` + **effects** in `sim/effects/` (`_effects.ts` + `EventEffectType`). Legendary quests fire the same way from `sim/legendaries.ts`, but only for cards already in `gs.legendaryCards`.
 4. Actions/effects mutate `gs`; narration goes through `narration.ts`.
 
 Important folders:
@@ -73,6 +73,7 @@ Important folders:
 | `sim/cards/` | Crafting, flavors, NPC card templates, budgets, creation |
 | `sim/scene.ts` / `scene-director.ts` | Scene assembly and multi-step direction |
 | `sim/events.ts` | Event template catalog, triggers, working set / progress |
+| `sim/legendaries.ts` | Legendary catalog, activate, quest triggers, match rewards |
 | `sim/chat-topics.ts` | Conversation topic runtime |
 | `sim/init.ts` | Default `GameState` + new-game init |
 
@@ -115,6 +116,7 @@ Use **Svelte 5** runes (`$state`, `$derived`, `$effect`, `$props`, `onclick`).
 | Chat topics | `src/data/sim/chat_topics/` | |
 | Artifacts | `src/data/sim/artifacts/` | |
 | Flavor templates | `src/data/sim/card_flavor_templates.json` | |
+| Legendary cards / quests | `src/data/sim/legendaries/*.json` | Loaded like NPC cards; activated into `gs.legendaryCards` |
 | Color pie / base decks | `src/data/color-pie.json`, `base-deck.ts` | |
 
 Local **mods** (`mods/<id>/events.json`, `images/...`): not in git; discovered via `/api/mods` in dev or `mods/index.json` in static builds. Toggle in settings (`disabledMods`).
@@ -141,6 +143,7 @@ Local **mods** (`mods/<id>/events.json`, `images/...`): not in git; discovered v
 | Card template from a description | skill: `create-card`; JSON is `serializeCard` in `src/tools/card-builder/model.ts` |
 | Types for a feature | `_model/model-sim.ts` or `model-battle.ts` (+ enums) |
 | Persist / migrate save fields | `_state/main.svelte.ts` load path + `defaultGameState` |
+| Legendary cards / quests | `sim/legendaries.ts` + `data/sim/legendaries/` |
 | Assets / icons | `public/assets/images/...` + `_utils/asset-paths.ts` |
 
 ## Agent guidance index

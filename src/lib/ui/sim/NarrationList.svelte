@@ -2,7 +2,7 @@
   import type { CardTemplate, Character, Narration } from '@/lib/_model';
   import { Emotion, NarrationType, ResourceType } from '@/lib/_model/enums-sim';
   import { gs } from '@/lib/_state/main.svelte';
-  import { getUiIconPath } from '@/lib/_utils/asset-paths';
+  import { getCardImagePath, getUiIconPath } from '@/lib/_utils/asset-paths';
   import { addCardToDeck } from '@/lib/sim/deck';
   import { acceptGiftCard } from '@/lib/sim/effects/gifts';
   import CardCompact from '@/lib/ui/cards/CardCompact.svelte';
@@ -366,6 +366,8 @@
     {@render periodSeparator(entry)}
   {:else if entry.type === NarrationType.MatchResult}
     {@render matchResult(entry, animate)}
+  {:else if entry.type === NarrationType.LegendaryQuest}
+    {@render legendaryQuest(entry, animate)}
   {:else if entry.type === NarrationType.CraftingKnowledge}
     {@render craftingKnowledge(entry, animate)}
   {:else if entry.type === NarrationType.Transaction}
@@ -531,6 +533,31 @@
   </div>
 {/snippet}
 
+{#snippet legendaryQuest(entry: Narration, animate: boolean)}
+  {@const card = entry.cardTemplates?.[0]}
+  {@const imageUrl = entry.imageUrl ?? (card ? getCardImagePath(card.imageFileName) : undefined)}
+  <div class="event-with-portrait legendary-quest">
+    {#if imageUrl}
+      <span class="event-portrait legendary-quest-art" aria-hidden="true">
+        <img src={imageUrl} alt="" class="event-scene-image" />
+      </span>
+    {/if}
+    <div class="narration-body">
+      {#if entry.title}
+        <h3 class="narration-title">{entry.title}</h3>
+      {/if}
+      <NarrationText
+        class="narration"
+        text={entry.text}
+        mentions={entry.mentions}
+        {animate}
+        onBeat={(beat) => onProgress?.(beat)}
+        onDone={() => onTextDone(entry)}
+      />
+    </div>
+  </div>
+{/snippet}
+
 {#snippet craftingKnowledge(entry: Narration, animate: boolean)}
   {#if entry.craftingKnowledgeGain}
     <CraftingKnowledgeNarration
@@ -692,6 +719,12 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
+  }
+
+  .legendary-quest-art {
+    width: 240px;
+    height: 240px;
+    aspect-ratio: 1;
   }
 
   .narration-pending {

@@ -3,6 +3,7 @@ import { PLACES, REGIONS } from '@/data/sim/places';
 import { type BattleState, type GameState, type UiState } from '../_model';
 import { defaultBattleState } from '../battle';
 import { rebuildWorkingEventTemplates } from '../sim/events';
+import { checkLegendaryQuestTriggers } from '../sim/legendaries';
 import { initChatTopics } from '../sim/chat-topics';
 import { defaultGameState, initSim } from '../sim/init';
 import { getGame, getLatestGame, saveGame, type SaveGame } from './save-games';
@@ -94,8 +95,12 @@ export const loadGameStateFromLocalStorage = async (id: string) => {
       if (!Array.isArray(gs.chatTopicTexts)) {
         gs.chatTopicTexts = [];
       }
+      if (!gs.legendaryCards) {
+        gs.legendaryCards = {};
+      }
       await initChatTopics({ keepExisting: true });
       rebuildWorkingEventTemplates();
+      checkLegendaryQuestTriggers();
       if (gs.scene.pendingPeriodEvent || gs.scene.periodEventOffer || gs.scene.selectingNextPlace) {
         gs.scene.actions = [];
       }

@@ -65,6 +65,8 @@ export type UiState = {
       playerId: number | null;
     };
     draggingCard: Card | null;
+    /** Match-start legendary quest popup still waiting to be dismissed. */
+    legendaryQuestIntro: boolean;
   };
   modal: {
     visible: boolean;

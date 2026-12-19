@@ -52,6 +52,7 @@ import {
   socialize,
   type SocializeParameters,
 } from './socialize';
+import { activateLegendary, type ActivateLegendaryParameters } from './legendary';
 import { getTradeCardActions, tradeCards, type TradeCardsParameters } from './trade';
 import { getShopActions, transaction, type TransactionParameters } from './transaction';
 import { wait } from './wait';
@@ -175,4 +176,6 @@ const actionFunctions: Record<
   [ActionType.TradeCards]: (parameters) => tradeCards(parameters as TradeCardsParameters),
   [ActionType.GatherResources]: (parameters) =>
     gatherResources(parameters as GatherResourcesParameters),
+  [ActionType.ActivateLegendary]: (parameters) =>
+    activateLegendary(parameters as ActivateLegendaryParameters),
 };

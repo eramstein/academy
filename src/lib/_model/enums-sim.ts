@@ -68,6 +68,7 @@ export enum ActionType {
   Invite = 'invite',
   TradeCards = 'trade_cards',
   GatherResources = 'gather_resources',
+  ActivateLegendary = 'activate_legendary',
 }
 
 export enum NarrationType {
@@ -78,6 +79,7 @@ export enum NarrationType {
   GiftCardChoice = 'gift_card_choice',
   NewPeriod = 'new_period',
   MatchResult = 'match_result',
+  LegendaryQuest = 'legendary_quest',
   CraftingKnowledge = 'crafting_knowledge',
   Transaction = 'transaction',
   JobResult = 'job_result',

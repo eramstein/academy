@@ -5,6 +5,7 @@
   import { loadCardTemplates } from './lib/sim/cards/npc-card-templates';
   import { loadMods } from './lib/mods';
   import { loadEventTemplates } from './lib/sim/events';
+  import { loadLegendaryCatalog } from './lib/sim/legendaries';
   import { handleKeybinds } from './lib/ui/_keybinds/keybinds';
   import Main from './lib/ui/Main.svelte';
   import Navigation from './lib/ui/Navigation.svelte';
@@ -24,6 +25,7 @@
       await loadMods();
       // Catalog must load before game state so progress can prune the in-memory working set.
       await loadEventTemplates();
+      await loadLegendaryCatalog();
       await Promise.all([loadGameStateFromLocalStorage('quicksave'), loadCardTemplates()]);
     } catch (error) {
       console.error('Failed to initialize game:', error);

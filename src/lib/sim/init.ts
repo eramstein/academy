@@ -8,6 +8,7 @@ import { loadCardTemplates, restoreCardTemplates } from './cards/npc-card-templa
 import { initChatTopics } from './chat-topics';
 import { getBasicLands, initNpcDecks } from './deck';
 import { loadEventTemplates, restoreEventTemplates } from './events';
+import { activateLegendary, loadLegendaryCatalog } from './legendaries';
 import { setSceneEvents } from './scene';
 
 export const defaultGameState: GameState = {
@@ -105,6 +106,7 @@ export const defaultGameState: GameState = {
   storyTags: {},
   chatTopics: [],
   chatTopicTexts: [],
+  legendaryCards: {},
 };
 
 export const initSim = async () => {
@@ -118,9 +120,11 @@ export const initSim = async () => {
   await loadEventTemplates();
   await restoreCardTemplates();
   await loadCardTemplates();
+  await loadLegendaryCatalog();
   loadArtifacts();
   await initChatTopics();
   getBasicLands();
+  activateLegendary('Cleopatra');
   setSceneEvents();
   initNpcDecks();
 };

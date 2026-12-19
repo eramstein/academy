@@ -11,6 +11,7 @@
   import DeckModal from './DeckModal.svelte';
   import DragPreview from './DragPreview.svelte';
   import GameWonModal from './GameWonModal.svelte';
+  import LegendaryQuestIntro from './LegendaryQuestIntro.svelte';
   import GraveyardModal from './GraveyardModal.svelte';
   import Hand from './Hand.svelte';
   import Player from './Player.svelte';
@@ -23,6 +24,7 @@
   // Derived value to check if game is won
   let gameWon = $derived(bs.playerIdWon !== null);
   let winningPlayer = $derived(gameWon ? bs.players[bs.playerIdWon!] : null);
+  let legendaryQuestIntro = $derived(uiState.battle.legendaryQuestIntro);
 
   // ref to measure the floating card center for arrows
   let playedCardEl: HTMLElement | null = $state(null);
@@ -39,9 +41,9 @@
       <Hand player={bs.players[0]} />
       <button
         class="end-turn-btn"
-        class:disabled={!bs.isPlayersTurn}
+        class:disabled={!bs.isPlayersTurn || legendaryQuestIntro}
         onclick={handleEndTurn}
-        disabled={!bs.isPlayersTurn}
+        disabled={!bs.isPlayersTurn || legendaryQuestIntro}
         aria-label="End Turn"
       >
         <img src={endTurnButtonPath} alt="" draggable="false" />
@@ -54,6 +56,10 @@
 
 <TargetPrompt />
 <DragPreview />
+
+{#if legendaryQuestIntro}
+  <LegendaryQuestIntro />
+{/if}
 
 {#if gameWon && winningPlayer}
   <GameWonModal {winningPlayer} />

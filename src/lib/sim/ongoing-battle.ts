@@ -8,7 +8,15 @@ import { setPossibleActions } from './actions';
 import { gainCraftingKnowledgeFromPlayedCards } from './cards/battle-knowledge';
 import { resolveGuardianBattle } from './guardians';
 import { recordLeagueMatchResult } from './league';
-import { narrateCraftingKnowledgeGain, narrateMatchResult } from './narration';
+import {
+  prepareLegendaryQuestsForMatch,
+  resolveLegendaryQuestsAfterMatch,
+} from './legendaries';
+import {
+  narrateCraftingKnowledgeGain,
+  narrateLegendaryQuestSuccess,
+  narrateMatchResult,
+} from './narration';
 import { setSceneEvents } from './scene';
 
 export function pickNpcDeck(npcKey: string): Deck {
@@ -32,17 +40,22 @@ export async function initOngoingBattle(
     ...(ante ? { ante } : {}),
     ...(foeCollection ? { opponentCollection: foeCollection } : {}),
   };
+  prepareLegendaryQuestsForMatch();
   initBattle(foe.key, deck, foeDeck, foeCollection);
   // Persist before any battle turns so reload does not drop back to a pre-match scene
   // with actions already cleared.
   saveStateToLocalStorage();
 }
 
-export function recordBattleResult(won: boolean) {
+export async function recordBattleResult(won: boolean) {
   if (!gs.ongoingBattle) {
     return;
   }
   gs.scene.lastMatchWon = won;
+  const completedQuests = resolveLegendaryQuestsAfterMatch(
+    won,
+    bs.players.length > 0 ? (getHumanPlayer().playedCards ?? []) : []
+  );
   if (gs.ongoingBattle.isLeagueMatch) {
     recordLeagueMatchResult(won);
   }
@@ -50,7 +63,10 @@ export function recordBattleResult(won: boolean) {
   // A post-match event node already narrates the result; skip the generic win/loss line.
   const resumesEventNode = !!gs.ongoingBattle.resume;
   if (!isGuardian && !resumesEventNode) {
-    void narrateMatchResult(won, gs.ongoingBattle.opponentKey);
+    await narrateMatchResult(won, gs.ongoingBattle.opponentKey);
+  }
+  for (const offer of completedQuests) {
+    narrateLegendaryQuestSuccess(offer.card, offer.prompt);
   }
   if (bs.players.length > 0) {
     const gain = gainCraftingKnowledgeFromPlayedCards(

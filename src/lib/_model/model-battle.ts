@@ -44,8 +44,33 @@ export interface BaseCardTemplate {
   type: CardType;
   cost: number;
   colors: { color: CardColor; count: number }[];
-  /** Catalog tags used to filter authored npc/pool cards. */
   poolKeys?: string[];
+  legendary?: LegendaryState;
+}
+
+export interface LegendaryState {
+  // these are checked when the game ends and is won
+  quests: LegendaryQuest[];
+  // these are given if the quest is successful
+  rewards: LegendaryReward[];
+}
+
+export interface LegendaryReward {
+  storyTag?: { tag: string; count: number };
+}
+
+export interface LegendaryQuest {
+  deckbuilding?: {
+    minDeckSize?: number;
+    includeCards?: string[]; // list of card names
+    playCards?: string[]; // list of card names
+  };
+  challenge?: {
+    spell?: {
+      onTurn: number;
+      actions: ActionDefinition[];
+    };
+  };
 }
 
 export interface UnitCardTemplate extends BaseCardTemplate {

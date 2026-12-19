@@ -39,6 +39,7 @@ import {
 import { narrateScheduledActivity, narrateText } from './narration';
 import { updateNpcLocations } from './npc';
 import { getCurrentScheduledActivity } from './schedule';
+import { checkLegendaryQuestTriggers } from './legendaries';
 import { nextPeriod } from './time';
 
 function effectsIncludeNarrate(effects?: EventEffect[]): boolean {
@@ -224,6 +225,7 @@ function offerOptionalEvents() {
 export function setSceneEvents() {
   gs.scene.event = undefined;
   gs.scene.pendingPeriodEvent = undefined;
+  checkLegendaryQuestTriggers();
 
   if (gs.scene.pendingOfferedEventKey) {
     const eventKey = gs.scene.pendingOfferedEventKey;

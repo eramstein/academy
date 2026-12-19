@@ -3,6 +3,7 @@ import { gs, saveStateToLocalStorage } from '@/lib/_state';
 import { getGuardianImagePath } from '@/lib/_utils/asset-paths';
 import { initBattle } from '@/lib/battle/init';
 import { makeUniqueId } from './deck';
+import { prepareLegendaryQuestsForMatch } from './legendaries';
 import { narrateText } from './narration';
 
 const npcDeckModules = import.meta.glob('@/data/sim/npc_decks/*.json', {
@@ -113,6 +114,7 @@ export function startGuardianMatch(placeKey: string, playerDeck: Deck): string {
     opponentCollection: loaded.collection,
     opponentDisplayName: guardian.name,
   };
+  prepareLegendaryQuestsForMatch();
   initBattle(guardian.key, playerDeck, loaded.deck, loaded.collection, guardian.name);
   saveStateToLocalStorage();
   return `You challenge ${guardian.name}.`;

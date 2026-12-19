@@ -5,6 +5,7 @@ import { clearSelections } from '../ui/_helpers/selections';
 import { playAiTurn } from './ai/ai';
 import { autoAttack } from './combat';
 import { drawCard } from './deck';
+import { applyLegendaryChallengeSpells } from './legendary-challenge';
 import { onTurnStart } from './listeners';
 import { damagePlayer } from './player';
 import { soundManager } from './sound';
@@ -23,6 +24,7 @@ export function nextTurn() {
   const player = bs.isPlayersTurn ? bs.players[0] : bs.players[1];
   initPlayerTurn(player);
   onTurnStart(player);
+  applyLegendaryChallengeSpells();
   if (!bs.isPlayersTurn && !uiState.isHeadless) {
     soundManager.playSound('button');
     playAiTurn();

@@ -202,6 +202,24 @@ function devApiMiddleware(req: IncomingMessage, res: ServerResponse, next: () =>
     return;
   }
 
+  if (req.method === 'GET' && req.url === '/api/legendaries') {
+    try {
+      const dir = path.resolve(__dirname, 'src/data/sim/legendaries');
+      const templates = fs
+        .readdirSync(dir)
+        .filter((name) => name.endsWith('.json'))
+        .map((name) => {
+          const fileContent = fs.readFileSync(path.join(dir, name), 'utf-8');
+          return JSON.parse(fileContent);
+        });
+      sendJson(200, templates);
+    } catch (error) {
+      console.error('Error reading legendaries:', error);
+      sendJson(500, { error: 'Failed to read legendaries' });
+    }
+    return;
+  }
+
   if (req.method === 'GET' && req.url === '/api/npc-cards') {
     try {
       const dir = path.resolve(__dirname, 'src/data/sim/npc_cards');

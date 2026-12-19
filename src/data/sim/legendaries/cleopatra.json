@@ -1,0 +1,46 @@
+{
+  "possibleQuests": [
+    {
+      "prompt": "Win a game with me!",
+      "trigger": {
+        "triggerType": "day",
+        "parameters": {
+          "minDay": 3
+        }
+      },
+      "quest": {
+        "deckbuilding": {
+          "playCards": ["Cleopatra"]
+        }
+      },
+      "rewards": [
+        {
+          "storyTag": {
+            "tag": "cleopatra",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ],
+  "initialCard": {
+    "id": "cleopatra",
+    "name": "Cleopatra",
+    "imageFileName": "cleopatra",
+    "cost": 6,
+    "colors": [
+      {
+        "color": "black",
+        "count": 2
+      }
+    ],
+    "type": "unit",
+    "power": 3,
+    "maxHealth": 4,
+    "retaliate": 2,
+    "keywords": {
+      "lance": true
+    },
+    "unitTypes": ["human"]
+  }
+}

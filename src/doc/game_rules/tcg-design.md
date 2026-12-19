@@ -83,3 +83,17 @@ Players can potentially play the 4 colors in their decks, but it is balanced in 
 - Frankish (RB)
 - Arabia (RB)
 - Italia (BU)
+
+### Legendary Cards
+
+Legendary cards add optional challenges to the game, in the form of quests.
+Quests can be of various types:
+
+- deck building: contraints on the played deck (e.g. include or play card X)
+- extra spell for the opponent played during the game
+  More quest types will be created later.
+  When the game is over, if the game is won and the quest constraints are satisfied, the quest rewards are granted to the player.
+
+Each legendary card has its own behavior in terms of when quests are created and which quests are created. This is handled on the simulation side with event triggers.
+
+When the match starts, if a legendary card is in the deck and has a quest, a popup shows the card telling you the quest prompt.

@@ -20,7 +20,7 @@ import type {
   SchoolName,
   SubscriptionType,
 } from './enums-sim';
-import type { CardTemplate, UnitKeywords } from './model-battle';
+import type { CardTemplate, LegendaryQuest, LegendaryReward, UnitKeywords } from './model-battle';
 
 export interface GameState {
   time: {
@@ -48,6 +48,7 @@ export interface GameState {
   chatTopics: ChatTopic[];
   /** Lines created during play. Authored lines stay in the chat topic files. */
   chatTopicTexts: ChatTopicText[];
+  legendaryCards: Record<string, LegendaryCardBehavior>; // card name as key
 }
 
 export interface ChatTopic {
@@ -123,6 +124,16 @@ export interface OngoingBattle {
   /** Display name when the opponent is not an NPC (e.g. place guardians). */
   opponentDisplayName?: string;
   ante?: Ante;
+  /** Legendary quests offered because those cards are in the player deck. */
+  legendaryQuests?: OngoingBattleLegendaryQuest[];
+}
+
+export interface OngoingBattleLegendaryQuest {
+  cardName: string;
+  card: CardTemplate;
+  prompt: string;
+  quest: LegendaryQuest;
+  rewards: LegendaryReward[];
 }
 
 export interface Ante {
@@ -629,4 +640,20 @@ export interface ArtifactTool extends Artifact {
 
 export interface ArtifactTrinket extends Artifact {
   attributeBonuses: Attributes;
+}
+
+export interface LegendaryQuestOffer {
+  prompt: string;
+  /** Single trigger (authored JSON) or a list that must all match, like events. */
+  trigger?: EventTrigger;
+  triggers?: EventTrigger[];
+  quest: LegendaryQuest;
+  rewards: LegendaryReward[];
+}
+
+export interface LegendaryCardBehavior {
+  possibleQuests: LegendaryQuestOffer[];
+  initialCard: CardTemplate;
+  /** Quests whose triggers have matched and are waiting on a match. */
+  activeQuests?: LegendaryQuestOffer[];
 }
