@@ -682,5 +682,37 @@
         ]
       }
     ]
+  },
+  {
+    "id": "molly_snow_storm",
+    "name": "Molly's Snow Storm",
+    "imageFileName": "molly_snow_storm",
+    "cost": 4,
+    "colors": [
+      {
+        "color": "green",
+        "count": 2
+      },
+      {
+        "color": "red",
+        "count": 2
+      }
+    ],
+    "poolKeys": ["molly", "event"],
+    "type": "spell",
+    "actions": [
+      {
+        "effect": {
+          "name": "damageUnit",
+          "args": {
+            "damage": 3,
+            "range": {
+              "all": true
+            },
+            "randomTargets": 4
+          }
+        }
+      }
+    ]
   }
 ]

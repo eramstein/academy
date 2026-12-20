@@ -961,5 +961,42 @@
       }
     ],
     "poolKeys": ["emma", "special"]
+  },
+  {
+    "id": "emma_snow_man",
+    "name": "Snow Man",
+    "imageFileName": "emma_snow_man",
+    "cost": 1,
+    "colors": [
+      {
+        "color": "blue",
+        "count": 2
+      }
+    ],
+    "type": "unit",
+    "power": 0,
+    "maxHealth": 1,
+    "retaliate": 0,
+    "abilities": [
+      {
+        "trigger": {
+          "type": "On Spell Cast",
+          "range": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "staticStats",
+              "args": {
+                "power": 1,
+                "maxHealth": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
   }
 ]

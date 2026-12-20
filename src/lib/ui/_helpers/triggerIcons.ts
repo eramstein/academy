@@ -13,4 +13,5 @@ export const TRIGGER_ICONS: Record<TriggerType, string> = {
   [TriggerType.OnReach]: '/assets/images/keywords/on_reach.png',
   [TriggerType.OnCardDrawn]: '/assets/images/keywords/on_draw.png',
   [TriggerType.OnLandDestroyed]: '/assets/images/keywords/on_death.png',
+  [TriggerType.OnSpellCast]: '/assets/images/keywords/on_spell_cast.png',
 };

@@ -9,6 +9,7 @@ import { bs, uiState } from '../_state';
 import { isPayable } from './cost';
 import { DataEffectTemplates } from './effects/effect-templates';
 import { discard } from './hand';
+import { onSpellCast } from './listeners';
 import { checkTargets } from './target';
 
 export function playSpell(spell: SpellCard, targets: EffectTargets[][]) {
@@ -47,6 +48,7 @@ export function playSpell(spell: SpellCard, targets: EffectTargets[][]) {
 
 function resolveSpell(spell: SpellCard, targets: EffectTargets[][]) {
   const player = bs.players[spell.ownerPlayerId];
+  onSpellCast(player, spell);
   let targetIndex = 0;
   spell.actions.forEach((actionDef) => {
     const effectTargets = actionDef.targets?.length ? (targets[targetIndex++] ?? []) : [];

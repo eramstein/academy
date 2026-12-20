@@ -3755,6 +3755,125 @@
     "imageSize": "large"
   },
   {
+    "key": "molly_snowball_fight",
+    "title": "A White Christmas",
+    "invitationText": "Something waits for you outside...",
+    "text": "The Academy looks particularly lovely today. A fresh layer of snow blankets the courtyard, little fir branches decorate the archways for Christmas, and large, peaceful snowflakes drift down from the sky.\n\nYou barely have time to appreciate the scenery before a snowball hits you square in the face.\n\n\"Merry Christmas, Antonio!\"\n\nMolly stands a few paces away, laughing so hard that she almost drops the second snowball she has prepared. You brush the snow from your eyelashes just in time to see her retreat behind a pillar, still giggling.",
+    "triggers": [
+      {
+        "triggerType": "term",
+        "parameters": {
+          "term": 2
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "afternoon"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "molly_memory_christmas_ambush",
+            "type": "memory",
+            "text": "Molly smiles at you. \"I still wish you could have seen your face when I threw that snowball at you. You looked so surprised!\" She starts laughing again. \"I'm sorry. It was just too tempting.\"",
+            "knownByNpcKeys": ["molly"]
+          }
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "Return fire!",
+        "attributeCheck": {
+          "attribute": "dexterity",
+          "difficulty": "medium",
+          "successEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "You scoop up a handful of snow and throw yourself into battle. Molly lets out a delighted shriek and darts behind a pillar. Before long, the two of you are running from one end of the courtyard to the other, leaving a thoroughly unchristmassy mess of footprints in the pristine snow.\n\nYou finally manage to catch Molly off guard with a particularly well-aimed snowball. She raises both hands in surrender, laughing and quite out of breath.\n\n\"All right, all right! You win!\"\n\nShe pulls a card from her coat pocket. \"Here. I made this the other day. I think you've earned it!\""
+              }
+            },
+            {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "molly",
+                "relationParameter": "friendship",
+                "amount": 1
+              }
+            },
+            {
+              "type": "offer_card_gifts",
+              "parameters": {
+                "count": 1,
+                "specificCardKeys": ["molly_snow_storm"]
+              }
+            }
+          ],
+          "failureEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "You scoop up a handful of snow and throw yourself into battle. Molly lets out a delighted shriek and darts behind a pillar. Before long, the two of you are running from one end of the courtyard to the other, leaving a thoroughly unchristmassy mess of footprints in the pristine snow.\n\nMolly is astonishingly quick. Your last attempt at a counterattack earns you a snowball down the back of your coat, and you decide that the battle is over.\n\nShe comes over, red-cheeked and grinning, and helps brush the snow off your shoulders. \"Here, I've got a Christmas present for you. And next time I'll give you a head start!\"\n\nShe hands you a card. How very appropriate."
+              }
+            },
+            {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "molly",
+                "relationParameter": "friendship",
+                "amount": 1
+              }
+            },
+            {
+              "type": "offer_card_gifts",
+              "parameters": {
+                "count": 1,
+                "specificCardKeys": ["molly_snow_storm"]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "text": "Surrender and invite her for a hot chocolate",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "You raise your hands and propose peace negotiations over a cup of hot chocolate. Molly glances at her snowball, then back at you. \"With whipped cream?\"\n\nA short while later, the two of you are sitting in the warm cafeteria, watching the snow fall outside and enjoying two exceedingly generous cups of hot chocolate. Molly remembers something, rummages through her coat pockets and places a card on the table beside your cup.\n\n\"Oh! Merry Christmas. I nearly forgot to actually give you your present.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "molly",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 1,
+              "specificCardKeys": ["molly_snow_storm"]
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "molly",
+    "emotion": "laughing",
+    "image": "molly_snowball_fight.jpg",
+    "place": "academy-courtyard",
+    "imageSize": "large"
+  },
+  {
     "key": "academy-first-enchantment",
     "text": "Professor Glützenbaum greets the class with his usual enthusiasm, standing behind a desk laden with enchanted cards, pigments, and an alarming assortment of delicate brass instruments.\n\n\"Good afternoon, my promising young artificers! This morning, you learned to create. This afternoon, you shall learn to improve! Or, occasionally, to make things worse in a carefully calculated and academically respectable manner.\"\n\nHe holds up a card depicting an armored knight.\n\n\"Augmentation! We strengthen an existing enchantment, making our creation more powerful, more resilient, or more capable. Naturally, greater power demands greater magical energy. A stronger card will generally cost more mana to play.\"\n\nHe sets it down and picks up another.\n\n\"Distillation! The opposite principle. We remove something from an enchantment, reducing its power but also its cost. A modest creation, efficiently designed, may prove far more useful than an extravagant masterpiece.\"\n\n\"Rather like certain students,\" someone murmurs from the back.\n\n\"Who said that?\"\n\nThe sharp voice comes from a young man a few seats away. Dark-eyed, handsome, and visibly indignant, he has turned toward his neighbor, who looks utterly bewildered.\n\n\"You were looking at me.\"\n\n\"I was looking at the professor!\"\n\n\"With that expression?\"\n\n\"What expression?\"\n\n\"That one!\"\n\nProfessor Glützenbaum clears his throat.\n\n\"Mr. Farid, I presume? An excellent demonstration of excessive energy expenditure. Perhaps we should attempt a little distillation.\"\n\nThe classroom erupts in laughter. Farid's expression darkens, but he eventually folds his arms and settles back into his seat, muttering something about disrespectful northerners.\n\nGlützenbaum returns to his cards, entirely untroubled.\n\n\"Now then! You have cards, you have tools, and you have two splendid ways to improve your decks—or ruin them beyond recognition. I suggest you begin with the former.\"",
     "triggers": [

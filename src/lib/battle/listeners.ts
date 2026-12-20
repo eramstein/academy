@@ -8,6 +8,7 @@ import {
   type Land,
   type Player,
   type Position,
+  type SpellCard,
   type UnitDeployed,
 } from '@/lib/_model';
 import { bs } from '@/lib/_state';
@@ -84,7 +85,9 @@ function checkTriggerCondition(
 
   // case triggerer is a player, here Self means the player
   if (
-    [TriggerType.OnCardDrawn, TriggerType.OnTurnStart].includes(ability.trigger.type) &&
+    [TriggerType.OnCardDrawn, TriggerType.OnTurnStart, TriggerType.OnSpellCast].includes(
+      ability.trigger.type
+    ) &&
     ability.trigger.range.self
   ) {
     return triggerArgs.player.id === permanentWithAbility.ownerPlayerId;
@@ -176,4 +179,8 @@ export function onCardDrawn(player: Player, card: Card) {
 
 export function onLandDestroyed(land: Land) {
   triggerAbilities(TriggerType.OnLandDestroyed, { land });
+}
+
+export function onSpellCast(player: Player, spell: SpellCard) {
+  triggerAbilities(TriggerType.OnSpellCast, { player, spell });
 }
