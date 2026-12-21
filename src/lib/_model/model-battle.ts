@@ -9,6 +9,7 @@ import {
   TriggerType,
   UnitType,
 } from './enums-battle';
+import type { LegendaryReward } from './model-sim';
 
 export interface BattleState {
   turn: number;
@@ -51,12 +52,6 @@ export interface BaseCardTemplate {
 export interface LegendaryState {
   // these are checked when the game ends and is won
   quests: LegendaryQuest[];
-  // these are given if the quest is successful
-  rewards: LegendaryReward[];
-}
-
-export interface LegendaryReward {
-  storyTag?: { tag: string; count: number };
 }
 
 export interface LegendaryQuest {

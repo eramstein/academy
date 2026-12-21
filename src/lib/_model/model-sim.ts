@@ -20,7 +20,7 @@ import type {
   SchoolName,
   SubscriptionType,
 } from './enums-sim';
-import type { CardTemplate, LegendaryQuest, LegendaryReward, UnitKeywords } from './model-battle';
+import type { CardTemplate, LegendaryQuest, UnitKeywords } from './model-battle';
 
 export interface GameState {
   time: {
@@ -133,7 +133,6 @@ export interface OngoingBattleLegendaryQuest {
   card: CardTemplate;
   prompt: string;
   quest: LegendaryQuest;
-  rewards: LegendaryReward[];
 }
 
 export interface Ante {
@@ -217,6 +216,13 @@ export interface Scene {
   pendingEventResume?: OngoingBattleResume;
   /** Parked `follow_up_event` keys while the Battle modal is up. */
   pendingFollowUpEvents?: string[];
+  /** Reward choices waiting after a fulfilled legendary quest. First offer is current. */
+  pendingLegendaryRewards?: PendingLegendaryRewardOffer[];
+  /**
+   * Post-match scene work (guardian, event resume, actions) parked until the
+   * player picks a legendary reward.
+   */
+  pendingMatchSettlement?: boolean;
 }
 
 export interface SceneEvent {
@@ -648,12 +654,28 @@ export interface LegendaryQuestOffer {
   trigger?: EventTrigger;
   triggers?: EventTrigger[];
   quest: LegendaryQuest;
-  rewards: LegendaryReward[];
 }
 
 export interface LegendaryCardBehavior {
   possibleQuests: LegendaryQuestOffer[];
+  possibleRewards: LegendaryReward[];
   initialCard: CardTemplate;
   /** Quests whose triggers have matched and are waiting on a match. */
   activeQuests?: LegendaryQuestOffer[];
+}
+
+export interface LegendaryReward {
+  storyTag?: { tag: string; label: string; count: number };
+  gold?: number;
+  card?: CardTemplate;
+  /** If chosen, this legendary card becomes the given template. */
+  upgradeTo?: CardTemplate;
+}
+
+/** One fulfilled quest's sampled rewards, waiting on a player choice. */
+export interface PendingLegendaryRewardOffer {
+  cardName: string;
+  card: CardTemplate;
+  prompt: string;
+  choices: LegendaryReward[];
 }

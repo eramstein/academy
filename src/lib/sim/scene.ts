@@ -39,7 +39,7 @@ import {
 import { narrateScheduledActivity, narrateText } from './narration';
 import { updateNpcLocations } from './npc';
 import { getCurrentScheduledActivity } from './schedule';
-import { checkLegendaryQuestTriggers } from './legendaries';
+import { checkLegendaryQuestTriggers, sceneWaitingOnLegendaryReward } from './legendaries';
 import { nextPeriod } from './time';
 
 function effectsIncludeNarrate(effects?: EventEffect[]): boolean {
@@ -223,6 +223,10 @@ function offerOptionalEvents() {
 }
 
 export function setSceneEvents() {
+  if (sceneWaitingOnLegendaryReward()) {
+    gs.scene.actions = [];
+    return;
+  }
   gs.scene.event = undefined;
   gs.scene.pendingPeriodEvent = undefined;
   checkLegendaryQuestTriggers();
@@ -512,6 +516,20 @@ export async function selectOption(option: EventOption) {
  */
 export function resumeEventAfterBattle() {
   gs.ongoingBattle = null;
+  if (sceneWaitingOnLegendaryReward()) {
+    gs.scene.actions = [];
+    saveStateToLocalStorage();
+    return;
+  }
+  if (gs.scene.pendingMatchSettlement) {
+    // Reward UI finished while the battle view was still up, or headless auto-pick.
+    gs.scene.pendingMatchSettlement = undefined;
+  }
+  applyParkedBattleResume();
+}
+
+/** Apply parked `start_match` resume / follow-ups after the Battle view has closed. */
+export function applyParkedBattleResume() {
   const resume = gs.scene.pendingEventResume;
   const followUps = gs.scene.pendingFollowUpEvents;
   gs.scene.pendingEventResume = undefined;
@@ -577,6 +595,7 @@ export function setCurrentActivity(currentScheduledActivity: ScheduledActivity) 
 }
 
 export function nextScene() {
+  if (sceneWaitingOnLegendaryReward()) return;
   nextPeriod();
   startScene();
 }

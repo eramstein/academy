@@ -1,5 +1,5 @@
 import type { Ante, CardTemplate, Deck, Npc } from '../_model';
-import { bs, saveStateToLocalStorage } from '../_state';
+import { bs, saveStateToLocalStorage, uiState } from '../_state';
 import { gs } from '../_state/main.svelte';
 import { getRandomFromArray } from '../_utils/random';
 import { initBattle } from '../battle/init';
@@ -9,15 +9,20 @@ import { gainCraftingKnowledgeFromPlayedCards } from './cards/battle-knowledge';
 import { resolveGuardianBattle } from './guardians';
 import { recordLeagueMatchResult } from './league';
 import {
+  autoPickLegendaryRewards,
   prepareLegendaryQuestsForMatch,
+  queueLegendaryRewardChoices,
   resolveLegendaryQuestsAfterMatch,
+  sceneWaitingOnLegendaryReward,
+  takeLegendaryReward,
 } from './legendaries';
 import {
   narrateCraftingKnowledgeGain,
   narrateLegendaryQuestSuccess,
   narrateMatchResult,
+  narrateText,
 } from './narration';
-import { setSceneEvents } from './scene';
+import { applyParkedBattleResume, setSceneEvents } from './scene';
 
 export function pickNpcDeck(npcKey: string): Deck {
   return getRandomFromArray(gs.characters[npcKey].decks);
@@ -77,6 +82,10 @@ export async function recordBattleResult(won: boolean) {
       narrateCraftingKnowledgeGain(gain);
     }
   }
+  const awaitingReward = queueLegendaryRewardChoices(completedQuests);
+  if (awaitingReward) {
+    narrateText('Choose a reward.');
+  }
   // Keep ongoingBattle until the victory modal dismisses so Main stays on Battle.
   if (gs.ongoingBattle.resume) {
     gs.scene.pendingEventResume = gs.ongoingBattle.resume;
@@ -84,7 +93,22 @@ export async function recordBattleResult(won: boolean) {
   if (gs.ongoingBattle.resumeFollowUps?.length) {
     gs.scene.pendingFollowUpEvents = gs.ongoingBattle.resumeFollowUps;
   }
-  if (gs.ongoingBattle.resume || gs.ongoingBattle.resumeFollowUps?.length) {
+  if (awaitingReward) {
+    if (uiState.isHeadless) {
+      autoPickLegendaryRewards();
+    } else {
+      gs.scene.pendingMatchSettlement = true;
+      gs.scene.actions = [];
+      saveStateToLocalStorage();
+      return;
+    }
+  }
+  settleFinishedMatchWorld(won);
+}
+
+function settleFinishedMatchWorld(won: boolean) {
+  const isGuardian = !!gs.ongoingBattle?.guardianPlaceKey || !!gs.scene.pendingGuardianPlaceKey;
+  if (gs.scene.pendingEventResume || gs.scene.pendingFollowUpEvents?.length) {
     saveStateToLocalStorage();
     return;
   }
@@ -100,4 +124,41 @@ export async function recordBattleResult(won: boolean) {
   }
   setPossibleActions();
   saveStateToLocalStorage();
+}
+
+/** After the last legendary reward is chosen, resume parked post-match scene work. */
+export function settlePendingMatchAfterLegendaryReward() {
+  if (sceneWaitingOnLegendaryReward()) return;
+  if (!gs.scene.pendingMatchSettlement) return;
+  gs.scene.pendingMatchSettlement = undefined;
+  if (gs.ongoingBattle) {
+    settleFinishedMatchWorld(gs.scene.lastMatchWon === true);
+    return;
+  }
+  if (gs.scene.pendingEventResume || gs.scene.pendingFollowUpEvents?.length) {
+    applyParkedBattleResume();
+    return;
+  }
+  if (gs.scene.pendingGuardianPlaceKey) {
+    const result = resolveGuardianBattle(gs.scene.lastMatchWon === true);
+    if (result === 'entered') {
+      setSceneEvents();
+    } else if (result === 'retry') {
+      setPossibleActions();
+    }
+    saveStateToLocalStorage();
+    return;
+  }
+  setPossibleActions();
+  saveStateToLocalStorage();
+}
+
+export function chooseLegendaryReward(index: number) {
+  if (!takeLegendaryReward(index)) return;
+  if (sceneWaitingOnLegendaryReward()) {
+    gs.scene.actions = [];
+    saveStateToLocalStorage();
+    return;
+  }
+  settlePendingMatchAfterLegendaryReward();
 }

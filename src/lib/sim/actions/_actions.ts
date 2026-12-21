@@ -10,6 +10,7 @@ import {
 import { getJobActions, performJob } from '../jobs';
 import { getLessonActions, getStudyActions } from '../lesson';
 import { narrateText } from '../narration';
+import { sceneWaitingOnLegendaryReward } from '../legendaries';
 import {
   nextScene,
   sceneWaitingOnEventChoice,
@@ -118,7 +119,7 @@ export async function performAction(action: Action) {
   }
   // Socialize (and similar) may already have claimed the scene with a choosable event.
   // Optionless events resolve immediately and must not leave actions cleared.
-  if (sceneWaitingOnEventChoice()) {
+  if (sceneWaitingOnEventChoice() || sceneWaitingOnLegendaryReward()) {
     gs.scene.actions = [];
     return;
   }
@@ -141,6 +142,10 @@ export async function performAction(action: Action) {
 }
 
 export function setPossibleActions() {
+  if (sceneWaitingOnLegendaryReward()) {
+    gs.scene.actions = [];
+    return;
+  }
   gs.scene.actions = getPossibleActions();
   console.log('setPossibleActions', gs.scene.actions);
   // if no actions are available, end the scene

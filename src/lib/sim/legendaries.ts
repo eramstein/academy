@@ -1,19 +1,32 @@
+import { NarrationType } from '../_model';
 import type {
   CardTemplate,
   LegendaryCardBehavior,
   LegendaryQuest,
   LegendaryQuestOffer,
+  LegendaryReward,
   OngoingBattleLegendaryQuest,
+  PendingLegendaryRewardOffer,
 } from '../_model';
 import { gs, uiState } from '../_state';
 import { makeUniqueId, resolveDeckCards } from './deck';
 import { eventTriggerMatches, type EventTrigger } from './events';
 import { addStoryTag } from './effects/story-tags';
+import { narrate, narrateText } from './narration';
+
+const REWARD_CHOICE_COUNT = 3;
+
+type LegacyQuestOffer = LegendaryQuestOffer & { rewards?: LegendaryReward[] };
+type LegacyBehavior = LegendaryCardBehavior & {
+  possibleQuests?: LegacyQuestOffer[];
+  activeQuests?: LegacyQuestOffer[];
+  possibleRewards?: LegendaryReward[];
+};
 
 const legendaryModules = import.meta.glob('@/data/sim/legendaries/*.json', {
   eager: true,
   import: 'default',
-}) as Record<string, LegendaryCardBehavior>;
+}) as Record<string, LegacyBehavior>;
 
 /** Authored catalog keyed by card name. */
 let catalog: Record<string, LegendaryCardBehavior> = {};
@@ -49,15 +62,65 @@ function normalizeQuest(
   return quest;
 }
 
-function normalizeBehavior(raw: LegendaryCardBehavior): LegendaryCardBehavior {
+function normalizeReward(reward: LegendaryReward): LegendaryReward {
+  const next: LegendaryReward = { ...reward };
+  if (next.storyTag) {
+    const tag = next.storyTag.tag;
+    const label = next.storyTag.label?.trim() || tag;
+    next.storyTag = { ...next.storyTag, tag, label };
+  }
+  if (typeof next.gold === 'number' && next.gold === 0) {
+    delete next.gold;
+  }
+  if (next.card && !next.card.name?.trim()) {
+    delete next.card;
+  }
+  if (next.upgradeTo && !next.upgradeTo.name?.trim()) {
+    delete next.upgradeTo;
+  }
+  return next;
+}
+
+function stripQuestRewards(offer: LegacyQuestOffer): LegendaryQuestOffer {
+  return {
+    prompt: offer.prompt,
+    trigger: offer.trigger,
+    triggers: offer.triggers,
+    quest: normalizeQuest(offer.quest ?? {}),
+  };
+}
+
+function collectLegacyRewards(raw: LegacyBehavior): LegendaryReward[] {
+  return [...(raw.possibleQuests ?? []), ...(raw.activeQuests ?? [])].flatMap(
+    (offer) => offer.rewards ?? []
+  );
+}
+
+function normalizeBehavior(raw: LegacyBehavior): LegendaryCardBehavior {
+  const authored = raw.possibleRewards ?? [];
+  const possibleRewards = (authored.length ? authored : collectLegacyRewards(raw)).map(
+    normalizeReward
+  );
   return {
     ...raw,
-    possibleQuests: (raw.possibleQuests ?? []).map((offer) => ({
-      ...offer,
-      quest: normalizeQuest(offer.quest ?? {}),
-    })),
+    possibleQuests: (raw.possibleQuests ?? []).map(stripQuestRewards),
+    possibleRewards,
     initialCard: raw.initialCard,
+    activeQuests: raw.activeQuests?.map(stripQuestRewards),
   };
+}
+
+/** Repair saved legendaries that still keep rewards on each quest. */
+export function migrateLegendaryCardBehaviors() {
+  ensureLegendaryCards();
+  for (const [cardName, behavior] of Object.entries(gs.legendaryCards)) {
+    const normalized = normalizeBehavior(behavior);
+    const catalogEntry = catalog[cardName] ?? findCatalogEntry(cardName)?.behavior;
+    if (catalogEntry?.possibleRewards?.length) {
+      normalized.possibleRewards = structuredClone(catalogEntry.possibleRewards);
+    }
+    gs.legendaryCards[cardName] = normalized;
+  }
 }
 
 function catalogFromModules(): Record<string, LegendaryCardBehavior> {
@@ -123,6 +186,35 @@ function ensureLegendaryCards() {
 }
 
 /**
+ * Find an activated legendary by catalog key or by the card's current name
+ * after an `upgradeTo` reward.
+ */
+export function getLegendaryEntryForCardName(
+  cardName: string
+): { key: string; behavior: LegendaryCardBehavior } | undefined {
+  ensureLegendaryCards();
+  if (gs.legendaryCards[cardName]) {
+    return { key: cardName, behavior: gs.legendaryCards[cardName] };
+  }
+  const lower = cardName.toLowerCase();
+  for (const [key, behavior] of Object.entries(gs.legendaryCards)) {
+    if (
+      key.toLowerCase() === lower ||
+      behavior.initialCard?.name?.toLowerCase() === lower
+    ) {
+      return { key, behavior };
+    }
+  }
+  return undefined;
+}
+
+export function getLegendaryBehaviorForCardName(
+  cardName: string
+): LegendaryCardBehavior | undefined {
+  return getLegendaryEntryForCardName(cardName)?.behavior;
+}
+
+/**
  * Unlock a legendary: store its behavior on the game state and add the card
  * to the player's collection.
  */
@@ -136,12 +228,17 @@ export function activateLegendary(cardName: string): string {
   if (!gs.legendaryCards[key]) {
     gs.legendaryCards[key] = structuredClone(behavior);
   }
-  const alreadyOwned = gs.player.collection.some((card) => card.name === behavior.initialCard.name);
+  const live = gs.legendaryCards[key];
+  const currentTemplate = live.initialCard ?? behavior.initialCard;
+  const ownedNames = new Set(
+    [behavior.initialCard.name, currentTemplate.name].filter((name) => !!name)
+  );
+  const alreadyOwned = gs.player.collection.some((card) => ownedNames.has(card.name));
   if (!alreadyOwned) {
-    gs.player.collection.push(makeUniqueId(behavior.initialCard));
+    gs.player.collection.push(makeUniqueId(currentTemplate));
   }
   checkLegendaryQuestTriggers();
-  return `${behavior.initialCard.name} joins your collection.`;
+  return `${currentTemplate.name} joins your collection.`;
 }
 
 function offerIsActive(behavior: LegendaryCardBehavior, offer: LegendaryQuestOffer): boolean {
@@ -167,7 +264,6 @@ export function checkLegendaryQuestTriggers() {
       active.push({
         prompt: offer.prompt,
         quest: offer.quest,
-        rewards: offer.rewards,
       });
     }
     behavior.activeQuests = active;
@@ -185,7 +281,7 @@ export function collectDeckLegendaryQuests(): OngoingBattleLegendaryQuest[] {
   ensureLegendaryCards();
   const quests: OngoingBattleLegendaryQuest[] = [];
   for (const card of playerDeckCards()) {
-    const behavior = gs.legendaryCards[card.name];
+    const behavior = getLegendaryBehaviorForCardName(card.name);
     if (!behavior?.activeQuests?.length) continue;
     for (const offer of behavior.activeQuests) {
       quests.push({
@@ -193,7 +289,6 @@ export function collectDeckLegendaryQuests(): OngoingBattleLegendaryQuest[] {
         card,
         prompt: offer.prompt,
         quest: offer.quest,
-        rewards: offer.rewards,
       });
     }
   }
@@ -232,16 +327,165 @@ export function legendaryQuestConstraintsMet(
   return true;
 }
 
-function grantLegendaryRewards(rewards: LegendaryQuestOffer['rewards']) {
-  for (const reward of rewards ?? []) {
-    if (reward.storyTag) {
-      addStoryTag({ tag: reward.storyTag.tag, amount: reward.storyTag.count });
-    }
+export function legendaryRewardLabel(reward: LegendaryReward): string {
+  const parts: string[] = [];
+  const tagLabel = reward.storyTag?.label?.trim() || reward.storyTag?.tag;
+  if (tagLabel) parts.push(tagLabel);
+  if (typeof reward.gold === 'number' && reward.gold !== 0) {
+    parts.push(`${reward.gold} gold`);
+  }
+  if (reward.card?.name) parts.push(reward.card.name);
+  if (reward.upgradeTo?.name) parts.push(`Becomes ${reward.upgradeTo.name}`);
+  return parts.join(' · ') || 'Reward';
+}
+
+export function sceneWaitingOnLegendaryReward(): boolean {
+  return (gs.scene.pendingLegendaryRewards?.length ?? 0) > 0;
+}
+
+function pickRewardChoices(rewards: LegendaryReward[]): LegendaryReward[] {
+  const pool = [...rewards];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, Math.min(REWARD_CHOICE_COUNT, pool.length));
+}
+
+/** Svelte state proxies cannot go through structuredClone. */
+function cloneCardTemplate(template: CardTemplate): CardTemplate {
+  return JSON.parse(JSON.stringify(template)) as CardTemplate;
+}
+
+function upgradeLegendaryCard(cardName: string, template: CardTemplate): CardTemplate | undefined {
+  const found = getLegendaryEntryForCardName(cardName);
+  if (!found) return undefined;
+  const { key, behavior } = found;
+  const previousNames = new Set(
+    [key, cardName, behavior.initialCard?.name].filter((name): name is string => !!name?.trim())
+  );
+  const upgradedTemplate = cloneCardTemplate(template);
+  let upgradedCard: CardTemplate | undefined;
+  for (let i = 0; i < gs.player.collection.length; i++) {
+    const card = gs.player.collection[i];
+    if (!previousNames.has(card.name)) continue;
+    const next = { ...upgradedTemplate, id: card.id };
+    gs.player.collection[i] = next;
+    upgradedCard = next;
+  }
+  behavior.initialCard = cloneCardTemplate(upgradedTemplate);
+  return upgradedCard ?? { ...upgradedTemplate, id: upgradedTemplate.id };
+}
+
+function grantLegendaryReward(
+  reward: LegendaryReward,
+  legendaryCardName: string
+): { grantedCard?: CardTemplate; upgradedCard?: CardTemplate } {
+  if (reward.storyTag) {
+    addStoryTag({ tag: reward.storyTag.tag, amount: reward.storyTag.count });
+  }
+  if (typeof reward.gold === 'number' && reward.gold !== 0) {
+    gs.player.gold += reward.gold;
+  }
+  const upgradedCard = reward.upgradeTo
+    ? upgradeLegendaryCard(legendaryCardName, reward.upgradeTo)
+    : undefined;
+  if (!reward.card) return { upgradedCard };
+  const card = makeUniqueId(reward.card);
+  gs.player.collection.push(card);
+  return { grantedCard: card, upgradedCard };
+}
+
+function narrateGrantedLegendaryReward(
+  reward: LegendaryReward,
+  previousName: string,
+  granted?: { grantedCard?: CardTemplate; upgradedCard?: CardTemplate }
+) {
+  const grantedCard = granted?.grantedCard;
+  const upgradedCard = granted?.upgradedCard;
+  const gold = typeof reward.gold === 'number' && reward.gold !== 0 ? reward.gold : undefined;
+  if (upgradedCard) {
+    const text =
+      previousName === upgradedCard.name
+        ? `${upgradedCard.name} takes on a new form.`
+        : `${previousName} becomes ${upgradedCard.name}.`;
+    narrate({
+      id: crypto.randomUUID(),
+      text,
+      type: NarrationType.Text,
+      cardTemplates: [upgradedCard],
+      ...(gold != null && !grantedCard ? { gold } : {}),
+    });
+  }
+  if (grantedCard) {
+    narrate({
+      id: crypto.randomUUID(),
+      text: `${grantedCard.name} joins your collection.`,
+      type: NarrationType.Text,
+      cardTemplates: [grantedCard],
+      ...(gold != null ? { gold } : {}),
+    });
+  } else if (gold != null && !upgradedCard) {
+    narrate({
+      id: crypto.randomUUID(),
+      text: gold > 0 ? `You gain ${gold} gold.` : `You spend ${Math.abs(gold)} gold.`,
+      type: NarrationType.Text,
+      gold,
+    });
+  }
+  if (reward.storyTag || (!grantedCard && !upgradedCard && gold == null)) {
+    narrateText(`You accept ${legendaryRewardLabel(reward)}.`);
+  }
+}
+
+/**
+ * Sample up to three rewards per completed quest. Returns true when the player
+ * still needs to choose.
+ */
+export function queueLegendaryRewardChoices(completed: OngoingBattleLegendaryQuest[]): boolean {
+  const offers: PendingLegendaryRewardOffer[] = [];
+  for (const quest of completed) {
+    const behavior = getLegendaryBehaviorForCardName(quest.cardName);
+    const choices = pickRewardChoices(behavior?.possibleRewards ?? []);
+    if (choices.length === 0) continue;
+    offers.push({
+      cardName: quest.cardName,
+      card: quest.card,
+      prompt: quest.prompt,
+      choices,
+    });
+  }
+  if (offers.length === 0) {
+    gs.scene.pendingLegendaryRewards = undefined;
+    return false;
+  }
+  gs.scene.pendingLegendaryRewards = offers;
+  gs.scene.actions = [];
+  return true;
+}
+
+/** Grant the chosen reward from the current offer. Returns false if the pick is invalid. */
+export function takeLegendaryReward(index: number): boolean {
+  const pending = gs.scene.pendingLegendaryRewards ?? [];
+  const offer = pending[0];
+  const reward = offer?.choices[index];
+  if (!offer || !reward) return false;
+  const granted = grantLegendaryReward(reward, offer.cardName);
+  narrateGrantedLegendaryReward(reward, offer.cardName, granted);
+  const rest = pending.slice(1);
+  gs.scene.pendingLegendaryRewards = rest.length ? rest : undefined;
+  return true;
+}
+
+/** Headless / fast-forward: take the first offered reward for each pending quest. */
+export function autoPickLegendaryRewards() {
+  while (sceneWaitingOnLegendaryReward()) {
+    if (!takeLegendaryReward(0)) break;
   }
 }
 
 function consumeCompletedQuest(cardName: string, prompt: string) {
-  const behavior = gs.legendaryCards[cardName];
+  const behavior = getLegendaryBehaviorForCardName(cardName);
   if (!behavior) return;
   behavior.activeQuests = (behavior.activeQuests ?? []).filter((offer) => offer.prompt !== prompt);
   behavior.possibleQuests = (behavior.possibleQuests ?? []).filter(
@@ -250,8 +494,8 @@ function consumeCompletedQuest(cardName: string, prompt: string) {
 }
 
 /**
- * After a won match, grant rewards for quests whose constraints were met,
- * then drop those quests from the legendary's data.
+ * After a won match, complete quests whose constraints were met and drop them
+ * from the legendary's data. Rewards are chosen separately from `possibleRewards`.
  * Failed or lost quests stay active for a later match.
  */
 export function resolveLegendaryQuestsAfterMatch(
@@ -265,16 +509,13 @@ export function resolveLegendaryQuestsAfterMatch(
   const completed: OngoingBattleLegendaryQuest[] = [];
   for (const offer of quests) {
     if (!legendaryQuestConstraintsMet(offer.quest, deckCards, playedCards)) continue;
-    grantLegendaryRewards(offer.rewards);
     consumeCompletedQuest(offer.cardName, offer.prompt);
     completed.push(offer);
   }
   if (battle) {
     battle.legendaryQuests = quests.filter(
       (offer) =>
-        !completed.some(
-          (done) => done.cardName === offer.cardName && done.prompt === offer.prompt
-        )
+        !completed.some((done) => done.cardName === offer.cardName && done.prompt === offer.prompt)
     );
   }
   return completed;

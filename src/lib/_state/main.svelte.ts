@@ -3,7 +3,11 @@ import { PLACES, REGIONS } from '@/data/sim/places';
 import { type BattleState, type GameState, type UiState } from '../_model';
 import { defaultBattleState } from '../battle';
 import { rebuildWorkingEventTemplates } from '../sim/events';
-import { checkLegendaryQuestTriggers } from '../sim/legendaries';
+import {
+  checkLegendaryQuestTriggers,
+  migrateLegendaryCardBehaviors,
+  sceneWaitingOnLegendaryReward,
+} from '../sim/legendaries';
 import { initChatTopics } from '../sim/chat-topics';
 import { defaultGameState, initSim } from '../sim/init';
 import { getGame, getLatestGame, saveGame, type SaveGame } from './save-games';
@@ -98,10 +102,16 @@ export const loadGameStateFromLocalStorage = async (id: string) => {
       if (!gs.legendaryCards) {
         gs.legendaryCards = {};
       }
+      migrateLegendaryCardBehaviors();
       await initChatTopics({ keepExisting: true });
       rebuildWorkingEventTemplates();
       checkLegendaryQuestTriggers();
-      if (gs.scene.pendingPeriodEvent || gs.scene.periodEventOffer || gs.scene.selectingNextPlace) {
+      if (
+        gs.scene.pendingPeriodEvent ||
+        gs.scene.periodEventOffer ||
+        gs.scene.selectingNextPlace ||
+        sceneWaitingOnLegendaryReward()
+      ) {
         gs.scene.actions = [];
       }
     } else {

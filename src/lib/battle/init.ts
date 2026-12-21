@@ -13,7 +13,10 @@ import { playAiTurn } from './ai/ai';
 import { drawCard, shuffleDeck } from './deck';
 import { initColorsFromLands } from './land';
 import { applyLegendaryChallengeSpells } from './legendary-challenge';
-import { dismissLegendaryQuestIntro } from '../sim/legendaries';
+import {
+  dismissLegendaryQuestIntro,
+  getLegendaryBehaviorForCardName,
+} from '../sim/legendaries';
 
 export const defaultBattleState: BattleState = {
   turn: 0,
@@ -106,7 +109,8 @@ function loadDeckCards(
   ownerPlayerId: number
 ): Card[] {
   return resolveDeckCards(deck.cards, collection).map((card) => {
-    const behavior = ownerPlayerId === 0 ? gs.legendaryCards?.[card.name] : undefined;
+    const behavior =
+      ownerPlayerId === 0 ? getLegendaryBehaviorForCardName(card.name) : undefined;
     const activeQuests = behavior?.activeQuests ?? [];
     return {
       ...card,
@@ -116,7 +120,6 @@ function loadDeckCards(
         ? {
             legendary: {
               quests: activeQuests.map((offer) => offer.quest),
-              rewards: activeQuests.flatMap((offer) => offer.rewards),
             },
           }
         : {}),

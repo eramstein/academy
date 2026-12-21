@@ -12299,6 +12299,134 @@
     "silent": true
   },
   {
+    "key": "emma_snowman",
+    "title": "A Most Serious Occupation",
+    "invitationText": "You wonder where Emma could be.",
+    "text": "You find Emma in a secluded corner of the courtyard, making a snowman. She is kneeling in the snow, carefully pressing two little pebbles into its head. She steps back to admire her work, decides that one of its eyes is crooked, and sets about correcting it with a delighted little laugh.\n\nIt is a curious sight. The formidable Miss Delamain, who can silence an entire table of students with a single raised eyebrow, looks for all the world like a little girl on the first day of the holidays.\n\nThen she notices you. She straightens up, brushes the snow from her coat and adopts an expression of impeccable dignity.\n\n\"Ah. Antonio.\"\n\nHer snowman is still missing an arm.",
+    "triggers": [
+      {
+        "triggerType": "term",
+        "parameters": {
+          "term": 2
+        }
+      },
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "afternoon"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "add_known_trait",
+          "parameters": {
+            "characterKey": "emma",
+            "title": "Playful side",
+            "description": "Emma has a surprisingly playful side when she thinks nobody is watching."
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "add_chat_topic",
+          "parameters": {
+            "key": "emma_memory_snowman",
+            "type": "memory",
+            "text": "\"You know,\" Emma says, \"I rather hope it snows again soon.\" She catches your eye and smiles. \"Not a word, Fibonacci.\"",
+            "knownByNpcKeys": ["emma"]
+          }
+        }
+      }
+    ],
+    "optionTemplates": [
+      {
+        "text": "\"Is there anything you can't turn into a competition?\"",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "\"Well, well. First in artificery, first in Hordes, and now this. Are you hoping to graduate with honors in snowman construction?\"\n\n\"Early days yet,\" Emma replies, glancing at her creation. \"But I suspect I could already beat you.\"\n\nShe looks pleased with this assessment. After fitting the snowman with its missing arm, she extracts a card from her deck case. \"Here. A modest contribution towards your silence. I have a reputation to maintain.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "emma",
+              "relationParameter": "rivalry",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 1,
+              "specificCardKeys": ["emma_snow_man"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "\"Need a hand?\"",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Emma looks at you, then at the snowman. \"Actually, yes. He needs a left arm.\"\n\nYou find a suitable branch and help her put the finishing touches on her creation. Emma sacrifices an old ribbon from her pocket for his scarf, and the two of you spend a little longer than necessary giving him a suitably cheerful expression.\n\n\"There. Not a bad way to spend an afternoon, is it?\" She smiles and hands you a card. \"For your assistance. And, naturally, your discretion.\""
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "emma",
+              "relationParameter": "friendship",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 1,
+              "specificCardKeys": ["emma_snow_man"]
+            }
+          }
+        ]
+      },
+      {
+        "text": "\"You look lovely when you're having fun.\"",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Emma opens her mouth, evidently with a reply ready, but thinks better of it. A little color rises to her cheeks that may not be entirely attributable to the cold.\n\n\"Well,\" she says at last, looking back at her snowman. \"I suppose I should do this sort of thing more often.\"\n\nShe finishes his arm while you keep her company. Before you leave, she presses a card into your hand. \"Consider this a bribe. Nobody needs to know how easily I can be distracted.\"\n\nShe gives you a warm, slightly embarrassed smile."
+            }
+          },
+          {
+            "type": "change_relation",
+            "parameters": {
+              "characterKey": "emma",
+              "relationParameter": "love",
+              "amount": 1
+            }
+          },
+          {
+            "type": "offer_card_gifts",
+            "parameters": {
+              "count": 1,
+              "specificCardKeys": ["emma_snow_man"]
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "emma",
+    "emotion": "happy",
+    "image": "emma_snowman.jpg",
+    "place": "academy-courtyard",
+    "imageSize": "large"
+  },
+  {
     "key": "happy_little_accident",
     "text": "Your third artificery lesson is progressing remarkably well. You've arranged your ingredients, prepared your pigments, and even managed to follow most of the professor's instructions. At this rate, you might produce something almost respectable.\n\nThen your elbow catches a jar.\n\nA cascade of shimmering blue powder spills across the workbench, mixing with your carefully prepared ingredients. You grab for a cloth, knock over a second jar, and watch in horror as the entire mixture begins to glow.\n\nThere is a sharp pop, a flash of blue light, and the unmistakable smell of burnt cinnamon.\n\nWhen the smoke clears, a perfectly formed card lies in the middle of the table.\n\nYou pick it up cautiously. The enchantments woven into its surface are unlike anything you've seen before: intricate, powerful, and somehow perfectly balanced.\n\nThe professor approaches, examines your creation, and falls silent.\n\n\"Fibonacci. How exactly did you achieve this?\"\n\nAn excellent question. One you would very much like to know the answer to yourself.\n\n\"Remarkable,\" the professor murmurs. \"Quite remarkable. You must document your procedure.\"\n\nYes. Of course. Your procedure.\n\nYou glance at the empty jars, the stained workbench, and the smoking remains of your notes.\n\nThis could be difficult.",
     "triggers": [

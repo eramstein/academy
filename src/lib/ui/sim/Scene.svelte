@@ -13,6 +13,7 @@
   const selectingNextPlace = $derived(gs.scene.selectingNextPlace);
   const pendingPeriodEvent = $derived(gs.scene.pendingPeriodEvent);
   const periodEventOffer = $derived(gs.scene.periodEventOffer);
+  const pendingLegendaryReward = $derived(gs.scene.pendingLegendaryRewards?.[0]);
 
   let bookEl: HTMLElement | undefined = $state();
   let pageEl: HTMLDivElement | undefined = $state();
@@ -42,6 +43,7 @@
     // (scene stays height:100%), so re-sync when action visibility changes.
     void selectingNextPlace;
     void periodEventOffer;
+    void pendingLegendaryReward;
     void narrationDone;
 
     const syncHeight = () => {
@@ -383,6 +385,8 @@
             </p>
           {:else if pendingPeriodEvent && narrationDone}
             <p class="prompt">Something else unfolds…</p>
+          {:else if pendingLegendaryReward && narrationDone}
+            <p class="prompt">Choose a reward.</p>
           {:else if narrationDone}
             <p class="prompt">What do you do?</p>
           {/if}

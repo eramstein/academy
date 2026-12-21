@@ -5,7 +5,8 @@ import { performAction, setPossibleActions } from './actions';
 import { getConjurationOtions } from './actions/artificery';
 import { addCardToDeck } from './deck';
 import { acceptGiftCard } from './effects/gifts';
-import { recordBattleResult } from './ongoing-battle';
+import { chooseLegendaryReward, recordBattleResult } from './ongoing-battle';
+import { sceneWaitingOnLegendaryReward } from './legendaries';
 import {
   nextScene,
   playPendingPeriodEvent,
@@ -98,6 +99,11 @@ async function step() {
     return;
   }
 
+  if (sceneWaitingOnLegendaryReward()) {
+    chooseLegendaryReward(0);
+    return;
+  }
+
   const event = gs.scene.event;
   if (event && event.options.length > 0) {
     await selectOption(event.options[0]);
@@ -162,6 +168,9 @@ function resolveOpenBattle() {
   recordBattleResult(Math.random() < 0.5);
   if (gs.ongoingBattle) resumeEventAfterBattle();
   resetBattleState();
+  while (sceneWaitingOnLegendaryReward()) {
+    chooseLegendaryReward(0);
+  }
 }
 
 async function playMatch(action: Action, pickOpponent: boolean): Promise<boolean> {

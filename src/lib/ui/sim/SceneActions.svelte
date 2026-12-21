@@ -1,6 +1,8 @@
 <script lang="ts">
   import { ActionType, type Action, type CardColor, type ResourceType } from '@/lib/_model';
   import { playPendingPeriodEvent, selectOfferedEvent, selectOption, skipOfferedEvents } from '@/lib/sim/scene';
+  import { chooseLegendaryReward } from '@/lib/sim/ongoing-battle';
+  import { legendaryRewardLabel } from '@/lib/sim/legendaries';
   import { gs } from '@/lib/_state';
   import {
     getConjurationOtions,
@@ -35,6 +37,7 @@
   const actions = $derived(gs.scene.actions);
   const pendingPeriodEvent = $derived(gs.scene.pendingPeriodEvent);
   const periodEventOffer = $derived(gs.scene.periodEventOffer);
+  const pendingLegendaryReward = $derived(gs.scene.pendingLegendaryRewards?.[0]);
 
   let hoveredOptionIndex = $state<number | null>(null);
   let hoveredOfferIndex = $state<number | null>(null);
@@ -380,7 +383,13 @@
       <p class="parameter-prompt">{parameterPrompt}</p>
     {/if}
     <div class="action-buttons" class:offer-grid={!!periodEventOffer}>
-      {#if periodEventOffer}
+      {#if pendingLegendaryReward}
+        {#each pendingLegendaryReward.choices as reward, i (i)}
+          <OrnateButton onclick={() => chooseLegendaryReward(i)}>
+            {legendaryRewardLabel(reward)}
+          </OrnateButton>
+        {/each}
+      {:else if periodEventOffer}
         {#each periodEventOffer.events as offered, i (offered.eventKey)}
           {@const character = offered.characterKey ? gs.characters[offered.characterKey] : undefined}
           <Tooltip

@@ -65,7 +65,10 @@
     }))
   );
 
-  const socializeBlocked = $derived((gs.scene.event?.options.length ?? 0) > 0);
+  const socializeBlocked = $derived(
+    (gs.scene.event?.options.length ?? 0) > 0 ||
+      (gs.scene.pendingLegendaryRewards?.length ?? 0) > 0
+  );
 
   const socializeAction = $derived(
     socializeBlocked
@@ -90,7 +93,7 @@
   });
 
   const matchAction = $derived(
-    gs.scene.event?.options.length
+    gs.scene.event?.options.length || gs.scene.pendingLegendaryRewards?.length
       ? undefined
       : gs.scene.actions.find((action) => action.actionType === ActionType.StartMatch)
   );

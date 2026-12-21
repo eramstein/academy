@@ -12,15 +12,38 @@
         "deckbuilding": {
           "playCards": ["Cleopatra"]
         }
-      },
-      "rewards": [
-        {
-          "storyTag": {
-            "tag": "cleopatra",
-            "count": 1
+      }
+    }
+  ],
+  "possibleRewards": [
+    {
+      "storyTag": {
+        "tag": "cleopatra",
+        "label": "Cleopatra's trust",
+        "count": 1
+      }
+    },
+    {
+      "gold": 100
+    },
+    {
+      "card": {
+        "id": "labyrinth_sphinx",
+        "name": "Labyrinth Sphinx",
+        "imageFileName": "labyrinth_sphinx",
+        "cost": 5,
+        "colors": [
+          {
+            "color": "black",
+            "count": 2
           }
-        }
-      ]
+        ],
+        "type": "unit",
+        "power": 3,
+        "maxHealth": 5,
+        "retaliate": 2,
+        "unitTypes": ["beast"]
+      }
     }
   ],
   "initialCard": {

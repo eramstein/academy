@@ -73,7 +73,7 @@ Important folders:
 | `sim/cards/` | Crafting, flavors, NPC card templates, budgets, creation |
 | `sim/scene.ts` / `scene-director.ts` | Scene assembly and multi-step direction |
 | `sim/events.ts` | Event template catalog, triggers, working set / progress |
-| `sim/legendaries.ts` | Legendary catalog, activate, quest triggers, match rewards |
+| `sim/legendaries.ts` | Legendary catalog, activate, quest triggers, reward choices |
 | `sim/chat-topics.ts` | Conversation topic runtime |
 | `sim/init.ts` | Default `GameState` + new-game init |
 

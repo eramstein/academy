@@ -92,7 +92,7 @@ Quests can be of various types:
 - deck building: contraints on the played deck (e.g. include or play card X)
 - extra spell for the opponent played during the game
   More quest types will be created later.
-  When the game is over, if the game is won and the quest constraints are satisfied, the quest rewards are granted to the player.
+  When the game is over, if the game is won and the quest constraints are satisfied, the player is offered up to three rewards from that legendary's reward pool and chooses one. A reward can be a story tag, gold, or a card added to the collection.
 
 Each legendary card has its own behavior in terms of when quests are created and which quests are created. This is handled on the simulation side with event triggers.
 
