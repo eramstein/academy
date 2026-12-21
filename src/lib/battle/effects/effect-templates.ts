@@ -269,9 +269,7 @@ export const DataEffectTemplates: Record<
       if (affected.self) {
         return sentence(`This unit gets ${amount}`);
       }
-      return sentence(
-        affected.phrase ? `Add ${amount} to ${affected.phrase}` : `Add ${amount}`
-      );
+      return sentence(affected.phrase ? `Add ${amount} to ${affected.phrase}` : `Add ${amount}`);
     },
   }),
   staticStats: ({
@@ -808,5 +806,24 @@ export const DataEffectTemplates: Record<
     },
     label: (targets: TargetDefinition[]) =>
       sentence(`Shuffle ${countedCards(targets[0]?.count)} from your graveyard into your deck`),
+  }),
+  cloneUnit: () => ({
+    fn: ({ targets, unit }) => {
+      const targetUnit = targets[0]?.[0] as UnitDeployed | undefined;
+      if (!unit || !targetUnit) return;
+      const { instanceId, ownerPlayerId, position } = unit;
+      Object.assign(unit, {
+        ...targetUnit,
+        instanceId,
+        ownerPlayerId,
+        position,
+        health: targetUnit.maxHealth,
+        counters: {},
+        statuses: {},
+      });
+    },
+    label: () => {
+      return sentence(`Clone a unit`);
+    },
   }),
 };

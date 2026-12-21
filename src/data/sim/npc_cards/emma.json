@@ -998,5 +998,47 @@
         ]
       }
     ]
+  },
+  {
+    "id": "doppleganger",
+    "name": "Doppleganger",
+    "imageFileName": "doppleganger",
+    "cost": 4,
+    "colors": [
+      {
+        "color": "blue",
+        "count": 3
+      }
+    ],
+    "poolKeys": ["emma", "base"],
+    "type": "unit",
+    "power": 0,
+    "maxHealth": 0,
+    "retaliate": 0,
+    "unitTypes": ["elemental"],
+    "abilities": [
+      {
+        "trigger": {
+          "type": "On Deploy",
+          "range": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "cloneUnit",
+              "args": {}
+            },
+            "targets": [
+              {
+                "type": "unit",
+                "count": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -302,6 +302,7 @@ export const EFFECT_FIELDS = {
   addMana: [num('amount', 'Mana')],
   reshuffleGraveyard: [],
   recycleCard: [],
+  cloneUnit: [],
   combine: [],
   useEnergy: [],
 } satisfies Record<string, EffectField[]>;
@@ -337,6 +338,7 @@ export const EFFECT_NOTES: Record<string, string> = {
   tutorCard: 'Target a card in the deck.',
   regrowCard: 'Target a card in the graveyard.',
   recycleCard: 'Targets are graveyard cards shuffled into the deck.',
+  cloneUnit: 'Targets: a unit. This permanent becomes a copy of it.',
   putToDeckBottom: 'Target a card, or leave targets empty to put this card on the bottom.',
   useEnergy: 'Spends energy, then runs the effect. An empty cost spends all of it.',
   combine: "Runs each effect in order. They share this action's targets.",

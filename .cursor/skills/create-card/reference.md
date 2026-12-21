@@ -102,6 +102,7 @@ Shared optional tails, included in the order shown on each row:
 | `addMana` | `amount` |
 | `reshuffleGraveyard` | none |
 | `recycleCard` | none. Targets are graveyard cards shuffled into the deck. |
+| `cloneUnit` | none. Targets: a unit. This permanent becomes a copy of it. |
 | `combine` | `effectTemplates`: `[{ "name", "args" }, …]` in order. They share this action's targets. |
 | `useEnergy` | `effectTemplate` (inner effect name), `energyUsedForArgs` (which numeric arg the spent energy fills), `energyCost` (omit to spend all), `otherArgs` (the inner effect's other args — do not repeat the filled key). |
 
