@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { ResourceType, type Action } from '@/lib/_model';
+  import { PossessionType, ResourceType, type Action } from '@/lib/_model';
   import { gs } from '@/lib/_state';
   import { getAssetPath } from '@/lib/_utils/asset-paths';
   import {
+    getShopPossessions,
     getShopPrices,
     performAction,
     TransactionType,
@@ -22,9 +23,11 @@
   const parchmentPath = getAssetPath('images/ui/backgrounds/parchment.png');
 
   const stock = $derived(getShopPrices());
+  const possessionStock = $derived(getShopPossessions());
   const place = $derived(gs.places[gs.player.placeKey]);
 
   let selected = $state<Partial<Record<ResourceType, number>>>({});
+  let selectedPossessions = $state<Record<string, number>>({});
 
   $effect(() => {
     function onKey(event: KeyboardEvent) {
@@ -45,13 +48,25 @@
       }))
   );
 
+  const possessionRows = $derived(
+    possessionStock
+      .filter((item) => item.count > 0)
+      .map((item) => ({
+        ...item,
+        quantity: selectedPossessions[item.name] ?? 0,
+      }))
+  );
+
   const totalCost = $derived(
-    shopRows.reduce((sum, row) => sum + row.price * row.quantity, 0)
+    shopRows.reduce((sum, row) => sum + row.price * row.quantity, 0) +
+      possessionRows.reduce((sum, row) => sum + row.price * row.quantity, 0)
   );
 
   const gold = $derived(gs.player.gold);
   const canAfford = $derived(totalCost <= gold);
-  const hasSelection = $derived(shopRows.some((row) => row.quantity > 0));
+  const hasSelection = $derived(
+    shopRows.some((row) => row.quantity > 0) || possessionRows.some((row) => row.quantity > 0)
+  );
   const canConfirm = $derived(hasSelection && canAfford);
 
   function formatResource(type: ResourceType): string {
@@ -67,6 +82,10 @@
     selected = { ...selected, [type]: clamp(value, 0, max) };
   }
 
+  function setPossessionQuantity(name: string, value: number, max: number) {
+    selectedPossessions = { ...selectedPossessions, [name]: clamp(value, 0, max) };
+  }
+
   function onNumberInput(event: Event, type: ResourceType, max: number) {
     const raw = (event.currentTarget as HTMLInputElement).value;
     if (raw === '') return;
@@ -78,6 +97,22 @@
     setQuantity(type, quantity + (event.type === 'contextmenu' ? -1 : 1), max);
   }
 
+  function onPossessionRowClick(
+    event: MouseEvent,
+    name: string,
+    quantity: number,
+    max: number
+  ) {
+    if (event.type === 'contextmenu') event.preventDefault();
+    setPossessionQuantity(name, quantity + (event.type === 'contextmenu' ? -1 : 1), max);
+  }
+
+  function onPossessionNumberInput(event: Event, name: string, max: number) {
+    const raw = (event.currentTarget as HTMLInputElement).value;
+    if (raw === '') return;
+    setPossessionQuantity(name, Number.parseInt(raw, 10), max);
+  }
+
   function buildParameters(): TransactionParameters {
     const resources: Partial<Record<ResourceType, number>> = {};
     for (const row of shopRows) {
@@ -85,10 +120,16 @@
         resources[row.type] = row.quantity;
       }
     }
+    const possessions: Partial<Record<PossessionType, string>> = {};
+    for (const row of possessionRows) {
+      if (row.quantity > 0) {
+        possessions[row.type] = row.name;
+      }
+    }
     return {
       cost: totalCost,
       transactionType: TransactionType.Purchase,
-      items: { resources },
+      items: { resources, possessions },
     };
   }
 
@@ -103,7 +144,14 @@
   }
 </script>
 
-{#snippet stepper(type: ResourceType, value: number, max: number, label: string)}
+{#snippet stepper(
+  value: number,
+  max: number,
+  label: string,
+  onInput: (event: Event) => void,
+  onBlur: () => void,
+  onStep: (next: number) => void
+)}
   <div
     class="num-control"
     onclick={(event) => event.stopPropagation()}
@@ -115,8 +163,8 @@
       {max}
       {value}
       aria-label={label}
-      oninput={(event) => onNumberInput(event, type, max)}
-      onblur={() => setQuantity(type, value, max)}
+      oninput={onInput}
+      onblur={onBlur}
     />
     <div class="step-arrows">
       <button
@@ -124,7 +172,7 @@
         class="step-arrow"
         disabled={value >= max}
         aria-label="Increase {label}"
-        onclick={() => setQuantity(type, value + 1, max)}
+        onclick={() => onStep(value + 1)}
       >
         ▲
       </button>
@@ -133,7 +181,7 @@
         class="step-arrow"
         disabled={value <= 0}
         aria-label="Decrease {label}"
-        onclick={() => setQuantity(type, value - 1, max)}
+        onclick={() => onStep(value - 1)}
       >
         ▼
       </button>
@@ -160,7 +208,7 @@
           <span class="section-icon star-icon" aria-hidden="true"></span>
           For sale
         </h3>
-        {#if shopRows.length === 0}
+        {#if shopRows.length === 0 && possessionRows.length === 0}
           <p class="empty">Nothing left in stock.</p>
         {:else}
           <div class="item-list">
@@ -174,8 +222,37 @@
               >
                 <span class="item-name">{label}</span>
                 <span class="item-price">{row.price}g</span>
-                {@render stepper(row.type, row.quantity, row.available, label)}
+                {@render stepper(
+                  row.quantity,
+                  row.available,
+                  label,
+                  (event) => onNumberInput(event, row.type, row.available),
+                  () => setQuantity(row.type, row.quantity, row.available),
+                  (next) => setQuantity(row.type, next, row.available)
+                )}
                 <span class="stock">{row.available} in stock</span>
+              </div>
+            {/each}
+            {#each possessionRows as row (row.name)}
+              <div
+                class="item-row"
+                class:on={row.quantity > 0}
+                onclick={(event) =>
+                  onPossessionRowClick(event, row.name, row.quantity, row.count)}
+                oncontextmenu={(event) =>
+                  onPossessionRowClick(event, row.name, row.quantity, row.count)}
+              >
+                <span class="item-name proper">{row.name}</span>
+                <span class="item-price">{row.price}g</span>
+                {@render stepper(
+                  row.quantity,
+                  row.count,
+                  row.name,
+                  (event) => onPossessionNumberInput(event, row.name, row.count),
+                  () => setPossessionQuantity(row.name, row.quantity, row.count),
+                  (next) => setPossessionQuantity(row.name, next, row.count)
+                )}
+                <span class="stock">{row.count} in stock</span>
               </div>
             {/each}
           </div>
@@ -337,6 +414,10 @@
     background: #efe4c8;
     border: 1px solid rgba(90, 75, 60, 0.28);
     border-radius: 6px;
+  }
+
+  .item-name.proper {
+    text-transform: none;
   }
 
   .item-row.on .item-name {

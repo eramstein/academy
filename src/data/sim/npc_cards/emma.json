@@ -963,6 +963,25 @@
     "poolKeys": ["emma", "special"]
   },
   {
+    "id": "bleep",
+    "name": "Bleep",
+    "imageFileName": "bleep",
+    "type": "spell",
+    "cost": 0,
+    "colors": [{ "color": "blue", "count": 3 }],
+    "actions": [
+      {
+        "effect": {
+          "name": "drawCard",
+          "args": {
+            "cardCount": 1
+          }
+        }
+      }
+    ],
+    "poolKeys": ["emma", "base-extended"]
+  },
+  {
     "id": "emma_snow_man",
     "name": "Snow Man",
     "imageFileName": "emma_snow_man",
@@ -1036,6 +1055,77 @@
                 "count": 1
               }
             ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "precious_painting",
+    "name": "Precious Painting",
+    "imageFileName": "precious_painting",
+    "cost": 2,
+    "colors": [
+      {
+        "color": "blue",
+        "count": 1
+      },
+      {
+        "color": "black",
+        "count": 1
+      }
+    ],
+    "poolKeys": ["emma", "base-extended"],
+    "type": "unit",
+    "power": 0,
+    "maxHealth": 1,
+    "retaliate": 0,
+    "abilities": [
+      {
+        "trigger": {
+          "type": "On Death",
+          "range": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "staticStats",
+              "args": {
+                "power": 1,
+                "maxHealth": 1,
+                "retaliate": 1,
+                "range": {
+                  "allies": true,
+                  "color": "blue"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "trigger": {
+          "type": "On Death",
+          "range": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "staticKeyword",
+              "args": {
+                "abilityName": "preciousPainting",
+                "keyword": "armor",
+                "keyWordValue": 1,
+                "range": {
+                  "allies": true,
+                  "color": "black"
+                }
+              }
+            }
           }
         ]
       }

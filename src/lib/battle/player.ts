@@ -12,6 +12,11 @@ export function getOpposingPlayer(playerId: number): Player {
   return playerId === 0 ? bs.players[1] : bs.players[0];
 }
 
+/** True while a match is in progress and both players are still on the battle state. */
+export function isLiveBattle(): boolean {
+  return bs.turn > 0 && bs.players.length >= 2;
+}
+
 export function isHumanPlayer(playerId: number): boolean {
   return playerId === 0;
 }

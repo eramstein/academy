@@ -9,6 +9,7 @@
     getGuardianImagePath,
   } from '@lib/_utils/asset-paths';
   import OrnateButton from '@/lib/ui/OrnateButton.svelte';
+  import { whenBattleResultRecorded } from '@/lib/sim/ongoing-battle';
   import { resumeEventAfterBattle } from '@/lib/sim/scene';
 
   let { winningPlayer }: { winningPlayer: Player } = $props();
@@ -23,10 +24,19 @@
   const tablePath = getAssetPath('images/ui/backgrounds/table.jpg');
   const parchmentPath = getAssetPath('images/ui/backgrounds/parchment.png');
 
-  const closeModal = () => {
-    resetBattleState();
-    resumeEventAfterBattle();
-    uiState.currentView = UiView.Scene;
+  let closing = false;
+
+  const closeModal = async () => {
+    if (closing) return;
+    closing = true;
+    try {
+      await whenBattleResultRecorded();
+      resetBattleState();
+      resumeEventAfterBattle();
+      uiState.currentView = UiView.Scene;
+    } finally {
+      closing = false;
+    }
   };
 
   $effect(() => {

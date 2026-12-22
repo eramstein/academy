@@ -1,4 +1,4 @@
-import { ResourceType } from '@/lib/_model/enums-sim';
+import { PossessionType, ResourceType } from '@/lib/_model/enums-sim';
 import type { Place, Region } from '@/lib/_model/model-sim';
 
 const PLACES: Record<string, Place> = {
@@ -138,6 +138,14 @@ const PLACES: Record<string, Place> = {
         [ResourceType.Moxes]: { price: 750, count: 1 },
         [ResourceType.MagicDust]: { price: 10, count: 100 },
       },
+      possessions: [
+        {
+          type: PossessionType.Tool,
+          name: 'Gouache and aquarelle set',
+          price: 100,
+          count: 1,
+        },
+      ],
     },
   },
   ['forest_of_schlupak']: {

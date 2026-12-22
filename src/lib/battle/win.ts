@@ -2,6 +2,7 @@ import type { Player } from '../_model';
 import { bs } from '../_state';
 import { uiState } from '../_state/state-ui.svelte';
 import { recordBattleResult } from '../sim/ongoing-battle';
+import { cancelAiSession } from './ai/session';
 import { getAiPlayer, getHumanPlayer } from './player';
 
 export function checkIfPlayerLost(player: Player) {
@@ -19,6 +20,7 @@ export function endBattle(won: boolean = false) {
   } else {
     bs.playerIdWon = getHumanPlayer().id;
   }
+  cancelAiSession();
   if (uiState.isHeadless) return;
   recordBattleResult(bs.playerIdWon === 0);
 }

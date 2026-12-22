@@ -324,7 +324,11 @@ function checkTrigger(where, trigger) {
       if (typeof params.tag !== 'string' || !params.tag.trim()) {
         errors.push(`${where}: tag must be a non-empty string`);
       }
-      if (typeof params.value !== 'number' || !Number.isInteger(params.value) || params.value === 0) {
+      if (
+        typeof params.value !== 'number' ||
+        !Number.isInteger(params.value) ||
+        params.value === 0
+      ) {
         errors.push(
           `${where}: value must be an integer ≥ 1 (at least), -1 (absent), or ≤ -2 (inferior to |value|)`
         );
@@ -375,6 +379,17 @@ function checkTrigger(where, trigger) {
         errors.push(
           `${where}: value must be a non-zero integer (positive = at least, negative = at most)`
         );
+      }
+      break;
+    case 'possession_owned':
+      if (typeof params.name !== 'string' || !params.name.trim()) {
+        errors.push(`${where}: name must be a non-empty string`);
+      }
+      if (params.type !== undefined) {
+        checkOneOf(where, 'type', params.type, possessionTypes);
+      }
+      if (params.characterKey !== undefined) {
+        checkOneOf(where, 'characterKey', params.characterKey, characterKeys);
       }
       break;
     case 'scheduled_activity':
@@ -509,6 +524,25 @@ function checkEffect(where, effect) {
       }
       if (parameters.count !== undefined && typeof parameters.count !== 'number') {
         errors.push(`${where}: count must be a number`);
+      }
+      if (parameters.characterKey !== undefined) {
+        checkOneOf(where, 'characterKey', parameters.characterKey, characterKeys);
+      }
+      break;
+    case 'remove_possession':
+      if (typeof parameters.name !== 'string' || !parameters.name.trim()) {
+        errors.push(`${where}: name must be a non-empty string`);
+      }
+      if (parameters.type !== undefined) {
+        checkOneOf(where, 'type', parameters.type, possessionTypes);
+      }
+      if (
+        parameters.count !== undefined &&
+        (typeof parameters.count !== 'number' ||
+          !Number.isInteger(parameters.count) ||
+          parameters.count < 1)
+      ) {
+        errors.push(`${where}: count must be an integer ≥ 1`);
       }
       if (parameters.characterKey !== undefined) {
         checkOneOf(where, 'characterKey', parameters.characterKey, characterKeys);
@@ -1095,7 +1129,10 @@ events.forEach((event, index) => {
   if (event?.silent !== undefined && typeof event.silent !== 'boolean') {
     errors.push(`${where}: silent must be a boolean when set`);
   }
-  if (event?.priority !== undefined && (typeof event.priority !== 'number' || !Number.isFinite(event.priority))) {
+  if (
+    event?.priority !== undefined &&
+    (typeof event.priority !== 'number' || !Number.isFinite(event.priority))
+  ) {
     errors.push(`${where}: priority must be a number when set`);
   }
   const silent = event?.silent === true;

@@ -13,7 +13,7 @@ import { isBoardSizeFull } from '../boards';
 import { canAttack } from '../combat';
 import { isPayable } from '../cost';
 import { canMove } from '../move';
-import { getAiPlayer, usePlayerColorAbility } from '../player';
+import { getAiPlayer, isLiveBattle, usePlayerColorAbility } from '../player';
 import { nextTurn } from '../turn';
 import AiWorker from './ai.worker?worker';
 import { applyCandidate, candidateLabel } from './apply';
@@ -24,6 +24,7 @@ import { PersonaType, WeightPreset, type AiPersona, type Candidate, type Possibl
 import { candidateStillLegal, lethalPlanLabel, planObviousLethal } from './obvious-lethal';
 import { AiPersonaToType } from './personas/mappings';
 import { chooseAction } from './search';
+import { beginAiSession, isAiSessionActive } from './session';
 import { getAiStrategy, getWeightPreset } from './strategy';
 
 const AI_PERSONA: PersonaType = PersonaType.Normal;
@@ -34,13 +35,20 @@ let lethalPlan: Candidate[] | null = null;
 let lethalPass = false;
 export let simulatedNextTurn: BattleState | null = null;
 
+function aiTurnContinues(session: number): boolean {
+  return (
+    isAiSessionActive(session) && isLiveBattle() && bs.playerIdWon === null && !bs.isPlayersTurn
+  );
+}
+
 export function playAiTurn() {
   if (uiState.isHeadless) return;
+  const session = beginAiSession();
   actionsPlayedthisTurn = 0;
   lethalPlan = null;
   lethalPass = false;
   if (config.aiPolicy === 'heuristic') {
-    playHeuristicTurn();
+    playHeuristicTurn(session);
     return;
   }
   const preset = getWeightPreset();
@@ -48,13 +56,13 @@ export function playAiTurn() {
   bs.aiState.goals = [];
   bs.aiState.dismissedCards = {};
   setTimeout(() => {
-    void loopSearch();
+    void loopSearch(session);
   }, 500);
 }
 
-async function loopSearch() {
+async function loopSearch(session: number) {
+  if (!aiTurnContinues(session)) return;
   actionsPlayedthisTurn++;
-  if (bs.playerIdWon !== null) return;
   if (actionsPlayedthisTurn > MAX_ACTIONS_SAFETY_NET) {
     console.log('AI safety net, passing', actionsPlayedthisTurn);
     nextTurn();
@@ -94,11 +102,11 @@ async function loopSearch() {
         lethalPlan = [];
         lethalPass = false;
       }
-      if (bs.playerIdWon !== null) return;
+      if (!aiTurnContinues(session)) return;
       // More script left, win-forced pass, or block setup done → next loop tick
       // (block then falls into search; win hits lethalPass below).
       setTimeout(() => {
-        void loopSearch();
+        void loopSearch(session);
       }, config.aiActionInterval);
       return;
     }
@@ -110,20 +118,22 @@ async function loopSearch() {
 
   try {
     const decision = await chooseAction();
-    if (decision.candidate.kind === 'pass' || bs.playerIdWon !== null) {
-      if (bs.playerIdWon === null) nextTurn();
+    if (!aiTurnContinues(session)) return;
+    if (decision.candidate.kind === 'pass') {
+      nextTurn();
       return;
     }
     applyCandidate(decision.candidate);
   } catch (error) {
+    if (!aiTurnContinues(session)) return;
     console.warn('AI search failed, passing', error);
-    if (bs.playerIdWon === null) nextTurn();
+    nextTurn();
     return;
   }
 
-  if (bs.playerIdWon !== null) return;
+  if (!aiTurnContinues(session)) return;
   setTimeout(() => {
-    void loopSearch();
+    void loopSearch(session);
   }, config.aiActionInterval);
 }
 
@@ -133,7 +143,7 @@ function presetToStrategy(preset: WeightPreset): AiTurnStrategy {
   return AiTurnStrategy.Normal;
 }
 
-function playHeuristicTurn() {
+function playHeuristicTurn(session: number) {
   const persona: AiPersona = AiPersonaToType[AI_PERSONA];
 
   bs.aiState.strategy = getAiStrategy(AI_PERSONA);
@@ -141,15 +151,17 @@ function playHeuristicTurn() {
   bs.aiState.dismissedCards = {};
 
   setTimeout(() => {
-    loopAiActions(persona);
+    loopAiActions(persona, session);
   }, 500);
 }
 
-async function loopAiActions(persona: AiPersona) {
+async function loopAiActions(persona: AiPersona, session: number) {
+  if (!aiTurnContinues(session)) return;
   actionsPlayedthisTurn++;
 
   const possibleActions = getPossibleActions(false);
   simulatedNextTurn = await evaluateMove(bs, 'EVALUATE_PASS_TURN');
+  if (!aiTurnContinues(session)) return;
 
   if (possibleActions.count === 0 || actionsPlayedthisTurn > MAX_ACTIONS_SAFETY_NET) {
     console.log('No actions screenLeft, passing', actionsPlayedthisTurn);
@@ -163,12 +175,12 @@ async function loopAiActions(persona: AiPersona) {
     persona.executeAction(possibleActions);
   }
 
-  if (bs.playerIdWon !== null) {
+  if (!aiTurnContinues(session)) {
     return;
   }
 
   setTimeout(() => {
-    loopAiActions(persona);
+    loopAiActions(persona, session);
   }, config.aiActionInterval);
 }
 

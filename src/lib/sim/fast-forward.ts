@@ -95,7 +95,7 @@ async function step() {
   acceptPendingGifts();
 
   if (gs.ongoingBattle) {
-    resolveOpenBattle();
+    await resolveOpenBattle();
     return;
   }
 
@@ -107,7 +107,7 @@ async function step() {
   const event = gs.scene.event;
   if (event && event.options.length > 0) {
     await selectOption(event.options[0]);
-    if (gs.ongoingBattle) resolveOpenBattle();
+    if (gs.ongoingBattle) await resolveOpenBattle();
     return;
   }
 
@@ -119,7 +119,7 @@ async function step() {
   const offer = gs.scene.periodEventOffer;
   if (offer && offer.events.length > 0) {
     selectOfferedEvent(offer.events[0].eventKey);
-    if (gs.ongoingBattle) resolveOpenBattle();
+    if (gs.ongoingBattle) await resolveOpenBattle();
     return;
   }
 
@@ -163,9 +163,9 @@ async function step() {
 }
 
 /** Random win or loss, then the same return path the victory modal uses. */
-function resolveOpenBattle() {
+async function resolveOpenBattle() {
   if (!gs.ongoingBattle) return;
-  recordBattleResult(Math.random() < 0.5);
+  await recordBattleResult(Math.random() < 0.5);
   if (gs.ongoingBattle) resumeEventAfterBattle();
   resetBattleState();
   while (sceneWaitingOnLegendaryReward()) {
@@ -187,7 +187,7 @@ async function playMatch(action: Action, pickOpponent: boolean): Promise<boolean
     actionParameters: { ...action.actionParameters, ...parameters },
     missingParameters: {},
   });
-  if (gs.ongoingBattle) resolveOpenBattle();
+  if (gs.ongoingBattle) await resolveOpenBattle();
   return true;
 }
 

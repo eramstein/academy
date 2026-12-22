@@ -140,7 +140,7 @@ Trigger `type` strings (spaces and capitals are significant):
 
 Spell and activated effects that name a chosen object need `targets`. A ranged "all enemies" effect has an effect `range` and no `targets`. Two effects that share one chosen target are one `combine` action. Two effects with different recipients are two actions (buff armored units, and also draw a card).
 
-Range flags, any combination: `all`, `self`, `addSelf`, `excludeSelf`, `allies`, `ennemies`, `adjacent`, `sameRow`, `sameColumn`, `inFrontOf`, plus `unitType`, `hasKeyword`, `hasStatus` (`any`, `poison`, `mezz`, `root`, `stun`, `daze`, `vulnerable`).
+Range flags, any combination: `all`, `self`, `addSelf`, `excludeSelf`, `allies`, `ennemies`, `adjacent`, `sameRow`, `sameColumn`, `inFrontOf`, plus `unitType`, `hasKeyword`, `hasStatus` (`any`, `poison`, `mezz`, `root`, `stun`, `daze`, `vulnerable`), `color` (`red`, `blue`, `green`, `black`).
 
 Leave out an argument that equals the builder default: `damagePlayer.opposingPlayer` true (opponent), `fight.mutual` true, `staticKeyword.reset` true, `addCounters.valueIsMultiplier` false, `summon.isRespawn` false. Emit the flag only when the card differs (`opposingPlayer: false` damages the controller).
 

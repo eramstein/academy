@@ -183,6 +183,12 @@
       const cmp = value < 0 ? '≤' : '≥';
       return `${trigger.triggerType}: gold ${cmp}${Math.abs(value)}`;
     }
+    if (trigger.triggerType === EventTriggerType.PossessionOwned) {
+      const { name, type, characterKey } = trigger.parameters;
+      const who = characterKey?.trim() || 'player';
+      const typed = type ? ` (${type})` : '';
+      return `${trigger.triggerType}: ${who} has ${name}${typed}`;
+    }
     if (trigger.triggerType === EventTriggerType.DayOfWeek) {
       return `${trigger.triggerType}: ${trigger.parameters.daysOfWeek.join(',')}`;
     }

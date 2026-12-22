@@ -4,6 +4,7 @@
   import { gs, resetBattleState } from '../_state/main.svelte';
   import { endBattle } from '../battle/win';
   import { initSim } from '../sim/init';
+  import { whenBattleResultRecorded } from '../sim/ongoing-battle';
   import { resumeEventAfterBattle } from '../sim/scene';
 
   const navItems = [
@@ -15,12 +16,21 @@
     { view: UiView.NpcCardBrowser, label: 'NPC Cards', icon: '📚' },
   ];
 
-  const stopBattle = (concession: boolean) => {
-    endBattle(concession);
-    resetBattleState();
-    resumeEventAfterBattle();
-    uiState.currentView = UiView.Scene;
+  let stoppingBattle = false;
+
+  const stopBattle = async (concession: boolean) => {
+    if (stoppingBattle || !gs.ongoingBattle) return;
+    stoppingBattle = true;
     uiState.navigationVisible = false;
+    try {
+      endBattle(concession);
+      await whenBattleResultRecorded();
+      resetBattleState();
+      resumeEventAfterBattle();
+      uiState.currentView = UiView.Scene;
+    } finally {
+      stoppingBattle = false;
+    }
   };
 
   const resetSim = async () => {

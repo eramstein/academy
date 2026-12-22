@@ -58,7 +58,7 @@ Argument keys are listed in builder order. Omit a key marked default when the va
 | a land | `land` |
 | a player | `player` |
 
-**range** (trigger or effect): flags `all` `self` `addSelf` `excludeSelf` `allies` `ennemies` `adjacent` `sameRow` `sameColumn` `inFrontOf` (each `true`), plus `unitType`, `hasKeyword` (a keyword key), `hasStatus`.
+**range** (trigger or effect): flags `all` `self` `addSelf` `excludeSelf` `allies` `ennemies` `adjacent` `sameRow` `sameColumn` `inFrontOf` (each `true`), plus `unitType`, `hasKeyword` (a keyword key), `hasStatus`, `color` (`red` | `blue` | `green` | `black`).
 
 ## Effects
 

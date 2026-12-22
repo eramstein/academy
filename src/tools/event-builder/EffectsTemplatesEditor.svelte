@@ -186,6 +186,11 @@
           description: '',
           characterKey: 'player',
         };
+      case EventEffectType.RemovePossession:
+        return {
+          name: '',
+          characterKey: 'player',
+        };
       case EventEffectType.AcquireArtifactPattern:
         return {
           patternKey: '',
@@ -1208,6 +1213,51 @@
                 value={effect.parameters.count ?? ''}
                 placeholder="count"
                 aria-label="Possession count"
+                oninput={(e) => {
+                  const raw = (e.currentTarget as HTMLInputElement).value;
+                  setParameter(i, 'count', raw === '' ? undefined : Number(raw));
+                }}
+              />
+              <input
+                class="input arg"
+                value={effect.parameters.characterKey ?? 'player'}
+                placeholder="character key"
+                aria-label="Character key"
+                oninput={(e) =>
+                  setParameter(i, 'characterKey', (e.currentTarget as HTMLInputElement).value)}
+              />
+            {:else if effect.type === EventEffectType.RemovePossession}
+              <input
+                class="input arg"
+                value={effect.parameters.name ?? ''}
+                placeholder="name"
+                aria-label="Possession name"
+                oninput={(e) =>
+                  setParameter(i, 'name', (e.currentTarget as HTMLInputElement).value)}
+              />
+              <select
+                class="input arg"
+                value={effect.parameters.type ?? ''}
+                aria-label="Possession type"
+                title="Leave empty to match any type"
+                onchange={(e) => {
+                  const value = (e.currentTarget as HTMLSelectElement).value;
+                  setParameter(i, 'type', value === '' ? undefined : value);
+                }}
+              >
+                <option value="">any type</option>
+                {#each possessionTypes as type (type)}
+                  <option value={type}>{type}</option>
+                {/each}
+              </select>
+              <input
+                class="input narrow"
+                type="number"
+                min="1"
+                value={effect.parameters.count ?? ''}
+                placeholder="all"
+                aria-label="Possession count"
+                title="Empty removes the whole possession; a number decrements count"
                 oninput={(e) => {
                   const raw = (e.currentTarget as HTMLInputElement).value;
                   setParameter(i, 'count', raw === '' ? undefined : Number(raw));

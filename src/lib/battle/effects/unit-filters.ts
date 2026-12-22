@@ -2,6 +2,7 @@ import {
   CardType,
   isDeployedUnit,
   isPosition,
+  type CardColor,
   type Land,
   type Player,
   type Position,
@@ -34,6 +35,7 @@ export interface UnitFilterArgs {
   unitType?: UnitType;
   hasKeyword?: keyof UnitKeywords;
   hasStatus?: keyof UnitStatuses | 'any';
+  color?: CardColor;
 }
 
 export function filterUnits(filterArgs: UnitFilterArgs): UnitDeployed[] {
@@ -80,6 +82,12 @@ export function filterUnits(filterArgs: UnitFilterArgs): UnitDeployed[] {
       valid = false;
     }
     if (filterArgs.unitType && !u.unitTypes?.includes(filterArgs.unitType)) {
+      valid = false;
+    }
+    if (
+      filterArgs.color &&
+      !u.colors?.some((entry) => entry.color === filterArgs.color && entry.count > 0)
+    ) {
       valid = false;
     }
     if (filterArgs.hasKeyword && !u.keywords?.[filterArgs.hasKeyword]) {
@@ -157,7 +165,8 @@ function hasNarrowing(filter: UnitFilterArgs): boolean {
     filter.inFrontOf ||
     filter.unitType ||
     filter.hasKeyword ||
-    filter.hasStatus
+    filter.hasStatus ||
+    filter.color
   );
 }
 
@@ -272,6 +281,7 @@ export function describeUnits(
     filter.excludeSelf ? 'other' : '',
     filter.adjacent && !anchor ? 'adjacent' : '',
     sideWord,
+    filter.color ? String(filter.color) : '',
   ].filter((part) => part.length > 0);
   const noun = [...adjectives, plural ? pluralize(head) : head].join(' ');
   const place = placePhrase(filter, anchor);

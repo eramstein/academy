@@ -1,11 +1,12 @@
 <script lang="ts">
-  import { UnitType } from '@/lib/_model';
+  import { CardColor, UnitType } from '@/lib/_model';
   import { formatKeywordLabel, KEYWORD_KEYS } from '@/lib/sim/cards/keywords';
   import { RANGE_FLAGS, RANGE_STATUS_OPTIONS, type RangeDraft } from './model';
 
   let { range }: { range: RangeDraft } = $props();
 
   const unitTypes = Object.values(UnitType);
+  const colors = Object.values(CardColor);
 </script>
 
 <div class="cb-nested">
@@ -28,6 +29,15 @@
         <option value="">Any</option>
         {#each unitTypes as unitType (unitType)}
           <option value={unitType}>{formatKeywordLabel(unitType)}</option>
+        {/each}
+      </select>
+    </label>
+    <label class="cb-field">
+      <span class="cb-label">Color</span>
+      <select class="cb-input" bind:value={range.color}>
+        <option value="">Any</option>
+        {#each colors as color (color)}
+          <option value={color}>{formatKeywordLabel(color)}</option>
         {/each}
       </select>
     </label>

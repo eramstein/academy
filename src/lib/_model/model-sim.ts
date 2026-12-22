@@ -35,6 +35,8 @@ export interface GameState {
     hungOutWith: string[];
     /** One Trade Cards action per calendar day. */
     tradedCardsToday: boolean;
+    /** Shop week index last filled; restocks when the current week is later. */
+    shopRestockWeek: number;
   };
   characters: Record<string, Npc>;
   player: Player;
@@ -538,6 +540,7 @@ export interface Place {
   regionKey: string;
   itemsOnSale?: {
     resources?: Partial<Record<ResourceType, { price: number; count: number }>>;
+    possessions?: { type: PossessionType; name: string; price: number; count: number }[];
   };
   locked?: boolean;
   guardian?: PlaceGuardian;

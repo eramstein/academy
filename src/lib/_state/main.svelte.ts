@@ -2,6 +2,7 @@ import { npcs } from '@/data/npcs';
 import { PLACES, REGIONS } from '@/data/sim/places';
 import { type BattleState, type GameState, type UiState } from '../_model';
 import { defaultBattleState } from '../battle';
+import { cancelAiSession } from '../battle/ai/session';
 import { rebuildWorkingEventTemplates } from '../sim/events';
 import {
   checkLegendaryQuestTriggers,
@@ -46,8 +47,11 @@ export const loadGameStateFromLocalStorage = async (id: string) => {
       } = savedState.gameState;
       Object.assign(gs, parsedState);
       // Catalog places/regions added after a save was created stay available.
-      gs.places = { ...PLACES, ...gs.places };
+      gs.places = { ...structuredClone(PLACES), ...gs.places };
       gs.regions = { ...REGIONS, ...gs.regions };
+      const { ensureShopStock, maybeRestockShops } = await import('../sim/shop');
+      ensureShopStock();
+      maybeRestockShops();
       // Story tags + migration from older saves that used events.occurred / unlocked.
       const storyTags: Record<string, number> = { ...(parsedState.storyTags ?? {}) };
       for (const key of parsedState.events?.occurred ?? []) {
@@ -179,6 +183,7 @@ function mergeSavedCharacters(saved: GameState['characters'] | undefined): GameS
 
 export const resetBattleState = (): void => {
   try {
+    cancelAiSession();
     // Reset to default battle state
     Object.assign(bs, defaultBattleState);
     // Save the reset state to localStorage

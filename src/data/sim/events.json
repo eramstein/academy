@@ -12427,6 +12427,186 @@
     "imageSize": "large"
   },
   {
+    "key": "emma_a_matter_of_perspective",
+    "title": "A Matter of Perspective",
+    "invitationText": "Emma seems absorbed",
+    "text": "As you leave class for lunch, you come across Emma standing before a large painting in the hall. It depicts a stately building overlooking a river valley, with distant mountains disappearing into a wonderfully blue haze. Emma seems quite absorbed in it.\n\n{{first_impression}}\n\n\"Good morning, Antonio,\" she says, without taking her eyes off the painting. \"I've walked past this every day for weeks. I only just noticed how cleverly it's composed. What do you make of it?\"",
+    "passages": {
+      "first_impression": {
+        "variants": [
+          {
+            "triggers": [
+              {
+                "triggerType": "relation_tag",
+                "parameters": {
+                  "characterKey": "emma",
+                  "relationTag": "You are under Emma's spell"
+                }
+              }
+            ],
+            "text": "She is wearing a rather elegant blouse and a pair of well-tailored trousers today. You spend a moment appreciating the Academy's many fine aesthetic offerings, before remembering that there is, in fact, a painting on the wall."
+          }
+        ],
+        "fallback": "It's rather pleasant to discover Emma taking an interest in something that won't be on the next examination."
+      }
+    },
+    "triggers": [
+      {
+        "triggerType": "period",
+        "parameters": {
+          "period": "morning"
+        }
+      },
+      {
+        "triggerType": "activity_history",
+        "parameters": {
+          "characterKey": "emma",
+          "activityType": "hangout",
+          "value": 1
+        }
+      }
+    ],
+    "effects": [],
+    "optionTemplates": [
+      {
+        "text": "Offer an insightful interpretation",
+        "attributeCheck": {
+          "attribute": "intelligence",
+          "difficulty": "hard",
+          "successEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "You point out how the winding river, the bridge and even the direction of the clouds seem to draw the eye towards the building on the hill. The painter has managed to dictate precisely where you look without making you aware of it. You suggest that there might be applications for such a principle in the crafting of blue illusions.\n\nEmma turns to you with a pleasantly surprised expression. \"Oh, that's interesting. I hadn't thought of applying it to artificery.\" She studies the painting again. \"You've just given me something to think about over lunch. How inconsiderate of you.\"\n\nEmma traces the course of the painted river with her finger in the air, then takes a card from her collection. \"See how the eye follows the lines of the landscape? Look at the illustration on this card. Same principle. You can keep it, if you like.\""
+              }
+            },
+            {
+              "type": "change_relation",
+              "parameters": {
+                "characterKey": "emma",
+                "relationParameter": "respect",
+                "amount": 1
+              }
+            },
+            {
+              "type": "offer_card_gifts",
+              "parameters": {
+                "count": 1,
+                "poolKeys": ["emma", "base"]
+              }
+            }
+          ],
+          "failureEffects": [
+            {
+              "type": "narrate",
+              "parameters": {
+                "text": "You offer what you hope is a sophisticated observation about the symbolism of the castle, its commanding position over the valley and the painter's apparent fascination with power.\n\n\"That's an abbey,\" Emma remarks.\n\nAh. A minor setback for a promising career in art criticism.\n\n\"Though I suppose the abbot may well have had delusions of grandeur,\" she adds, smiling.\n\nEmma traces the course of the painted river with her finger in the air, then takes a card from her collection. \"See how the eye follows the lines of the landscape? Look at the illustration on this card. Same principle. You can keep it, if you like.\""
+              }
+            },
+            {
+              "type": "add_chat_topic",
+              "parameters": {
+                "key": "emma_memory_art_critic",
+                "type": "memory",
+                "text": "\"I saw a rather nice painting the other day,\" Emma tells you. \"A castle, I think. But I thought I'd consult our resident expert on the matter before drawing any rash conclusions.\"",
+                "knownByNpcKeys": ["emma"]
+              }
+            },
+            {
+              "type": "offer_card_gifts",
+              "parameters": {
+                "count": 1,
+                "poolKeys": ["emma", "base"]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "text": "Ask her what makes the painting so interesting",
+        "effects": [
+          {
+            "type": "narrate",
+            "parameters": {
+              "text": "Emma points out the distant mountains. \"They're almost the same blue as the sky. Notice how little detail there is compared with the trees in the foreground? Your brain interprets that as distance, even though everything is painted on the same flat surface.\"\n\nShe explains how the painter uses colour, contrast and perspective to create the illusion of depth, and how similar principles can be exploited when working with blue essence. You find yourself paying rather more attention than you did in class.\n\nBy the time the two of you head off to lunch, you have acquired a little knowledge of illusion crafting and the unsettling suspicion that Emma might be a better teacher than some of your professors."
+            }
+          },
+          {
+            "type": "teach_color",
+            "parameters": {
+              "color": "blue",
+              "amount": 5
+            }
+          }
+        ]
+      }
+    ],
+    "characterArc": "emma",
+    "emotion": "happy",
+    "image": "emma_a_matter_of_perspective.jpg",
+    "place": "academy-hall",
+    "imageSize": "large"
+  },
+  {
+    "key": "emma_a_little_colour",
+    "title": "A Little Colour",
+    "invitationText": "Gift painting set to Emma",
+    "text": "Remembering your conversation about the painting in the hall, you present Emma with the painting set you bought for her.\n\n\"Oh! That's very thoughtful of you, Antonio. Unfortunately, I hardly have time for art these days,\" she says, in her usual composed manner. She opens the box nevertheless, admires the little rows of colours and runs a finger over the brushes. For someone with no time for art, she is certainly taking her time with the box.\n\n\"Perhaps on a Sunday,\" she murmurs. She looks up at you with a rather unguarded smile. \"Thank you. Really.\"\n\nShe insists on giving you a card in return. You suspect that somewhere in her meticulously organised schedule, a Sunday afternoon has just become a little less productive.",
+    "triggers": [
+      {
+        "triggerType": "story_tag",
+        "parameters": {
+          "tag": "emma_a_matter_of_perspective",
+          "value": 1
+        }
+      },
+      {
+        "triggerType": "character_present",
+        "parameters": {
+          "characterKey": "emma"
+        }
+      },
+      {
+        "triggerType": "possession_owned",
+        "parameters": {
+          "name": "Gouache and aquarelle set"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "effect": {
+          "type": "remove_possession",
+          "parameters": {
+            "name": "Gouache and aquarelle set"
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "offer_card_gifts",
+          "parameters": {
+            "count": 1,
+            "poolKeys": ["emma", "base"]
+          }
+        }
+      },
+      {
+        "effect": {
+          "type": "change_relation",
+          "parameters": {
+            "characterKey": "emma",
+            "relationParameter": "love",
+            "amount": 1
+          }
+        }
+      }
+    ],
+    "optionTemplates": [],
+    "characterArc": "emma",
+    "emotion": "dreaming"
+  },
+  {
     "key": "happy_little_accident",
     "text": "Your third artificery lesson is progressing remarkably well. You've arranged your ingredients, prepared your pigments, and even managed to follow most of the professor's instructions. At this rate, you might produce something almost respectable.\n\nThen your elbow catches a jar.\n\nA cascade of shimmering blue powder spills across the workbench, mixing with your carefully prepared ingredients. You grab for a cloth, knock over a second jar, and watch in horror as the entire mixture begins to glow.\n\nThere is a sharp pop, a flash of blue light, and the unmistakable smell of burnt cinnamon.\n\nWhen the smoke clears, a perfectly formed card lies in the middle of the table.\n\nYou pick it up cautiously. The enchantments woven into its surface are unlike anything you've seen before: intricate, powerful, and somehow perfectly balanced.\n\nThe professor approaches, examines your creation, and falls silent.\n\n\"Fibonacci. How exactly did you achieve this?\"\n\nAn excellent question. One you would very much like to know the answer to yourself.\n\n\"Remarkable,\" the professor murmurs. \"Quite remarkable. You must document your procedure.\"\n\nYes. Of course. Your procedure.\n\nYou glance at the empty jars, the stained workbench, and the smoking remains of your notes.\n\nThis could be difficult.",
     "triggers": [

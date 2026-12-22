@@ -46,7 +46,12 @@ import { addKnownTrait, type AddKnownTraitParameters } from './traits';
 import { addChatTopic, type AddChatTopicParameters } from './chat-topics';
 import { startMatch, type StartMatchParameters } from './match';
 import { newLeagueSeason, type NewLeagueSeasonParameters } from './league';
-import { addPossession, type AddPossessionParameters } from './possessions';
+import {
+  addPossession,
+  removePossession,
+  type AddPossessionParameters,
+  type RemovePossessionParameters,
+} from './possessions';
 import {
   acquireArtifactPattern,
   giveArtifact,
@@ -134,6 +139,8 @@ const effectFunctions: Record<EventEffectType, (parameters: Record<string, any>)
     newLeagueSeason(parameters as NewLeagueSeasonParameters),
   [EventEffectType.AddPossession]: (parameters) =>
     addPossession(parameters as AddPossessionParameters),
+  [EventEffectType.RemovePossession]: (parameters) =>
+    removePossession(parameters as RemovePossessionParameters),
   [EventEffectType.AcquireArtifactPattern]: (parameters) =>
     acquireArtifactPattern(parameters as AcquireArtifactPatternParameters),
   [EventEffectType.GiveArtifact]: (parameters) =>

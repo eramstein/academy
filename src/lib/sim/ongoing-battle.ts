@@ -52,32 +52,41 @@ export async function initOngoingBattle(
   saveStateToLocalStorage();
 }
 
-export async function recordBattleResult(won: boolean) {
-  if (!gs.ongoingBattle) {
+let recordingBattleResult: Promise<void> = Promise.resolve();
+
+/** Resolves when the latest `recordBattleResult` call has finished. */
+export function whenBattleResultRecorded(): Promise<void> {
+  return recordingBattleResult;
+}
+
+export function recordBattleResult(won: boolean): Promise<void> {
+  recordingBattleResult = recordFinishedMatch(won);
+  return recordingBattleResult;
+}
+
+async function recordFinishedMatch(won: boolean) {
+  const battle = gs.ongoingBattle;
+  if (!battle) {
     return;
   }
+  const hadBattlePlayers = bs.players.length > 0;
+  const playedCards = hadBattlePlayers ? [...(getHumanPlayer().playedCards ?? [])] : [];
   gs.scene.lastMatchWon = won;
-  const completedQuests = resolveLegendaryQuestsAfterMatch(
-    won,
-    bs.players.length > 0 ? (getHumanPlayer().playedCards ?? []) : []
-  );
-  if (gs.ongoingBattle.isLeagueMatch) {
+  const completedQuests = resolveLegendaryQuestsAfterMatch(won, playedCards);
+  if (battle.isLeagueMatch) {
     recordLeagueMatchResult(won);
   }
-  const isGuardian = !!gs.ongoingBattle.guardianPlaceKey;
+  const isGuardian = !!battle.guardianPlaceKey;
   // A post-match event node already narrates the result; skip the generic win/loss line.
-  const resumesEventNode = !!gs.ongoingBattle.resume;
+  const resumesEventNode = !!battle.resume;
   if (!isGuardian && !resumesEventNode) {
-    await narrateMatchResult(won, gs.ongoingBattle.opponentKey);
+    await narrateMatchResult(won, battle.opponentKey);
   }
   for (const offer of completedQuests) {
     narrateLegendaryQuestSuccess(offer.card, offer.prompt);
   }
-  if (bs.players.length > 0) {
-    const gain = gainCraftingKnowledgeFromPlayedCards(
-      gs.player,
-      getHumanPlayer().playedCards ?? []
-    );
+  if (hadBattlePlayers) {
+    const gain = gainCraftingKnowledgeFromPlayedCards(gs.player, playedCards);
     if (gain) {
       narrateCraftingKnowledgeGain(gain);
     }
@@ -87,11 +96,11 @@ export async function recordBattleResult(won: boolean) {
     narrateText('Choose a reward.');
   }
   // Keep ongoingBattle until the victory modal dismisses so Main stays on Battle.
-  if (gs.ongoingBattle.resume) {
-    gs.scene.pendingEventResume = gs.ongoingBattle.resume;
+  if (battle.resume) {
+    gs.scene.pendingEventResume = battle.resume;
   }
-  if (gs.ongoingBattle.resumeFollowUps?.length) {
-    gs.scene.pendingFollowUpEvents = gs.ongoingBattle.resumeFollowUps;
+  if (battle.resumeFollowUps?.length) {
+    gs.scene.pendingFollowUpEvents = battle.resumeFollowUps;
   }
   if (awaitingReward) {
     if (uiState.isHeadless) {

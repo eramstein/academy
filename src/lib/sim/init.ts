@@ -10,6 +10,7 @@ import { getBasicLands, initNpcDecks } from './deck';
 import { loadEventTemplates, restoreEventTemplates } from './events';
 import { activateLegendary, loadLegendaryCatalog } from './legendaries';
 import { setSceneEvents } from './scene';
+import { initShopStock } from './shop';
 
 export const defaultGameState: GameState = {
   time: {
@@ -21,6 +22,7 @@ export const defaultGameState: GameState = {
     hungOutWith: [],
     longActionPerformed: false,
     tradedCardsToday: false,
+    shopRestockWeek: 0,
   },
   characters: npcs,
   player: {
@@ -82,9 +84,7 @@ export const defaultGameState: GameState = {
     },
     jobs: [],
   },
-  places: {
-    ...PLACES,
-  },
+  places: structuredClone(PLACES),
   regions: {
     ...REGIONS,
   },
@@ -115,6 +115,7 @@ export const initSim = async () => {
   Object.assign(gs, fresh);
   gs.player = fresh.player;
   gs.storyTags = {};
+  initShopStock();
   await clearUsedFlavors();
   await restoreEventTemplates();
   await loadEventTemplates();

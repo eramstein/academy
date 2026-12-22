@@ -7,14 +7,16 @@ import { autoAttack } from './combat';
 import { drawCard } from './deck';
 import { applyLegendaryChallengeSpells } from './legendary-challenge';
 import { onTurnStart } from './listeners';
-import { damagePlayer } from './player';
+import { damagePlayer, isLiveBattle } from './player';
 import { soundManager } from './sound';
 import { removeTemporaryEffects } from './temporary-effects';
 import { damageUnit, healUnit } from './unit';
 
 export function nextTurn() {
+  if (!isLiveBattle()) return;
   if (!uiState.isHeadless) clearSelections();
   const previousPlayer = bs.isPlayersTurn ? bs.players[0] : bs.players[1];
+  if (!previousPlayer) return;
   updateStatuses(previousPlayer);
   if (!previousPlayer.abilityUsed) {
     damagePlayer(previousPlayer, -1);

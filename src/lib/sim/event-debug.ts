@@ -3,6 +3,7 @@ import {
   DayPeriod,
   EventEffectType,
   EventTriggerType,
+  PossessionType,
   type ResourceType,
 } from '../_model/enums-sim';
 import type {
@@ -22,6 +23,7 @@ import {
 } from './events';
 import { countPlayerLeagueMatchLosses } from './league';
 import { completeCraftedArtifact } from './actions/craft-artifact';
+import { characterOwnsPossession } from './effects/possessions';
 import { getWeekDay, WEEK_DAYS } from './time';
 
 /**
@@ -67,7 +69,14 @@ export type SceneChange =
     }
   | { kind: 'artifact'; patternKey: string; label: string }
   | { kind: 'resource'; resourceType: ResourceType; value: number; label: string }
-  | { kind: 'gold'; value: number; label: string };
+  | { kind: 'gold'; value: number; label: string }
+  | {
+      kind: 'possession';
+      name: string;
+      type?: PossessionType;
+      characterKey?: string;
+      label: string;
+    };
 
 export type EventDebugAction =
   | { kind: 'story_tag'; tag: string; value: number }
@@ -723,6 +732,20 @@ function triggerToChange(trigger: EventTrigger): SceneChange | null {
         label: `gold ${cmp} ${Math.abs(value)}`,
       };
     }
+    case EventTriggerType.PossessionOwned: {
+      const name = trigger.parameters.name?.trim();
+      if (!name) return null;
+      const characterKey = trigger.parameters.characterKey?.trim() || 'player';
+      const type = trigger.parameters.type;
+      const who = characterKey === 'player' ? 'Own' : `${whoName(characterKey)} owns`;
+      return {
+        kind: 'possession',
+        name,
+        type,
+        characterKey,
+        label: `${who} ${name}`,
+      };
+    }
     default:
       return null;
   }
@@ -884,6 +907,22 @@ function applySceneChange(change: SceneChange): string | null {
       gs.player.gold = Math.abs(change.value);
       return change.label;
     }
+    case 'possession': {
+      const characterKey = change.characterKey?.trim() || 'player';
+      const character =
+        characterKey === 'player' || characterKey === gs.player.key
+          ? gs.player
+          : gs.characters[characterKey];
+      if (!character) return `Unknown character ${characterKey}`;
+      if (characterOwnsPossession(character, change.name, change.type)) return null;
+      character.possessions ??= [];
+      character.possessions.push({
+        type: change.type ?? PossessionType.Tool,
+        name: change.name,
+        description: change.name,
+      });
+      return change.label;
+    }
     default:
       return null;
   }
@@ -1004,6 +1043,8 @@ function triggerSignature(trigger: EventTrigger): string {
       return `resource:${trigger.parameters.resourceType}:${trigger.parameters.value}`;
     case EventTriggerType.GoldOwned:
       return `gold:${trigger.parameters.value}`;
+    case EventTriggerType.PossessionOwned:
+      return `possession:${trigger.parameters.characterKey ?? 'player'}:${trigger.parameters.name}:${trigger.parameters.type ?? ''}`;
     default:
       return 'unknown';
   }
@@ -1033,6 +1074,11 @@ function eventTitle(template: EventTemplate): string {
 
 function who(characterKey: string): string {
   return gs.characters[characterKey]?.name ?? characterKey;
+}
+
+function whoName(characterKey: string): string {
+  if (characterKey === 'player' || characterKey === gs.player.key) return 'player';
+  return who(characterKey);
 }
 
 function placeName(placeKey: string): string {

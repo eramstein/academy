@@ -341,11 +341,13 @@ export const DataEffectTemplates: Record<
         ? getUnitFromTriggerParam(triggerParams, fromTriggerParam)
         : getUnitsInRange(targets as UnitDeployed[][], range, sourcePermanent, player);
       const keywordDef = { key: keyword, value: keyWordValue ?? true };
-      if ((unit || land) && reset) {
+      // Death triggers must stick: the source is removed right after On Death.
+      const permanent = Boolean(unit?.isDying);
+      if ((unit || land) && reset && !permanent) {
         clearUnitStaticAbilities(sourcePermanent, abilityName);
       }
       unitsInRange.forEach((u) => {
-        addStaticKeyword(u, keywordDef, false, abilityName, sourcePermanent);
+        addStaticKeyword(u, keywordDef, permanent, abilityName, sourcePermanent);
       });
     },
     label: (targets: TargetDefinition[]) => {

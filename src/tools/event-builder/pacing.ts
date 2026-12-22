@@ -67,6 +67,8 @@ export interface PacingWorld {
   resources: Partial<Record<ResourceType, number>>;
   /** Player gold (for `gold_owned` triggers / `add_gold` effects). */
   gold: number;
+  /** Player possession names (for `possession_owned` triggers). */
+  ownedPossessions: Set<string>;
   /** Event whose outcome is being walked. Its story tag is already stamped. */
   openKey?: string;
   academyScheduled: boolean;
@@ -123,6 +125,7 @@ export function createPacingWorld(): PacingWorld {
     ownedArtifacts: new Set(),
     resources: {},
     gold: 0,
+    ownedPossessions: new Set(),
     academyScheduled: false,
   };
 }
@@ -465,6 +468,12 @@ function triggerMatches(trigger: EventTrigger, world: PacingWorld, eventKey: str
       const current = world.gold ?? 0;
       return value < 0 ? current <= value : current >= value;
     }
+    case EventTriggerType.PossessionOwned: {
+      const characterKey = trigger.parameters.characterKey?.trim() || 'player';
+      if (characterKey !== 'player') return false;
+      const name = trigger.parameters.name?.trim();
+      return !!name && world.ownedPossessions.has(name);
+    }
     default:
       return false;
   }
@@ -567,6 +576,20 @@ function applyEffect(world: PacingWorld, effect: EventEffect) {
       const amount = effect.parameters.amount;
       if (typeof amount !== 'number' || !Number.isFinite(amount)) return;
       world.gold = (world.gold ?? 0) + amount;
+      return;
+    }
+    case EventEffectType.AddPossession: {
+      const characterKey = String(effect.parameters.characterKey ?? 'player');
+      const name = typeof effect.parameters.name === 'string' ? effect.parameters.name.trim() : '';
+      if (characterKey !== 'player' || !name) return;
+      world.ownedPossessions.add(name);
+      return;
+    }
+    case EventEffectType.RemovePossession: {
+      const characterKey = String(effect.parameters.characterKey ?? 'player');
+      const name = typeof effect.parameters.name === 'string' ? effect.parameters.name.trim() : '';
+      if (characterKey !== 'player' || !name) return;
+      world.ownedPossessions.delete(name);
       return;
     }
     default:

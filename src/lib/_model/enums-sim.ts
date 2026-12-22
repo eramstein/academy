@@ -43,6 +43,7 @@ export enum EventEffectType {
   StartMatch = 'start_match',
   NewLeagueSeason = 'new_league_season',
   AddPossession = 'add_possession',
+  RemovePossession = 'remove_possession',
   AcquireArtifactPattern = 'acquire_artifact_pattern',
   GiveArtifact = 'give_artifact',
   GiftArtifact = 'gift_artifact',
@@ -177,6 +178,8 @@ export enum EventTriggerType {
    * (same sign convention as `resource_owned`).
    */
   GoldOwned = 'gold_owned',
+  /** Character owns a named possession. Defaults to the player. Optional `type` must match. */
+  PossessionOwned = 'possession_owned',
 }
 
 export enum ResourceType {

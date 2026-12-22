@@ -94,6 +94,7 @@ export type RangeDraft = Record<RangeFlag, boolean> & {
   unitType: UnitType | '';
   hasKeyword: keyof UnitKeywords | '';
   hasStatus: (typeof RANGE_STATUS_OPTIONS)[number] | '';
+  color: CardColor | '';
 };
 
 export type KeywordDraft = Record<(typeof BOOLEAN_KEYWORD_KEYS)[number], boolean> &
@@ -390,6 +391,7 @@ export function blankRange(): RangeDraft {
     unitType: '',
     hasKeyword: '',
     hasStatus: '',
+    color: '',
   };
 }
 
@@ -552,6 +554,7 @@ export function serializeRange(range: RangeDraft | undefined): UnitFilterArgs | 
   if (range.unitType) out.unitType = range.unitType;
   if (range.hasKeyword) out.hasKeyword = range.hasKeyword;
   if (range.hasStatus) out.hasStatus = range.hasStatus;
+  if (range.color) out.color = range.color;
   return Object.keys(out).length ? out : undefined;
 }
 

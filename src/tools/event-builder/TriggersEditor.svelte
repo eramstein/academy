@@ -3,6 +3,7 @@
     ActivityType,
     DayPeriod,
     EventTriggerType,
+    PossessionType,
     RelationTag,
     ResourceType,
     type EventTrigger,
@@ -30,6 +31,7 @@
   const periods = Object.values(DayPeriod);
   const activityTypes = Object.values(ActivityType);
   const resourceTypes = Object.values(ResourceType);
+  const possessionTypes = Object.values(PossessionType);
   const relationParameters = ['friendship', 'respect', 'love', 'rivalry'] as const;
   const relationTagValues = Object.values(RelationTag);
   const weekDays = WEEK_DAYS.map((name, index) => ({ name, value: index + 1 }));
@@ -69,6 +71,7 @@
       [EventTriggerType.ArtifactOwned]: { patternKey: '' },
       [EventTriggerType.ResourceOwned]: { resourceType: ResourceType.MagicDust, value: 1 },
       [EventTriggerType.GoldOwned]: { value: 1 },
+      [EventTriggerType.PossessionOwned]: { name: '' },
     };
     return defaults[triggerType];
   }
@@ -430,6 +433,52 @@
               bind:value={trigger.parameters.value}
               aria-label="Gold amount"
               title="Positive = at least; negative = at most"
+            />
+          {:else if trigger.triggerType === EventTriggerType.PossessionOwned}
+            <input
+              class="input param-input"
+              bind:value={trigger.parameters.name}
+              placeholder="possession name"
+              aria-label="Possession name"
+              title="Character owns a possession with this name"
+            />
+            <select
+              class="input param-select"
+              value={trigger.parameters.type ?? ''}
+              aria-label="Possession type"
+              title="Leave empty to match any type"
+              onchange={(e) => {
+                const value = (e.currentTarget as HTMLSelectElement).value;
+                replace(i, {
+                  ...trigger,
+                  parameters: {
+                    ...trigger.parameters,
+                    type: value === '' ? undefined : (value as PossessionType),
+                  },
+                });
+              }}
+            >
+              <option value="">any type</option>
+              {#each possessionTypes as type (type)}
+                <option value={type}>{type}</option>
+              {/each}
+            </select>
+            <input
+              class="input param-input"
+              value={trigger.parameters.characterKey ?? ''}
+              placeholder="player"
+              aria-label="Character key"
+              title="Defaults to the player"
+              oninput={(e) => {
+                const value = (e.currentTarget as HTMLInputElement).value.trim();
+                replace(i, {
+                  ...trigger,
+                  parameters: {
+                    ...trigger.parameters,
+                    characterKey: value || undefined,
+                  },
+                });
+              }}
             />
           {/if}
 

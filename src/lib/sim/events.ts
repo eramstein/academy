@@ -4,6 +4,7 @@ import {
   DayPeriod,
   EventEffectType,
   EventTriggerType,
+  PossessionType,
   RelationTag,
   type ResourceType,
 } from '../_model/enums-sim';
@@ -27,6 +28,7 @@ import { getAllModEventKeys, getDisabledModEventKeys, getLoadedModEvents, loadMo
 import { SceneActionTemplates } from './actions';
 import { getActivityIllustrationRefs, probeFirstExistingImage } from './activity-image';
 import { getCharactersAtScene } from './characters';
+import { characterOwnsPossession } from './effects/possessions';
 import { resolveRelationTag, updateRelationArc } from './effects/relations';
 import { countPlayerLeagueMatchLosses } from './league';
 import { getCurrentScheduledActivity } from './schedule';
@@ -99,6 +101,15 @@ export interface EventTriggerParameters {
    * Positive `value` = at least; negative = at most.
    */
   [EventTriggerType.GoldOwned]: { value: number };
+  /**
+   * Character owns a possession with this `name`. Defaults to the player.
+   * Optional `type` must match. Optional `characterKey` checks that character.
+   */
+  [EventTriggerType.PossessionOwned]: {
+    name: string;
+    type?: PossessionType;
+    characterKey?: string;
+  };
 }
 
 export type EventTrigger = {
@@ -506,6 +517,8 @@ function doesTriggerMatch(trigger: EventTrigger, eventKey: string): boolean {
       return checkResourceOwned(trigger);
     case EventTriggerType.GoldOwned:
       return checkGoldOwned(trigger);
+    case EventTriggerType.PossessionOwned:
+      return checkPossessionOwned(trigger);
     default:
       return false;
   }
@@ -644,6 +657,19 @@ function checkGoldOwned(
     return current <= value;
   }
   return current >= value;
+}
+
+function checkPossessionOwned(
+  trigger: Extract<EventTrigger, { triggerType: EventTriggerType.PossessionOwned }>
+): boolean {
+  const { name, type, characterKey = 'player' } = trigger.parameters;
+  const possessionName = typeof name === 'string' ? name.trim() : '';
+  if (!possessionName) return false;
+  const character =
+    characterKey === 'player' || characterKey === gs.player.key
+      ? gs.player
+      : gs.characters[characterKey];
+  return characterOwnsPossession(character, possessionName, type);
 }
 
 const PASSAGE_TOKEN = /\{\{\s*([\w-]+)\s*\}\}/g;

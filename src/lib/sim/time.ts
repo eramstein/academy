@@ -2,6 +2,7 @@ import { DayPeriod } from '../_model';
 import { gs } from '../_state';
 import { narrateNewPeriod } from './narration';
 import { startScene } from './scene';
+import { maybeRestockShops } from './shop';
 
 const PERIODS = [DayPeriod.Morning, DayPeriod.Afternoon, DayPeriod.Evening];
 export const WEEK_DAYS = [
@@ -38,6 +39,7 @@ export function nextPeriod() {
   gs.time.hungOutWith = [];
   gs.time.longActionPerformed = false;
   gs.scene.eventsThisPeriod = 0;
+  maybeRestockShops();
   narrateNewPeriod(gs.time.day, gs.time.period);
 }
 
@@ -55,5 +57,6 @@ export function goToPeriod(day: number, period: DayPeriod) {
   if (dayChanged) {
     gs.time.tradedCardsToday = false;
   }
+  maybeRestockShops();
   startScene();
 }
