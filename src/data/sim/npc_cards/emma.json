@@ -1130,5 +1130,171 @@
         ]
       }
     ]
+  },
+  {
+    "id": "emma_library",
+    "imageFileName": "emma_library",
+    "name": "Emma's Library",
+    "type": "land",
+    "cost": 0,
+    "colors": [],
+    "health": 8,
+    "abilities": [
+      {
+        "trigger": {
+          "type": "On Card Drawn",
+          "range": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "addCounters",
+              "args": {
+                "counterType": "growth",
+                "counterValue": 1,
+                "range": {
+                  "unitType": "human"
+                },
+                "randomTargets": 1
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "poolKeys": ["emma", "base-extended"]
+  },
+  {
+    "id": "oops",
+    "name": "Oops",
+    "imageFileName": "oops",
+    "cost": 1,
+    "colors": [{ "color": "blue", "count": 3 }],
+    "type": "spell",
+    "actions": [
+      {
+        "effect": {
+          "name": "bounceUnit",
+          "args": {}
+        },
+        "targets": [
+          {
+            "type": "unit_allies",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "effect": {
+          "name": "drawCard",
+          "args": {
+            "cardCount": 1
+          }
+        }
+      }
+    ],
+    "poolKeys": ["emma", "base-extended"]
+  },
+  {
+    "id": "broken_bridge",
+    "name": "Broken Bridge",
+    "imageFileName": "broken_bridge",
+    "cost": 4,
+    "colors": [{ "color": "blue", "count": 2 }],
+    "poolKeys": ["emma", "base-extended"],
+    "type": "spell",
+    "actions": [
+      {
+        "effect": {
+          "name": "bounceUnit",
+          "args": {
+            "range": { "sameRow": true }
+          }
+        },
+        "targets": [
+          {
+            "type": "unit",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "time_twister",
+    "name": "Time Twister",
+    "imageFileName": "time_twister",
+    "cost": 7,
+    "colors": [{ "color": "blue", "count": 3 }],
+    "poolKeys": ["emma", "base"],
+    "type": "spell",
+    "actions": [
+      {
+        "effect": {
+          "name": "reshuffleGraveyard",
+          "args": {}
+        }
+      },
+      {
+        "effect": {
+          "name": "reshuffleHand",
+          "args": {}
+        }
+      },
+      {
+        "effect": {
+          "name": "drawCard",
+          "args": {
+            "cardCount": 7
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mana_sink",
+    "name": "Mana Sink",
+    "imageFileName": "mana_sink",
+    "poolKeys": ["emma", "base"],
+    "cost": 4,
+    "colors": [{ "color": "blue", "count": 1 }],
+    "type": "spell",
+    "actions": [
+      {
+        "effect": {
+          "name": "manaSink",
+          "args": {
+            "amount": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "annoying_pixie",
+    "name": "Annoying Pixie",
+    "imageFileName": "annoying_pixie",
+    "poolKeys": ["emma", "base"],
+    "cost": 1,
+    "colors": [{ "color": "blue", "count": 4 }],
+    "type": "unit",
+    "power": 0,
+    "maxHealth": 1,
+    "retaliate": 0,
+    "abilities": [
+      {
+        "trigger": { "type": "After Moving", "range": { "self": true } },
+        "actions": [
+          {
+            "effect": {
+              "name": "manaSink",
+              "args": { "amount": 1 }
+            }
+          }
+        ]
+      }
+    ]
   }
 ]

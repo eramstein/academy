@@ -9,14 +9,11 @@ import {
 } from '../_model';
 import { bs, gs, uiState } from '../_state';
 import { resolveDeckCards } from '../sim/deck';
+import { dismissLegendaryQuestIntro, getLegendaryBehaviorForCardName } from '../sim/legendaries';
 import { playAiTurn } from './ai/ai';
 import { drawCard, shuffleDeck } from './deck';
 import { initColorsFromLands } from './land';
 import { applyLegendaryChallengeSpells } from './legendary-challenge';
-import {
-  dismissLegendaryQuestIntro,
-  getLegendaryBehaviorForCardName,
-} from '../sim/legendaries';
 
 export const defaultBattleState: BattleState = {
   turn: 0,
@@ -50,6 +47,7 @@ export const initBattle = (
       isPlayer: true,
       mana: config.initialMana,
       maxMana: config.initialMana,
+      manaSink: 0,
       life: config.initialLife,
       hand: [],
       deck: shuffleDeck(loadDeckCards(playerDeck, playerCollection, 0)),
@@ -65,6 +63,7 @@ export const initBattle = (
       isPlayer: false,
       mana: config.initialMana,
       maxMana: config.initialMana,
+      manaSink: 0,
       life: config.initialLife,
       hand: [],
       deck: shuffleDeck(loadDeckCards(foeDeck, foeCollection, 1)),
@@ -103,14 +102,9 @@ export function resumeBattleAfterLegendaryIntro() {
   }
 }
 
-function loadDeckCards(
-  deck: Deck,
-  collection: CardTemplate[],
-  ownerPlayerId: number
-): Card[] {
+function loadDeckCards(deck: Deck, collection: CardTemplate[], ownerPlayerId: number): Card[] {
   return resolveDeckCards(deck.cards, collection).map((card) => {
-    const behavior =
-      ownerPlayerId === 0 ? getLegendaryBehaviorForCardName(card.name) : undefined;
+    const behavior = ownerPlayerId === 0 ? getLegendaryBehaviorForCardName(card.name) : undefined;
     const activeQuests = behavior?.activeQuests ?? [];
     return {
       ...card,
@@ -127,11 +121,7 @@ function loadDeckCards(
   });
 }
 
-function loadDeckLands(
-  deck: Deck,
-  collection: CardTemplate[],
-  ownerPlayerId: number
-): Land[] {
+function loadDeckLands(deck: Deck, collection: CardTemplate[], ownerPlayerId: number): Land[] {
   return resolveDeckCards(deck.lands, collection).map(
     (land, index) =>
       ({

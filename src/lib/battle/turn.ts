@@ -38,6 +38,10 @@ function initPlayerTurn(player: Player) {
     player.maxMana++;
   }
   player.mana = player.maxMana;
+  if (player.manaSink > 0) {
+    player.mana -= player.manaSink;
+  }
+  player.manaSink = 0;
   player.abilityUsed = false;
   updateUnits(player);
   drawCard(player);

@@ -8,7 +8,6 @@ import {
 import { bs, uiState } from '../_state';
 import { isPayable } from './cost';
 import { DataEffectTemplates } from './effects/effect-templates';
-import { discard } from './hand';
 import { onSpellCast } from './listeners';
 import { checkTargets } from './target';
 
@@ -49,6 +48,8 @@ export function playSpell(spell: SpellCard, targets: EffectTargets[][]) {
 function resolveSpell(spell: SpellCard, targets: EffectTargets[][]) {
   const player = bs.players[spell.ownerPlayerId];
   onSpellCast(player, spell);
+  // Leave hand before effects so zone shuffles cannot swallow the resolving spell.
+  player.hand = player.hand.filter((card) => card.instanceId !== spell.instanceId);
   let targetIndex = 0;
   spell.actions.forEach((actionDef) => {
     const effectTargets = actionDef.targets?.length ? (targets[targetIndex++] ?? []) : [];
@@ -59,7 +60,7 @@ function resolveSpell(spell: SpellCard, targets: EffectTargets[][]) {
     });
   });
   (player.playedCards ??= []).push(spell);
-  discard(spell.instanceId, spell.ownerPlayerId);
+  player.graveyard.push(spell);
 }
 
 function paySpellCost(spell: SpellCard): boolean {

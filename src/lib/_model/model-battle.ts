@@ -9,7 +9,6 @@ import {
   TriggerType,
   UnitType,
 } from './enums-battle';
-import type { LegendaryReward } from './model-sim';
 
 export interface BattleState {
   turn: number;
@@ -26,6 +25,7 @@ export interface Player {
   name: string;
   mana: number;
   maxMana: number;
+  manaSink: number;
   life: number;
   hand: Card[];
   deck: Card[];

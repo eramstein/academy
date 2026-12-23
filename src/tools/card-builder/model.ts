@@ -217,6 +217,7 @@ export const EFFECT_FIELDS = {
     fromTrigger(),
     scalesWith(),
     bool('valueIsMultiplier', 'Amount is a multiplier'),
+    num('randomTargets', 'Random targets', true),
   ],
   staticStats: [
     num('power', 'Power', true),
@@ -301,7 +302,9 @@ export const EFFECT_FIELDS = {
   regrowCard: [],
   putToDeckBottom: [],
   addMana: [num('amount', 'Mana')],
+  manaSink: [num('amount', 'Amount'), bool('opposingPlayer', 'Opposing player', true)],
   reshuffleGraveyard: [],
+  reshuffleHand: [],
   recycleCard: [],
   cloneUnit: [],
   combine: [],

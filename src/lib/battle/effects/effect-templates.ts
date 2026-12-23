@@ -225,6 +225,7 @@ export const DataEffectTemplates: Record<
     fromTriggerParam,
     dynamicValue,
     valueIsMultiplier = false,
+    randomTargets,
   }: {
     counterType: CounterType;
     counterValue: number;
@@ -232,15 +233,26 @@ export const DataEffectTemplates: Record<
     fromTriggerParam?: string;
     dynamicValue?: DynamicValueConfig;
     valueIsMultiplier?: boolean;
+    randomTargets?: number;
   }) => ({
     fn: ({ unit, land, targets, player, triggerParams }) => {
       const value = dynamicValue
         ? resolveDynamicValue(dynamicValue, { unit, player }) * counterValue
         : counterValue;
       const sourcePermanent = unit ?? (land as UnitDeployed | Land);
-      const unitsInRange = fromTriggerParam
+      let unitsInRange = fromTriggerParam
         ? getUnitFromTriggerParam(triggerParams, fromTriggerParam)
         : getUnitsInRange(targets as UnitDeployed[][], range, sourcePermanent, player);
+      if (randomTargets) {
+        const randomUnits = [];
+        for (let i = 0; i < randomTargets; i++) {
+          if (unitsInRange.length === 0) {
+            break;
+          }
+          randomUnits.push(getRandomFromArray(unitsInRange));
+        }
+        unitsInRange = randomUnits;
+      }
       unitsInRange.forEach((u: UnitDeployed) => {
         const count = valueIsMultiplier ? (value - 1) * (u.counters[counterType] ?? 0) : value;
         addCounters(u, counterType, count);
@@ -248,7 +260,7 @@ export const DataEffectTemplates: Record<
     },
     label: (targets: TargetDefinition[]) => {
       const described = describeAmount(counterValue, dynamicValue);
-      const affected = affectedPhrase(targets, { fromTriggerParam, range });
+      const affected = affectedPhrase(targets, { fromTriggerParam, range, randomTargets });
       const counter = `${counterType} counter`;
       if (valueIsMultiplier) {
         const factor = described.equalTo
@@ -791,6 +803,32 @@ export const DataEffectTemplates: Record<
     },
     label: () => sentence(`Add ${amount} mana`),
   }),
+  manaSink: ({
+    amount,
+    opposingPlayer = true,
+  }: {
+    amount: number;
+    opposingPlayer?: boolean;
+  }) => ({
+    fn: ({ unit, player }) => {
+      const targetPlayer = opposingPlayer
+        ? getOpposingPlayer(player?.id ?? unit?.ownerPlayerId ?? 1)
+        : player;
+      if (!targetPlayer) {
+        return;
+      }
+      targetPlayer.manaSink += amount;
+    },
+    label: () => {
+      const described = describeAmount(amount);
+      const mag = magnitudeLabel(described);
+      const who = opposingPlayer ? "your opponent's" : 'your';
+      if (described.equalTo) {
+        return sentence(`Reduce ${who} mana next turn ${described.equalTo}`);
+      }
+      return sentence(`Reduce ${who} mana next turn by ${mag}`);
+    },
+  }),
   reshuffleGraveyard: () => ({
     fn: ({ player }) => {
       player.deck.push(...player.graveyard);
@@ -798,6 +836,14 @@ export const DataEffectTemplates: Record<
       player.graveyard = [];
     },
     label: () => `Shuffle your graveyard into your deck.`,
+  }),
+  reshuffleHand: () => ({
+    fn: ({ player }) => {
+      player.deck.push(...player.hand);
+      player.deck = shuffleDeck(player.deck);
+      player.hand = [];
+    },
+    label: () => `Shuffle your hand into your deck.`,
   }),
   recycleCard: () => ({
     fn: ({ targets, player }) => {

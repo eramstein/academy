@@ -75,7 +75,7 @@ Shared optional tails, included in the order shown on each row:
 | `damageLand` | `damage` |
 | `damageUnit` | `damage`, `range`, `fromTriggerParam`, `dynamicValue`, `randomTargets` |
 | `healUnit` | `health`, `range` |
-| `addCounters` | `counterType` (default `growth`), `counterValue` (default 1), `range`, `fromTriggerParam`, `dynamicValue`, `valueIsMultiplier` (default false, omit) |
+| `addCounters` | `counterType` (default `growth`), `counterValue` (default 1), `range`, `fromTriggerParam`, `dynamicValue`, `valueIsMultiplier` (default false, omit), `randomTargets` |
 | `staticStats` | `power`, `maxHealth`, `retaliate` (each optional; omit the ones not mentioned), `range`, `dynamicValue`, `fromTriggerParam`. Adds to current stats. |
 | `staticKeyword` | `abilityName` (required string), `keyword`, `keyWordValue` (numeric keywords), `range`, `reset` (default **true**, omit; `false` stacks), `fromTriggerParam` |
 | `temporaryEffect` | `effect` (keyword keys plus `power` / `retaliate`), `range`. Lasts until end of turn. |
@@ -100,7 +100,9 @@ Shared optional tails, included in the order shown on each row:
 | `regrowCard` | none. Target a card in the graveyard. |
 | `putToDeckBottom` | none. Target a card, or leave targets empty to put this card on the bottom. |
 | `addMana` | `amount` |
+| `manaSink` | `amount`. `opposingPlayer` default **true**, omit when true; `false` sinks the caster. |
 | `reshuffleGraveyard` | none |
+| `reshuffleHand` | none |
 | `recycleCard` | none. Targets are graveyard cards shuffled into the deck. |
 | `cloneUnit` | none. Targets: a unit. This permanent becomes a copy of it. |
 | `combine` | `effectTemplates`: `[{ "name", "args" }, …]` in order. They share this action's targets. |
