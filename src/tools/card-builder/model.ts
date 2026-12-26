@@ -264,6 +264,18 @@ export const EFFECT_FIELDS = {
     rangeField(),
     fromTrigger(),
   ],
+  removeUnitStatus: [
+    {
+      key: 'statusType',
+      kind: 'enum',
+      label: 'Status',
+      options: RANGE_STATUS_OPTIONS.filter((status) => status !== 'any'),
+      optional: true,
+    },
+    num('duration', 'Turns', true),
+    rangeField(),
+    fromTrigger(),
+  ],
   summon: [
     { key: 'summonedUnit', kind: 'unit', label: 'Summoned unit' },
     bool('isRespawn', 'Summon at this position'),
@@ -346,6 +358,8 @@ export const EFFECT_NOTES: Record<string, string> = {
   putToDeckBottom: 'Target a card, or leave targets empty to put this card on the bottom.',
   useEnergy: 'Spends energy, then runs the effect. An empty cost spends all of it.',
   combine: "Runs each effect in order. They share this action's targets.",
+  removeUnitStatus:
+    'Leave status empty to remove every status. Leave turns empty to clear the remaining duration.',
   makeVulnerable: 'Make a unit vulnerable. It takes double damage from attacks.',
 };
 

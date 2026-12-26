@@ -50,7 +50,7 @@ You release her and help her up. She accepts your hand with a grin, brushes gras
 
 Outcomes:
 
-- Gift Antonio one card (molly, base).
+- Gift Antonio wrestling_lesson card.
 - Add story tag molly_wrestling_won.
 - Add memory molly_memory_wrestling_win, known by molly: Molly beams when she sees you. "I've been practicing that move you used against me, Antonio. You won't catch me with it twice!" She thinks for a moment. "Well. Probably not twice."
   On failure:

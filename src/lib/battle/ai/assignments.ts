@@ -141,6 +141,15 @@ function targetRank(action: ActionDefinition, ownerId: number, ref: TargetRef): 
       if (enemy) return 400 + vu;
       return -400 - vu;
     }
+    if (effect === 'removeUnitStatus') {
+      const statusType = args.statusType as keyof typeof unit.statuses | undefined;
+      const hasStatus = statusType
+        ? Number(unit.statuses[statusType] ?? 0) > 0
+        : Object.values(unit.statuses ?? {}).some((value) => Number(value) > 0);
+      if (!hasStatus) return ally ? -50 : -200;
+      if (ally) return 400 + vu;
+      return -400 - vu;
+    }
     if (effect === 'addCounters') {
       const counterType = args.counterType as CounterType | undefined;
       if (counterType === CounterType.Growth || counterType === CounterType.Rage) {
@@ -169,7 +178,8 @@ function targetRank(action: ActionDefinition, ownerId: number, ref: TargetRef): 
     const ally = land.ownerPlayerId === ownerId;
     if (effect === 'damageLand') {
       const damage = Number(args.damage ?? 0);
-      if (!ally) return 400 + Math.min(damage, land.health) * 10 + (land.health <= damage ? 200 : 0);
+      if (!ally)
+        return 400 + Math.min(damage, land.health) * 10 + (land.health <= damage ? 200 : 0);
       return -400;
     }
     if (effect === 'fortifyLand') {

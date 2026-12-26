@@ -10,6 +10,7 @@ import type {
   UnitDeployed,
   UnitEndOfTurnEffects,
   UnitKeywords,
+  UnitStatuses,
 } from '@/lib/_model/model-battle';
 import { bs } from '@/lib/_state';
 import { getRandomFromArray } from '@/lib/_utils/random';
@@ -37,6 +38,7 @@ import {
   putToDeckBottom,
   refreshUnit,
   removeCounters,
+  removeUnitStatus,
   shuffleDeck,
   summonUnit,
   tutorCard,
@@ -458,6 +460,42 @@ export const DataEffectTemplates: Record<
       );
     },
   }),
+  removeUnitStatus: ({
+    statusType,
+    duration,
+    range,
+    fromTriggerParam,
+  }: {
+    statusType?: keyof UnitStatuses;
+    duration?: number;
+    range?: UnitFilterArgs;
+    fromTriggerParam?: string;
+  } = {}) => ({
+    fn: ({ targets, player, unit, land, triggerParams }) => {
+      const sourcePermanent = unit ?? (land as UnitDeployed | Land);
+      const unitsInRange = fromTriggerParam
+        ? getUnitFromTriggerParam(triggerParams, fromTriggerParam)
+        : getUnitsInRange(targets as UnitDeployed[][], range, sourcePermanent, player);
+      unitsInRange.forEach((u) => {
+        if (u.statuses) {
+          removeUnitStatus(u, statusType, duration);
+        }
+      });
+    },
+    label: (targets: TargetDefinition[]) => {
+      const affected = affectedPhrase(targets, { fromTriggerParam, range });
+      const who = affected.self ? 'this unit' : (affected.phrase ?? 'each unit');
+      const statusName = statusType ?? 'all statuses';
+      if (duration == null) {
+        return sentence(`Remove ${statusName} from ${who}`);
+      }
+      const turns = `${duration} turn${Number(duration) === 1 ? '' : 's'}`;
+      if (statusType) {
+        return sentence(`Remove ${turns} of ${statusType} from ${who}`);
+      }
+      return sentence(`Reduce all statuses on ${who} by ${turns}`);
+    },
+  }),
   summon: ({
     summonedUnit,
     isRespawn,
@@ -803,13 +841,7 @@ export const DataEffectTemplates: Record<
     },
     label: () => sentence(`Add ${amount} mana`),
   }),
-  manaSink: ({
-    amount,
-    opposingPlayer = true,
-  }: {
-    amount: number;
-    opposingPlayer?: boolean;
-  }) => ({
+  manaSink: ({ amount, opposingPlayer = true }: { amount: number; opposingPlayer?: boolean }) => ({
     fn: ({ unit, player }) => {
       const targetPlayer = opposingPlayer
         ? getOpposingPlayer(player?.id ?? unit?.ownerPlayerId ?? 1)

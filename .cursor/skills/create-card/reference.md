@@ -13,7 +13,7 @@ Argument keys are listed in builder order. Omit a key marked default when the va
 
 **counters:** `growth` `decay` `energy` `rage`
 
-**statuses** (`applyUnitStatus` and range `hasStatus`): `mezz` `stun` `root` `daze` `vulnerable`, and range-only `poison` and `any`
+**statuses** (`applyUnitStatus`, `removeUnitStatus`, and range `hasStatus`): `mezz` `stun` `root` `daze` `vulnerable`. `removeUnitStatus` and range `hasStatus` also accept `poison`; `hasStatus` also accepts `any`.
 
 **keywords** (boolean): `ranged` `haste` `moveAndAttack` `trample` `zerk` `cleave` `lance` `flying` `immobile` `armorPiercing`
 
@@ -82,6 +82,7 @@ Shared optional tails, included in the order shown on each row:
 | `untapPlayer` | none |
 | `incrementColor` | `color` (default `red`) |
 | `applyUnitStatus` | `statusType` (default `mezz`), `duration` (default 1), `range`, `fromTriggerParam` |
+| `removeUnitStatus` | `statusType` (omit to remove every status, including `poison`), `duration` (omit to clear fully; otherwise subtract that many turns), `range`, `fromTriggerParam` |
 | `summon` | `summonedUnit` (a full unit template: id, name, imageFileName, cost, colors, type `unit`, power, maxHealth, retaliate, plus keywords / unitTypes / abilities when it has them), `isRespawn` (default false, omit; true summons at this permanent's position), `randomPositions` |
 | `darkRitual` | `effect`: `damage` or `heal` (default `damage`). Targets: the sacrificed unit, then the unit that is damaged or healed. |
 | `transferCounters` | `counterType` |

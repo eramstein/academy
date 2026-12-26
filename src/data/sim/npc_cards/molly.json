@@ -714,5 +714,113 @@
         }
       }
     ]
+  },
+  {
+    "id": "sunshine",
+    "name": "Sunshine",
+    "imageFileName": "sunshine",
+    "cost": 2,
+    "colors": [
+      {
+        "color": "green",
+        "count": 1
+      }
+    ],
+    "poolKeys": ["molly", "base"],
+    "type": "spell",
+    "actions": [
+      {
+        "effect": {
+          "name": "removeUnitStatus",
+          "args": {
+            "range": {
+              "allies": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "giant_turtle",
+    "name": "Giant Turtle",
+    "imageFileName": "giant_turtle",
+    "cost": 6,
+    "colors": [
+      {
+        "color": "green",
+        "count": 1
+      }
+    ],
+    "poolKeys": ["molly", "base"],
+    "type": "unit",
+    "power": 2,
+    "maxHealth": 6,
+    "retaliate": 0,
+    "keywords": {
+      "armor": 2
+    },
+    "unitTypes": ["beast"],
+    "abilities": [
+      {
+        "trigger": {
+          "type": "After Moving",
+          "range": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "effect": {
+              "name": "applyUnitStatus",
+              "args": {
+                "statusType": "root",
+                "duration": 2,
+                "range": {
+                  "self": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wrestling_lesson",
+    "name": "Wrestling Lesson",
+    "imageFileName": "wrestling_lesson",
+    "cost": 2,
+    "colors": [{ "color": "green", "count": 2 }],
+    "type": "spell",
+    "poolKeys": ["molly", "event", "base"],
+    "actions": [
+      {
+        "effect": {
+          "name": "combine",
+          "args": {
+            "effectTemplates": [
+              {
+                "name": "addCounters",
+                "args": {
+                  "counterType": "growth",
+                  "counterValue": 1
+                }
+              },
+              {
+                "name": "fight",
+                "args": {}
+              }
+            ]
+          }
+        },
+        "targets": [
+          {
+            "type": "unit",
+            "count": 2
+          }
+        ]
+      }
+    ]
   }
 ]

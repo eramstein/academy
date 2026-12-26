@@ -4,6 +4,7 @@ import {
   type UnitCard,
   type UnitCardTemplate,
   type UnitDeployed,
+  type UnitStatuses,
 } from '@/lib/_model';
 import { config } from '../_config';
 import { bs } from '../_state';
@@ -173,6 +174,38 @@ export function applyUnitStatus(unit: UnitDeployed, status: StatusType, duration
     unit.statuses[status] = 0;
   }
   unit.statuses[status] = (unit.statuses[status] || 0) + duration;
+}
+
+export function removeUnitStatus(
+  unit: UnitDeployed,
+  status?: keyof UnitStatuses,
+  duration?: number
+) {
+  if (!unit.statuses) {
+    return;
+  }
+  const keys = status ? [status] : (Object.keys(unit.statuses) as (keyof UnitStatuses)[]);
+  const reduceBy = duration == null ? undefined : Number(duration);
+  for (const key of keys) {
+    const current = Number(unit.statuses[key] || 0);
+    if (!current) {
+      delete unit.statuses[key];
+      continue;
+    }
+    if (reduceBy == null || Number.isNaN(reduceBy)) {
+      delete unit.statuses[key];
+      continue;
+    }
+    const next = Math.max(0, current - reduceBy);
+    if (next === 0) {
+      delete unit.statuses[key];
+    } else {
+      unit.statuses[key] = next;
+    }
+  }
+  if (!status && reduceBy == null) {
+    unit.statuses = {};
+  }
 }
 
 export const modifyUnitHealth = (unit: UnitDeployed, amount: number) => {

@@ -808,7 +808,7 @@
               "type": "offer_card_gifts",
               "parameters": {
                 "count": 1,
-                "poolKeys": ["molly", "base"]
+                "specificCardKeys": ["wrestling_lesson"]
               }
             },
             {
